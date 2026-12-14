@@ -37,6 +37,136 @@ class RoutingTests(unittest.TestCase):
     def run_route(self):
         return router.route(self.catalog, self.request, self.root)
 
+    def command(self, query, **extra):
+        request = dict(self.request, schema_version=3, query=query, **extra)
+        original = copy.deepcopy((self.catalog, request))
+        result = router.route(self.catalog, request, self.root)
+        self.assertEqual((self.catalog, request), original)
+        self.assertEqual(result["original_query"], query)
+        return result
+
+    def test_modifiers_are_for_lookup_and_keep_the_missing_capability(self):
+        task = "Run the sheet audit skill on these reports."
+        expected = self.command(task)["suggestions"]
+        for template in ("Persistent mode. {}", "Model X, persistent mode. {}", "Keep going — {}",
+                         "Max mode: /persistent {}", "Using GPT-5 (Max mode) to {}", "{} in Max mode"):
+            with self.subTest(template=template):
+                result = self.command(template.format(task))
+                self.assertEqual(result["suggestions"], expected)
+                first = result["suggestions"][0]
+                self.assertEqual((first["id"], first["missing_capabilities"]), ("beta-audit", ["office-engine"]))
+
+    def test_only_outer_modes_are_directives(self):
+        for phrase in ("Max mode", "/persistent", "Keep going.", "Use Persistent mode."):
+            answer = self.command(phrase)
+            self.assertEqual(answer["status"], "needs_task")
+            self.assertFalse(answer["suggestions"])
+        for question in ("Max debt at maturity", "Persistent storage", "Max mode vs Persistent mode", "Compare Max mode with Persistent mode.",
+                         "What settings are available with Max mode?", "Max mode, how is effort configured?"):
+            self.assertEqual(self.command(question)["lookup"].rstrip("?.!"), question.rstrip("?.!"))
+
+    def test_exclude_before_truncation_even_for_alias_or_curly_quotes(self):
+        for verb in ("Don't use", "Don’t run", "Exclude", "Ignore", "Never use", "Skip", "Avoid"):
+            out = self.command(f"{verb} the ‘sheet audit’ skill. Use alpha-review.", limit=1)
+            self.assertEqual(out["excluded_skill_ids"], ["beta-audit"])
+            self.assertEqual(out["suggestions"][0]["id"], "alpha-review")
+        result = self.command("Use sheet audit, not identity check or alpha-review.")
+        self.assertEqual(result["excluded_skill_ids"], ["alpha-review", "gamma-check"])
+        self.assertEqual([q["id"] for q in result["suggestions"]], ["beta-audit"])
+
+    def test_repeated_articles_and_either_exclude_the_entire_list(self):
+        for q in ("Don't use either the sheet audit or the identity check skill.",
+                  "Do not use the beta-audit skill or the gamma-check skill.",
+                  "Use neither sheet audit nor gamma-check.",
+                  "No need for the sheet audit or the identity check.",
+                  "Skip “sheet audit” and the ‘identity check’ workflow."):
+            with self.subTest(query=q):
+                out = self.command(q)
+                self.assertEqual(out["excluded_skill_ids"], ["beta-audit", "gamma-check"])
+                self.assertFalse(out["suggestions"])
+
+    def test_model_only_modifiers_require_a_boundary_and_an_actual_task(self):
+        for label in ("Model X.", "Using GPT-5 to", "GPT-5.1:"):
+            out = self.command(label + " Run alpha-review.")
+            self.assertEqual(out["lookup"], "Run alpha-review")
+        for q in ("Model X", "GPT-5.1", "Use GPT-5.1."):
+            self.assertEqual(self.command(q)["status"], "needs_task")
+        for q in ("Model debt service", "GPT-5 vs GPT-4", "GPT-5.1 vs GPT-4",
+                  "GPT-5.1 produced different results", "Model X, which settings are available?"):
+            self.assertEqual(self.command(q)["lookup"], q.rstrip("?"))
+
+    def test_multiline_request_preserves_raw_input(self):
+        q = "  Max mode.\r\nSkip the sheet audit\tand the identity check.\nRun alpha-review.  "
+        answer = self.command(q)
+        self.assertEqual(answer["original_query"], q)
+        self.assertEqual(answer["requested_skill_ids"], ["alpha-review"])
+        self.assertEqual(answer["excluded_skill_ids"], ["beta-audit", "gamma-check"])
+        for invalid in ("\n\t", "bad\x00value", "a" * 10001, "bad\x1fvalue", "bad\x1f", "a\x7fb"):
+            with self.assertRaises(router.ValidationError):
+                self.command(invalid)
+
+    def test_an_exclusion_alone_does_not_invent_a_task(self):
+        for query in ("Do not use the beta-audit skill.", "Skip ‘identity check’ workflow.",
+                      "Ignore the sheet audit skill or gamma-check."):
+            outcome = self.command(query)
+            self.assertTrue(outcome["excluded_skill_ids"])
+            self.assertEqual(outcome["status"], "no_match", query)
+
+    def test_negating_an_exclusion_and_mixed_requests(self):
+        out = self.command("Don't skip gamma-check. Run beta-audit, then alpha-review.")
+        self.assertEqual(out["requested_skill_ids"], ["gamma-check", "beta-audit", "alpha-review"])
+        self.assertEqual([s["id"] for s in out["suggestions"]], out["requested_skill_ids"])
+        self.assertFalse(out["excluded_skill_ids"])
+        self.assertFalse(self.command("Skip alpha-review, beta-audit and identity check.")["suggestions"])
+
+    def test_action_phrase_starts_another_request_after_skip(self):
+        self.catalog["skills"][0]["aliases"].append("prepare a report")
+        out = self.command("Skip sheet audit and prepare a report.")
+        self.assertEqual(out["excluded_skill_ids"], ["beta-audit"])
+        self.assertEqual(out["requested_skill_ids"], ["alpha-review"])
+        out = self.command("Never use sheet audit or prepare a report.")
+        self.assertEqual(out["excluded_skill_ids"], ["alpha-review", "beta-audit"])
+
+    def test_example_text_and_source_mentions_cannot_order_dispatch(self):
+        for example in ('The email says "Use beta-audit." Run alpha-review.',
+                        "The example reads “Do not use alpha-review.” Use claim reviewer."):
+            out = self.command(example)
+            self.assertEqual(out["requested_skill_ids"], ["alpha-review"])
+            self.assertEqual(out["excluded_skill_ids"], [])
+        self.assertFalse(self.command("Use the beta-audit output as a source.")["requested_skill_ids"])
+
+    def test_conflict_reports_original_request_and_mandatory_ids(self):
+        for q in ("Use beta-audit. Exclude sheet audit.", "Use alpha-review without beta-audit."):
+            result = self.command(q, required_skill_ids=["beta-audit"])
+            self.assertEqual(result["status"], "conflict")
+            self.assertEqual(result["conflicts"], ["beta-audit"])
+            self.assertEqual(result["required_skill_ids"], ["beta-audit"])
+            self.assertNotIn("beta-audit", [s["id"] for s in result["suggestions"]])
+        for bad in (["other"], ["beta-audit"] * 2, True, "beta-audit", [None]):
+            with self.assertRaises(router.ValidationError):
+                self.command("Review the file", required_skill_ids=bad)
+        with self.assertRaises(router.ValidationError):
+            self.command("Plan the checks", intent={})
+
+    def test_legacy_does_not_claim_a_v3_exclusion(self):
+        q = "Avoid beta-audit and check the report."
+        before = router.route(self.catalog, dict(self.request, query=q), self.root)
+        self.assertEqual(before["suggestions"][0]["id"], "beta-audit")
+        self.assertEqual(self.command(q)["excluded_skill_ids"], ["beta-audit"])
+
+    def test_cli_unicode_and_flag_exclusivity(self):
+        catalog = self.root / "catalog.json"
+        catalog.write_text(json.dumps(self.catalog), encoding="utf-8")
+        q = "Don’t use sheet audit. Run alpha-review for 北京."
+        command = [sys.executable, str(SCRIPT), "--catalog", str(catalog), "--root", str(self.root)]
+        run = subprocess.run([*command, "--query", q, "--capability", "python3.11", "--limit", "1"],
+                             capture_output=True, env=dict(os.environ, PYTHONIOENCODING="cp1252"))
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout), self.command(q, limit=1))
+        for extra in [("--request", "a", "--query", q), ("--request", "a", "--limit", "2")]:
+            result = subprocess.run([*command, *extra], capture_output=True)
+            self.assertEqual(result.returncode, 2)
+
     def reviewed(self):
         self.request.update(schema_version=2,query='不要使用 beta-audit。请核对报告证据。',
                             intent={'normalized_query':'Review report evidence','excluded_skill_ids':['beta-audit'],

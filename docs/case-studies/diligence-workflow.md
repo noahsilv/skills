@@ -28,6 +28,7 @@ The script calls the actual ledger and tracker CLIs. It sends no client message 
 The [document review coverage](../../skills/document-review-coverage/README.md) skill supplies a separate way to bind review records to document bytes and a fixed review scope. Coverage accounting is not proof that the underlying judgment is correct.
 
 This case demonstrates decision-status discipline, stable identifiers, source traceability and controlled updates. No real financing, participant or client document is represented.
+
 ## Context reuse and stale evidence pilot
 
 Run `python examples/context_evidence_demo.py /fresh/output-directory` from the
@@ -41,3 +42,16 @@ the fixture checker. The final copied source is intentionally changed.
 This is reproducible fixture coverage and file-identity checking, not a general
 semantic checker, model-performance benchmark, live transaction or acceptance
 of the ledger's pending claims.
+
+## Follow a second return
+
+The [two-round tracker](../../skills/diligence-request-tracker/README.md)
+starts with an accepted draft reply. Its next return arrives in reverse order.
+Each request keeps its ID. One exhibit supports the delivered accounts, a
+waiver covers only the tax certificate and four parts need follow-up.
+Compare the blank insurance reply with its previous answer.
+
+The [financing review](../../harnesses/financing-review/README.md) uses this
+return in a separate credit example. Changing the offer makes the terms and
+note stale. The unchanged diligence list can be reused. Changing the permit
+register itself invalidates the saved evidence check.

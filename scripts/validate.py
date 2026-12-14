@@ -3,6 +3,7 @@
 import argparse
 import ast
 import hashlib
+import io
 import json
 import re
 import zipfile
@@ -17,19 +18,56 @@ from build_catalog import REGISTRY, build
 SKILLS = set(REGISTRY)
 IGNORED_DIRS = {".git", ".venv", "__pycache__", ".pytest_cache", "dist"}
 ALLOWED_SUFFIXES = {".md", ".py", ".json", ".txt", ".yml", ".yaml", ".csv"}
-DOWNLOADS = {f"downloads/{name}.skill": name for name in (
-    "actuals-update-planner", "debt-schedule", "financial-statement-analysis",
-    "financing-pro-forma", "scenario-analysis",
-)}
-# The skill packager keeps these authoring prompts in the source repository.
-SOURCE_ONLY = {"actuals-update-planner/evals/evals.json", "financial-statement-analysis/evals/evals.json"}
+DOWNLOADS = {f"downloads/{name}.skill": name for name in sorted(SKILLS)}
+SOURCE_ONLY = {f"{name}/evals/evals.json" for name in SKILLS}
+INSTRUCTIONS = {"evidence-brief": ("examples/limit/record.md", "examples/limit/brief.md"),
+                "prompt-optimizer": ("references/runtime.md", "examples/resume.md")}
+
+
+def distribution(package, files):
+    prefix = ROOT / "skills" / package
+    expected = {}
+    seen = set()
+    # Use the same ordering on Windows (case-insensitive Path) and POSIX.
+    for source in sorted(files, key=lambda p: p.as_posix()):
+        if not source.is_relative_to(prefix):
+            continue
+        name = source.relative_to(prefix.parent).as_posix()
+        if name in SOURCE_ONLY:
+            continue
+        if (source.is_symlink() or not source.is_file() or source.stat().st_nlink != 1 or
+                not source.resolve().is_relative_to(prefix.resolve()) or
+                any(p.startswith(".") or "\\" in p or ":" in p for p in source.relative_to(prefix).parts) or
+                (source.suffix not in ALLOWED_SUFFIXES and source.name != "LICENSE") or
+                name.casefold() in seen or "evals" in source.relative_to(prefix).parts):
+            raise ValueError(f"unexpected distribution source: {name}")
+        seen.add(name.casefold())
+        expected[name] = source
+    if f"{package}/SKILL.md" not in expected:
+        raise ValueError(f"missing instructions for {package}")
+    return expected
+
+
+def archive_bytes(package, files):
+    """Build the same stored ZIP on every supported host, independent of mtime and umask."""
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED) as archive:
+        for name, source in distribution(package, files).items():
+            member = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            member.create_system = 3
+            member.external_attr = 0o100644 << 16
+            raw = source.read_bytes()
+            if b"\x00" in raw:
+                raise ValueError(f"unexpected binary file: {name}")
+            raw.decode("utf-8")
+            archive.writestr(member, raw)
+    return output.getvalue()
 
 
 def verify_download(path, package, files):
-    prefix = ROOT / "skills" / package
-    expected = {p.relative_to(prefix.parent).as_posix(): p for p in files if p.is_relative_to(prefix)}
-    for name in SOURCE_ONLY:
-        expected.pop(name, None)
+    expected = distribution(package, files)
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("archive must be a regular file")
     with zipfile.ZipFile(path) as archive:
         members = archive.infolist()
         if archive.comment or len(members) != len(expected) or set(archive.namelist()) != set(expected):
@@ -40,6 +78,8 @@ def verify_download(path, package, files):
                 raise ValueError(f"archive member metadata differs: {member.filename}")
             if archive.read(member) != source.read_bytes():
                 raise ValueError(f"archive member differs from source: {member.filename}")
+    if path.read_bytes() != archive_bytes(package, files):
+        raise ValueError("archive packaging differs from the deterministic build")
 
 
 def source_files():
@@ -72,6 +112,11 @@ def validate(check_manifest=False):
         if not path.is_file():
             errors.append(f"missing skill: {name}")
             continue
+        for required in ("README.md", "LICENSE", *INSTRUCTIONS.get(name, ())):
+            if not (path.parent / required).is_file():
+                errors.append(f"missing package resource: {name}/{required}")
+        if (path.parent / "scripts").is_dir() == (name in INSTRUCTIONS):
+            errors.append(f"unexpected package type: {name}")
         content = path.read_text(encoding="utf-8")
         match = re.match(r"\A---\n(.*?)\n---(?:\n|$)", content, re.S)
         try:
@@ -126,6 +171,11 @@ def validate(check_manifest=False):
                     continue
                 target = unquote(target.split("#")[0])
                 resolved = (path.parent / target).resolve()
+                if rel.parts[0] == "skills" and len(rel.parts) > 2:
+                    package_root = ROOT / "skills" / rel.parts[1]
+                    if (not resolved.is_relative_to(package_root) or
+                            resolved.relative_to(ROOT / "skills").as_posix() in SOURCE_ONLY):
+                        errors.append(f"link is unavailable in the standalone package: {rel}: {target}")
                 if not resolved.is_relative_to(ROOT) or not resolved.exists():
                     errors.append(f"broken or escaping link: {rel}: {target}")
     if check_manifest:

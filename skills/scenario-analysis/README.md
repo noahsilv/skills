@@ -4,6 +4,10 @@ Compare named operating cases and one-factor sensitivities against a preserved b
 
 Read [SKILL.md](SKILL.md), the [model contract](references/model-contract.md) and the [synthetic example](examples/README.md). Requires Python 3.11+ and no third-party dependencies.
 
+## Isolate the cause of a shortfall
+
+Start with the [case definitions](examples/cases.json). Compare one changed assumption with the base, then inspect the combined case. Keep contractual debt service fixed when the question concerns operating risk alone. Check the payment dates before using a full-period surplus to infer liquidity.
+
 ## Run the example
 
 From this package directory, choose a new output directory next to the package.

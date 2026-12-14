@@ -15,7 +15,9 @@ from openpyxl.utils.cell import coordinate_to_tuple
 from regression import ContractError, fields, kind, label, parse_json, validate_snapshot
 
 
-def export_snapshot(workbook, watch, name, allow_cached=False):
+def export_snapshot(workbook, watch, name, allow_cached=False, formula_text=False):
+    if formula_text and allow_cached:
+        raise ContractError("choose a formula or value snapshot")
     fields(watch, {"schema_version", "items"}, set(), "watch list")
     if type(watch["schema_version"]) is not int or watch["schema_version"] != 1:
         raise ContractError("watch schema_version must be 1")
@@ -44,11 +46,17 @@ def export_snapshot(workbook, watch, name, allow_cached=False):
     items, cached_used = [], False
     try:
         books.append(load_workbook(path, read_only=True, data_only=False))
-        books.append(load_workbook(path, read_only=True, data_only=True))
+        if allow_cached:
+            books.append(load_workbook(path, read_only=True, data_only=True))
         for point in watch["items"]:
             if point["sheet"] not in books[0].sheetnames:
                 raise ContractError(f"missing sheet for {point['id']}")
             cell = books[0][point["sheet"]][point["cell"]]
+            if formula_text:
+                if cell.data_type != "f" or not isinstance(cell.value, str):
+                    raise ContractError(f"expected an ordinary formula at {point['id']}")
+                items.append({**point, "value": cell.value})
+                continue
             if cell.data_type == "f":
                 if not allow_cached:
                     raise ContractError("formula requires --allow-cached-values; no recalculation is performed")
@@ -65,8 +73,9 @@ def export_snapshot(workbook, watch, name, allow_cached=False):
             book.close()
     if before != hashlib.sha256(path.read_bytes()).hexdigest():
         raise ContractError("input workbook changed during export")
-    snapshot = {"schema_version": 1, "label": name, "source_sha256": before,
-                "value_basis": "saved_formula_cache" if cached_used else "literal", "items": items}
+    snapshot = {"schema_version": 2 if formula_text else 1, "label": name, "source_sha256": before,
+                "value_basis": ("formula_text" if formula_text else
+                                "saved_formula_cache" if cached_used else "literal"), "items": items}
     validate_snapshot(snapshot)
     return snapshot
 
@@ -77,12 +86,14 @@ def main():
     parser.add_argument("--watch", required=True)
     parser.add_argument("--label", required=True)
     parser.add_argument("--out", required=True)
-    parser.add_argument("--allow-cached-values", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--allow-cached-values", action="store_true")
+    mode.add_argument("--formula-text", action="store_true", help="require ordinary formulas and save their text")
     args = parser.parse_args()
     try:
         if Path(args.out).exists():
             raise ContractError("snapshot destination already exists; choose a new filename")
-        snapshot = export_snapshot(args.workbook, parse_json(args.watch), args.label, args.allow_cached_values)
+        snapshot = export_snapshot(args.workbook, parse_json(args.watch), args.label, args.allow_cached_values, args.formula_text)
         with open(args.out, "x", encoding="utf-8") as stream:
             json.dump(snapshot, stream, indent=2, allow_nan=False)
             stream.write("\n")

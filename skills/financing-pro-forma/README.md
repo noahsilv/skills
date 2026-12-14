@@ -15,6 +15,10 @@ Two transactions raise the same USD120 million and leave the same closing cash b
 
 The refinancing uses USD100 million of the draw to repay borrowings. The capital-spending case buys USD100 million of assets and leaves the existing debt outstanding. Each case pays a USD2 million closing expense. These are hypothetical transactions for a synthetic company.
 
+## Check the change in net debt
+
+Subtract opening net debt from each closing figure. Refinancing adds USD 2 million and capital spending adds USD 102 million. The USD 100 million difference equals the principal retired in the refinancing case. Trace it through the [transaction inputs](examples/transactions.json).
+
 ## Run the comparison
 
 From this skill's directory, use Python 3.11 or newer. The calculator uses the standard library and writes to a new output file.

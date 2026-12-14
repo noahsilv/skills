@@ -20,9 +20,12 @@ def main():
         sheet.append(["Operating profit", profit])
         sheet.append(["Ending cash", cash])
         sheet.append(["Balance check", True])
+        # The hard-coded expression gives the same answer today and loses the link.
+        sheet.append(["Cash less profit", "=B3-B2" if filename == "baseline.xlsx" else "=170"])
+        sheet.append(["Twice profit", "=2*B2"])
         workbook.save(destination / filename)
         workbook.close()
-    print(f"Created {destination}. Profit and cash both change by -10; only profit is declared in changes.json.")
+    print(f"Created {destination}. Profit and cash both change by -10. Only profit is declared in changes.json.")
 
 
 if __name__ == "__main__":

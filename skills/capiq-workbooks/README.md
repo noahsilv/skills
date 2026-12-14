@@ -2,6 +2,10 @@
 
 Build a cell-by-cell plan from supplied Capital IQ Pro or legacy formulas. The planner preserves the formula text, checks whether declared result areas overlap and links presentation cells to raw results.
 
+## Keep the supplied formula intact
+
+Identify whether the source uses an SPG or CIQ expression. Preserve the supplied prefix and any empty argument positions. Confirm that the declared result range has room to expand before connecting a presentation cell. The [workflow](SKILL.md) separates these checks from a licensed refresh.
+
 ## Generate the plan
 
 Run the commands from this package directory. Use a new output file in a scratch location.

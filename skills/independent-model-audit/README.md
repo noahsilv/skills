@@ -15,6 +15,10 @@ python scripts/audit_model.py examples/clean.json --out ../model-audit-clean
 python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
+## Read the last period first
+
+In the [clean snapshot](examples/clean.json), final-year cash available for debt service and debt service itself are both 44. Coverage is 1.00x against a 1.20x minimum. The arithmetic checks pass because the reported breach is correct. The [error case](examples/planted-errors.json) incorrectly reports compliance.
+
 ## Interpret the findings
 
 Review the principal movements and debt-service calculation before interpreting covenant compliance. An accurate ratio can still breach the stated covenant. A missing input leaves the affected check incomplete. The calculation uses a normalized JSON snapshot. Workbook recalculation, source verification and an independent professional audit require separate work.

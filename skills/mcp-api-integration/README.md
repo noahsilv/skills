@@ -9,6 +9,10 @@ The Python standard-library implementation includes a bounded MCP stdio server. 
 | `metric_catalog` | One page of series identifiers, names and units. |
 | `metric_observations` | One page for a specified series and year range, with source labels and an explicit next-page offset. |
 
+## Follow a request through the adapter
+
+Use `metric_catalog` to identify the series and unit, then request the years from `metric_observations`. Check the returned range and any next-page offset before calling the series complete. The [integration guide](SKILL.md) explains how the Model Context Protocol client receives the result.
+
 ## Run
 
 From this folder, using Python 3.11 or newer:

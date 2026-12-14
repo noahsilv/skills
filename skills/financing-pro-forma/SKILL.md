@@ -1,6 +1,6 @@
 ---
 name: financing-pro-forma
-description: Compare how alternative debt draws, repayments and uses of proceeds change closing cash, debt, equity and liquidity. Use for a financing pro forma or a closing-date sources-and-uses bridge.
+description: Compare uses of loan proceeds at closing, including refinancing and capital spending. Reconcile opening balances with closing cash, debt, equity and leverage. Use for a financing pro forma, a closing-date sources and uses bridge or a funding gap.
 ---
 
 # Financing pro forma

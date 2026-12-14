@@ -1,4 +1,4 @@
-"""Run the public finance walkthroughs and their regression checks."""
+"""Run the public walkthroughs and their regression checks."""
 import argparse
 import json
 import os
@@ -11,8 +11,10 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 # Each entry names a real case, its walkthrough command and its test directory.
 CASES = {
+    "routing": (("harnesses/routing-audit/run.py",), "harnesses/routing-audit"),
     "actuals": (("harnesses/actuals-review/run.py",), None),
     "liquidity": (("harnesses/debt-liquidity/run.py",), "harnesses/debt-liquidity"),
+    "financing": (("harnesses/financing-review/run.py",), "harnesses/financing-review"),
     "credit": (("harnesses/credit-review/demo.py",), "harnesses/credit-review"),
     "trace": (("harnesses/financial-evidence/run.py", "demo"), "harnesses/financial-evidence"),
     "workbook": ((), "harnesses/excel-recalculation"),

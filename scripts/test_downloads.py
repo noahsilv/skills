@@ -7,7 +7,7 @@ import sys
 import tempfile
 from zipfile import ZipFile
 
-from validate import DOWNLOADS, ROOT, source_files, verify_download
+from validate import DOWNLOADS, INSTRUCTIONS, ROOT, source_files, verify_download
 
 
 def main():
@@ -23,6 +23,15 @@ def main():
             with ZipFile(archive) as verified:
                 verified.extractall(directory)
             extracted = Path(directory) / package
+            if package in INSTRUCTIONS:
+                required = ("SKILL.md", "README.md", "LICENSE", *INSTRUCTIONS[package])
+                if ((extracted / "scripts").exists() or
+                        not all((extracted / name).read_text(encoding="utf-8").strip() for name in required)):
+                    failed.append(package)
+                    print(f"FAIL {package}: expected standalone instructions and examples")
+                else:
+                    print(f"PASS {package}: instructions and examples verified, no executable suite")
+                continue
             env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
             env.pop("PYTHONOPTIMIZE", None)
             result = subprocess.run(
@@ -38,7 +47,7 @@ def main():
             else:
                 print(f"PASS {package}: {count} tests from the extracted archive", flush=True)
                 total += count
-    print(f"{total} tests passed in {len(DOWNLOADS) - len(failed)} of {len(DOWNLOADS)} downloads.")
+    print(f"{total} executable tests passed. Verified {len(DOWNLOADS) - len(failed)} of {len(DOWNLOADS)} downloads.")
     return int(bool(failed))
 
 

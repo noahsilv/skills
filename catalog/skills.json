@@ -16,7 +16,7 @@
     {
       "id": "artifact-quality-gate",
       "path": "skills/artifact-quality-gate/SKILL.md",
-      "description": "Validate that explicitly required artifact checks have complete self-reported records bound to current file hashes and one immutable run. Use when collecting file review evidence, reconciling check logs, or preparing a delivery note that must distinguish attested checks from missing, stale, or failed checks. Rehashes artifacts, checker files, and logs; does not execute checkers, independently certify correctness, or validate recalculation.",
+      "description": "Check whether a delivery is still supported by each required check log after an artifact was edited. Rehash the artifact, checker and result files against one frozen run. Flag a missing, stale or failed review before sign-off. Summarize self-reported evidence. This helper does not execute checkers, certify correctness or validate recalculation.",
       "aliases": [
         "verify current check evidence"
       ],
@@ -39,7 +39,7 @@
     {
       "id": "capiq-workbooks",
       "path": "skills/capiq-workbooks/SKILL.md",
-      "description": "Plan and review Capital IQ Excel workflows using supplied Pro SPG or legacy CIQ formulas. Use for provider-linked financials, history, security tables or screens that need formula preservation, reserved result areas and linked presentation cells. Live retrieval requires the licensed add-in.",
+      "description": "Plan and review Capital IQ Excel workflows using supplied Pro SPG or legacy CIQ formulas. Use for provider-linked financials, history, security tables or screens that need formula preservation, reserved result areas and linked presentation cells. Live retrieval requires the licensed Excel add-in.",
       "aliases": [
         "prepare Capital IQ formulas"
       ],
@@ -61,7 +61,7 @@
     {
       "id": "diligence-request-tracker",
       "path": "skills/diligence-request-tracker/SKILL.md",
-      "description": "Build and reconcile local diligence information-request rounds with permanent request IDs, a client-only CSV export, archived original returns and response proposals. Use for financing or investment diligence lists, follow-up rounds and returned client spreadsheets. Responses remain proposals until reviewed; this skill does not send files, contact clients or update external systems.",
+      "description": "Build and reconcile a client diligence list across rounds using permanent request IDs. Export the client CSV, archive returns, match reordered rows, flag duplicate IDs and retain prior answers. Separate received documents, promises, scoped waivers, open requests and contradictions with an evidence check. Review local proposals before any change. Never send files, contact clients or update external systems.",
       "aliases": [
         "information request roundtrip"
       ],
@@ -72,7 +72,7 @@
     {
       "id": "document-review-coverage",
       "path": "skills/document-review-coverage/SKILL.md",
-      "description": "Inventory a Markdown or plain-text document, record review judgments for each declared unit and check, and reconcile the records against the current source. Use for a document review coverage audit, a review proposal sheet, or tracking reviewer comments and supported revisions. Finds missing or duplicate review slots, stale artifacts, unmatched quotations, and unresolved work. Coverage is a recordkeeping check; it does not certify that judgments or proposed revisions are correct. Does not edit the document or inspect Word/PDF layout.",
+      "description": "Review a Markdown or plain-text document one block at a time. Track which required checks cover a memo paragraph after it is edited. Inventory blank-line-separated units, record reviewer judgments and reconcile proposed revisions. Find missing or duplicate review slots, stale quotations and unresolved work. The helper cannot judge reasoning or inspect Word or PDF layout.",
       "aliases": [
         "check reviewer coverage"
       ],
@@ -94,7 +94,7 @@
     {
       "id": "evidence-brief",
       "path": "skills/evidence-brief/SKILL.md",
-      "description": "Prepare a concise decision brief from meeting records, source documents, or project updates. Use when asked for a management readout, decision memo, evidence-based summary, or a short account of what was agreed and what remains uncertain. Trace material claims to sources, preserve qualifications, distinguish proposals from decisions, and identify only supported actions and owners. Do not use for creative summaries or as a substitute for substantive financial, legal, or technical diligence.",
+      "description": "Prepare a concise decision brief from meeting records, source documents or project updates. Use for a management note, a decision memo or a short financing briefing. Separate a sponsor request, conditional lender interest, proposals and approved decisions. Trace material claims to sources, preserve qualifications and identify only supported actions and owners. Keep substantive financial, legal and technical diligence separate.",
       "aliases": [
         "draft a decision brief"
       ],
@@ -103,7 +103,7 @@
     {
       "id": "evidence-ledger",
       "path": "skills/evidence-ledger/SKILL.md",
-      "description": "Maintain cited claims across source versions, flag conflicting values or units, and stage reviewed updates without silently replacing accepted records. Use for financing diligence, investment memo evidence, research handoffs, and questions about which source supports a figure or what changed. This skill records evidence and review decisions; it does not determine source truth, creditworthiness, or investment merit.",
+      "description": "Maintain cited claims across source versions. Keep the original citation, page or cell locator and accepted value visible beside proposed corrections. Flag conflicting values or units. Trace which source supports a figure in a financing memo, research handoff or diligence review. Record decisions without deciding source truth, creditworthiness or investment merit.",
       "aliases": [
         "maintain sourced claims"
       ],
@@ -136,7 +136,7 @@
     {
       "id": "financing-pro-forma",
       "path": "skills/financing-pro-forma/SKILL.md",
-      "description": "Compare how alternative debt draws, repayments and uses of proceeds change closing cash, debt, equity and liquidity. Use for a financing pro forma or a closing-date sources-and-uses bridge.",
+      "description": "Compare uses of loan proceeds at closing, including refinancing and capital spending. Reconcile opening balances with closing cash, debt, equity and leverage. Use for a financing pro forma, a closing-date sources and uses bridge or a funding gap.",
       "aliases": [
         "compare closing financing cases"
       ],
@@ -147,7 +147,7 @@
     {
       "id": "independent-model-audit",
       "path": "skills/independent-model-audit/SKILL.md",
-      "description": "Audit a declared debt and coverage snapshot by recomputing balances, debt service, DSCR and covenant results from mapped inputs. Use when reviewing model correctness, testing a model before freezing regression outputs, or investigating plausible-looking but inconsistent financial results. Reports every comparison and missing observation; the bundled helper does not extract or recalculate Excel files.",
+      "description": "Recompute the closing balance from opening debt, draws and principal paid. Check debt service, DSCR and covenant results from mapped inputs. Check whether a reported coverage breach reflects a shortfall or a calculation error. Audit model correctness before freezing regression outputs. Report missing observations and inconsistent results. The helper does not extract or recalculate Excel files.",
       "aliases": [
         "recompute model outputs"
       ],
@@ -158,7 +158,7 @@
     {
       "id": "mcp-api-integration",
       "path": "skills/mcp-api-integration/SKILL.md",
-      "description": "Build and review a bounded API-to-MCP integration. Use when exposing a read-only data API as tools, defining input contracts, checking pagination or testing a connector without live credentials. Includes a runnable stdio adapter and synthetic HTTP demonstration.",
+      "description": "Expose an existing read-only HTTP data API to a Model Context Protocol (MCP) client. Build and review a bounded integration with typed input contracts, pagination checks, a local stdio adapter and a synthetic service. Test connector behavior without live credentials.",
       "aliases": [
         "build an API-backed MCP tool"
       ],
@@ -169,7 +169,7 @@
     {
       "id": "model-regression-testing",
       "path": "skills/model-regression-testing/SKILL.md",
-      "description": "Detect unexpected changes to a model's watched outputs using immutable JSON snapshots, explicit intended-change declarations and typed comparisons. Use before and after actuals updates, formula edits, scenario rewiring or other changes to an already reviewed model. Includes an optional read-only XLSX exporter.",
+      "description": "Compare two versions of a forecast workbook against an immutable baseline. Check watched outputs against frozen values with explicit tolerances. Find unexpected differences after a formula edit, an assumption change, an actuals update or a scenario run. Use typed JSON snapshots and intended-change declarations. An optional read-only XLSX exporter captures selected values or formula text.",
       "aliases": [
         "compare model snapshots"
       ],
@@ -180,7 +180,7 @@
     {
       "id": "office-package-audit",
       "path": "skills/office-package-audit/SKILL.md",
-      "description": "Inspect an Office document, spreadsheet or presentation for broken package relationships, malformed XML, duplicate identifiers and content that needs review before sharing. Use after scripted Office edits or when checking metadata, hidden content, comments, revisions, notes, embedded objects or external links. Produces a read-only JSON report with part locations and explicit inspection limits.",
+      "description": "Inspect a Word document, Excel spreadsheet or PowerPoint presentation for missing OOXML parts, broken package relationships, invalid internal links, malformed XML and duplicate identifiers. Use for a structural inventory or an Office repair warning. Check hidden content, metadata, comments, notes, embedded objects and external links. Produce a read-only JSON report with explicit limits.",
       "aliases": [
         "inspect Office package structure"
       ],
@@ -191,7 +191,7 @@
     {
       "id": "prompt-optimizer",
       "path": "skills/prompt-optimizer/SKILL.md",
-      "description": "Rewrite prompts and agent briefs into clear, testable instructions while preserving the user's intent. Use when asked to improve a prompt, adapt it to a different model or tool environment, or diagnose inconsistent outputs.",
+      "description": "Improve a prompt or agent brief while preserving the requested outcome. Clarify instructions, adapt them to an execution host with different model settings and available tools, and make completion testable. Use when a user wants a prompt rewrite, a mode or effort explanation for a task, a handoff or a diagnosis of inconsistent outputs.",
       "aliases": [
         "improve a prompt"
       ],
@@ -211,7 +211,7 @@
     {
       "id": "skill-router",
       "path": "skills/skill-router/SKILL.md",
-      "description": "Suggest bounded skill candidates from an explicitly supplied local JSON catalog. Use when a user asks which installed skill fits a request, names a skill alias, or needs to see capability gaps before choosing a workflow. Validates catalog paths and names, prioritizes named skills, and returns deterministic lexical suggestions. Does not execute tools, dispatch agents, or establish semantic relevance.",
+      "description": "Find a workflow in a local skill catalog. Rank installed skills by request, name or alias and report missing capabilities. Use for local skill discovery, mixed requests, explicit exclusions and conflicts with required checks. Validate the whole catalog before returning suggestions. No automatic dispatch, installation or model call.",
       "aliases": [
         "find a workflow"
       ],
@@ -222,7 +222,7 @@
     {
       "id": "workbook-tieout",
       "path": "skills/workbook-tieout/SKILL.md",
-      "description": "Reconcile explicitly mapped cells between two Excel workbooks, with declared periods, units and conversions. Use when checking re-keyed historical data, an actuals update, or a model against its identified source. Reports mismatches and incomplete coverage without changing either workbook.",
+      "description": "Verify that selected cells agree across a source XLSX and a destination workbook. Reconcile mapped balances using explicit period, unit and conversion rules, including figures reported in thousands. Compare two workbooks for a historical data or actuals check. Report mismatches and missing coverage without changing either file.",
       "aliases": [
         "reconcile spreadsheet cells"
       ],

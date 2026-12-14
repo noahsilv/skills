@@ -1,11 +1,13 @@
-# Finance workflow harnesses
+# Finance and AI workflow harnesses
 
-A harness runs several tools against the same synthetic case and checks the results they pass to one another. Choose a case below to inspect its inputs and expected result, or run all six together.
+Each harness runs a synthetic case and checks the results at each step. Choose a case to inspect its inputs, expected output and limitations, or run all eight together.
 
 ## Choose a case
 
 | Runner name | Case guide | Evidence to inspect |
 | --- | --- | --- |
+| `financing` | [Check a proposed increase against the last decision](financing-review/README.md) | Reconcile four sources, inspect the real coverage breach, replay the diligence return and identify which paragraphs need a fresh review. |
+| `routing` | [Find the right skill for a request](routing-audit/README.md) | Compare first and top-three matches, excluded owners and five prefixes. Read the original reserved results alongside later corrections. |
 | `actuals` | [Review an annual model update](actuals-review/README.md) | The source comparison identifies a cost discrepancy. The model comparison identifies a change in next year's growth assumption. |
 | `liquidity` | [Size a cash reserve for debt payments](debt-liquidity/README.md) | The period ledger shows how much of the first surplus the project must retain to cover later shortfalls. |
 | `credit` | [Resume a credit review after an assumption changes](credit-review/README.md) | The saved inputs and calculation records show which steps were reused and which were rerun. |
@@ -17,7 +19,7 @@ The liquidity case uses a [debt and operating scenario example](../skills/scenar
 
 ## Run the checks
 
-From the repository root, install the dependencies and run all six cases with Python 3.11 or newer.
+From the repository root, install the dependencies and run all eight cases with Python 3.11 or newer.
 
 ```sh
 python -m pip install -r requirements-dev.txt
@@ -35,4 +37,4 @@ Each case reports its own outcome. A failed check gives the command a nonzero ex
 ## Environment requirements
 
 - **Workbook calculation.** With LibreOffice Calc installed, add `--with-calc` to the full run to recalculate and verify both workbooks.
-- **Diligence ledger.** The temporary directory must support hard links for atomic writes. If a write is blocked, the runner reports the case and its diagnostic.
+- **Diligence ledger.** The diligence and financing cases need a temporary directory with hard links for atomic writes. If a write is blocked, the runner reports the case and its diagnostic.

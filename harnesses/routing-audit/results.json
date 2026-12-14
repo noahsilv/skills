@@ -1,0 +1,571 @@
+{
+  "date": "2026-12-14",
+  "baseline_revision": "74afe22e61e4c0b92fd8efc7614b64db92dd482e",
+  "cases_sha256": "874885523cf135b1afbbd06136b8c0aa0f6003730c2644ba9a8c4a8df3fb2e8b",
+  "prefixes": [
+    "Persistent mode. ",
+    "Max mode. ",
+    "/persistent ",
+    "Keep going. ",
+    "Model X, persistent mode. "
+  ],
+  "limit": 5,
+  "measurements": {
+    "baseline": {
+      "catalog_sha256": "7c19b211175598234a29daf626868508d1833869611f07e2af2cd42633915f02",
+      "router_sha256": "772b67dcf259a5ac3d94346634aae69004285966dd7ee13f7d95426af89db822",
+      "contract": "v1",
+      "overall": {
+        "requests": 126,
+        "first": 87,
+        "top_three": 111,
+        "exclusions": 21,
+        "violations": 21,
+        "unrecognized": null,
+        "stable": [
+          126,
+          126,
+          126,
+          126,
+          114
+        ],
+        "mode_first": [
+          87,
+          87,
+          87,
+          87,
+          93
+        ],
+        "mode_violations": [
+          21,
+          21,
+          21,
+          21,
+          21
+        ]
+      },
+      "development": {
+        "requests": 105,
+        "first": 72,
+        "top_three": 92,
+        "exclusions": 21,
+        "violations": 21,
+        "unrecognized": null,
+        "stable": [
+          105,
+          105,
+          105,
+          105,
+          96
+        ],
+        "mode_first": [
+          72,
+          72,
+          72,
+          72,
+          76
+        ],
+        "mode_violations": [
+          21,
+          21,
+          21,
+          21,
+          21
+        ]
+      },
+      "reserved": {
+        "requests": 21,
+        "first": 15,
+        "top_three": 19,
+        "exclusions": 0,
+        "violations": 0,
+        "unrecognized": null,
+        "stable": [
+          21,
+          21,
+          21,
+          21,
+          18
+        ],
+        "mode_first": [
+          15,
+          15,
+          15,
+          15,
+          17
+        ],
+        "mode_violations": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "names": {
+        "count": 21,
+        "alone": 21,
+        "command": 21
+      },
+      "aliases": {
+        "count": 21,
+        "alone": 21,
+        "command": 21
+      },
+      "package_prompts": {
+        "requests": 39,
+        "first": 25,
+        "top_three": 34
+      },
+      "missed_first": [
+        10,
+        16,
+        28,
+        29,
+        32,
+        34,
+        35,
+        36,
+        39,
+        40,
+        42,
+        47,
+        52,
+        58,
+        59,
+        60,
+        64,
+        68,
+        76,
+        77,
+        81,
+        82,
+        88,
+        90,
+        92,
+        94,
+        96,
+        100,
+        101,
+        105,
+        106,
+        107,
+        118,
+        119,
+        122,
+        123,
+        124,
+        125,
+        126
+      ],
+      "outside_three": [
+        29,
+        32,
+        34,
+        39,
+        42,
+        60,
+        77,
+        81,
+        92,
+        101,
+        105,
+        106,
+        107,
+        118,
+        119
+      ],
+      "package_prompt_misses": [
+        {
+          "package": "artifact-quality-gate",
+          "id": 2,
+          "rank": null
+        },
+        {
+          "package": "artifact-quality-gate",
+          "id": 3,
+          "rank": 2
+        },
+        {
+          "package": "evidence-brief",
+          "id": 3,
+          "rank": 2
+        },
+        {
+          "package": "evidence-ledger",
+          "id": 3,
+          "rank": 2
+        },
+        {
+          "package": "financial-data-retrieval",
+          "id": 2,
+          "rank": 3
+        },
+        {
+          "package": "financial-data-retrieval",
+          "id": 3,
+          "rank": 2
+        },
+        {
+          "package": "financial-statement-analysis",
+          "id": 2,
+          "rank": 2
+        },
+        {
+          "package": "independent-model-audit",
+          "id": 2,
+          "rank": 2
+        },
+        {
+          "package": "mcp-api-integration",
+          "id": 1,
+          "rank": 2
+        },
+        {
+          "package": "mcp-api-integration",
+          "id": 3,
+          "rank": null
+        },
+        {
+          "package": "prompt-optimizer",
+          "id": 2,
+          "rank": null
+        },
+        {
+          "package": "prompt-optimizer",
+          "id": 3,
+          "rank": null
+        },
+        {
+          "package": "skill-router",
+          "id": 1,
+          "rank": null
+        },
+        {
+          "package": "skill-router",
+          "id": 2,
+          "rank": 2
+        }
+      ]
+    },
+    "first": {
+      "catalog_sha256": "54403787f03040a3487f38be963e438b0160a16263a0d82ba9ac990b1190850c",
+      "router_sha256": "48c068cdca6ad01b0f2b9c09bf7f3afc317770b94363799ae4c687c82e507816",
+      "contract": "v3",
+      "overall": {
+        "requests": 126,
+        "first": 117,
+        "top_three": 125,
+        "exclusions": 21,
+        "violations": 0,
+        "unrecognized": 0,
+        "stable": [
+          126,
+          126,
+          126,
+          126,
+          126
+        ],
+        "mode_first": [
+          117,
+          117,
+          117,
+          117,
+          117
+        ],
+        "mode_violations": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "development": {
+        "requests": 105,
+        "first": 105,
+        "top_three": 105,
+        "exclusions": 21,
+        "violations": 0,
+        "unrecognized": 0,
+        "stable": [
+          105,
+          105,
+          105,
+          105,
+          105
+        ],
+        "mode_first": [
+          105,
+          105,
+          105,
+          105,
+          105
+        ],
+        "mode_violations": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "reserved": {
+        "requests": 21,
+        "first": 12,
+        "top_three": 20,
+        "exclusions": 0,
+        "violations": 0,
+        "unrecognized": null,
+        "stable": [
+          21,
+          21,
+          21,
+          21,
+          21
+        ],
+        "mode_first": [
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "mode_violations": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "names": {
+        "count": 21,
+        "alone": 21,
+        "command": 21
+      },
+      "aliases": {
+        "count": 21,
+        "alone": 21,
+        "command": 21
+      },
+      "package_prompts": {
+        "requests": 39,
+        "first": 31,
+        "top_three": 35
+      },
+      "missed_first": [
+        12,
+        24,
+        42,
+        60,
+        84,
+        90,
+        96,
+        102,
+        126
+      ],
+      "outside_three": [
+        96
+      ],
+      "package_prompt_misses": [
+        {
+          "package": "artifact-quality-gate",
+          "id": 2,
+          "rank": null
+        },
+        {
+          "package": "evidence-ledger",
+          "id": 2,
+          "rank": 2
+        },
+        {
+          "package": "financial-data-retrieval",
+          "id": 3,
+          "rank": 2
+        },
+        {
+          "package": "mcp-api-integration",
+          "id": 3,
+          "rank": null
+        },
+        {
+          "package": "prompt-optimizer",
+          "id": 3,
+          "rank": null
+        },
+        {
+          "package": "skill-router",
+          "id": 1,
+          "rank": null
+        },
+        {
+          "package": "skill-router",
+          "id": 2,
+          "rank": 2
+        },
+        {
+          "package": "skill-router",
+          "id": 3,
+          "rank": 3
+        }
+      ]
+    },
+    "final": {
+      "catalog_sha256": "5166febbf65502b2bd902a0a02a9227dbf2a8c1fd09fd36487c89c381bdab519",
+      "router_sha256": "04ce6475b0c3fb9cfc6ea1ffff2b61f04a537f43c41c6c94e54f191ef04ce2f0",
+      "contract": "v3",
+      "overall": {
+        "requests": 126,
+        "first": 126,
+        "top_three": 126,
+        "exclusions": 21,
+        "violations": 0,
+        "unrecognized": 0,
+        "stable": [
+          126,
+          126,
+          126,
+          126,
+          126
+        ],
+        "mode_first": [
+          126,
+          126,
+          126,
+          126,
+          126
+        ],
+        "mode_violations": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "development": {
+        "requests": 105,
+        "first": 105,
+        "top_three": 105,
+        "exclusions": 21,
+        "violations": 0,
+        "unrecognized": 0,
+        "stable": [
+          105,
+          105,
+          105,
+          105,
+          105
+        ],
+        "mode_first": [
+          105,
+          105,
+          105,
+          105,
+          105
+        ],
+        "mode_violations": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "reserved": {
+        "requests": 21,
+        "first": 21,
+        "top_three": 21,
+        "exclusions": 0,
+        "violations": 0,
+        "unrecognized": null,
+        "stable": [
+          21,
+          21,
+          21,
+          21,
+          21
+        ],
+        "mode_first": [
+          21,
+          21,
+          21,
+          21,
+          21
+        ],
+        "mode_violations": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "names": {
+        "count": 21,
+        "alone": 21,
+        "command": 21
+      },
+      "aliases": {
+        "count": 21,
+        "alone": 21,
+        "command": 21
+      },
+      "package_prompts": {
+        "requests": 39,
+        "first": 30,
+        "top_three": 33
+      },
+      "missed_first": [],
+      "outside_three": [],
+      "package_prompt_misses": [
+        {
+          "package": "artifact-quality-gate",
+          "id": 2,
+          "rank": null
+        },
+        {
+          "package": "evidence-ledger",
+          "id": 2,
+          "rank": null
+        },
+        {
+          "package": "evidence-ledger",
+          "id": 3,
+          "rank": null
+        },
+        {
+          "package": "financial-data-retrieval",
+          "id": 3,
+          "rank": 2
+        },
+        {
+          "package": "mcp-api-integration",
+          "id": 3,
+          "rank": null
+        },
+        {
+          "package": "prompt-optimizer",
+          "id": 3,
+          "rank": null
+        },
+        {
+          "package": "skill-router",
+          "id": 1,
+          "rank": null
+        },
+        {
+          "package": "skill-router",
+          "id": 2,
+          "rank": 2
+        },
+        {
+          "package": "skill-router",
+          "id": 3,
+          "rank": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: mcp-api-integration
-description: Build and review a bounded API-to-MCP integration. Use when exposing a read-only data API as tools, defining input contracts, checking pagination or testing a connector without live credentials. Includes a runnable stdio adapter and synthetic HTTP demonstration.
+description: Expose an existing read-only HTTP data API to a Model Context Protocol (MCP) client. Build and review a bounded integration with typed input contracts, pagination checks, a local stdio adapter and a synthetic service. Test connector behavior without live credentials.
 compatibility: Python 3.11 standard library. The demonstration needs loopback sockets; real retrieval needs a configured API matching the documented contract. The included server implements a limited MCP 2024-11-05 stdio tool surface.
 ---
 

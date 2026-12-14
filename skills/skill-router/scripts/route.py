@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 import os
@@ -134,9 +135,21 @@ def validate_catalog(catalog: object, root: Path) -> list[dict]:
 def validate_request(request: object) -> dict:
     require(type(request) is dict, "request must be an object")
     version = request.get("schema_version")
-    require(type(version) is int and version in (1, 2), "request schema_version must be integer 1 or 2")
-    exact_keys(request, {"schema_version", "query", "available_capabilities", "limit"} | ({"intent"} if version == 2 else set()), "request")
-    string(request["query"], "query")
+    require(type(version) is int and version in (1, 2, 3), "request schema_version must be integer 1, 2 or 3")
+    keys = {"schema_version", "query", "available_capabilities", "limit"}
+    if version == 2:
+        keys.add("intent")
+    if version == 3 and "required_skill_ids" in request:
+        keys.add("required_skill_ids")
+        string_list(request["required_skill_ids"], "required skill", ID)
+    exact_keys(request, keys, "request")
+    if version == 3:
+        query = request["query"]
+        require(type(query) is str and bool(query.strip()) and len(query) <= 10000, "invalid query length")
+        require(not re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ud800-\udfff]", query),
+                "query contains unsupported controls or invalid Unicode")
+    else:
+        string(request["query"], "query")
     require(type(request["limit"]) is int and 1 <= request["limit"] <= 5, "limit must be an integer from 1 to 5")
     string_list(request["available_capabilities"], "capability", SLUG)
     if version == 2:
@@ -162,9 +175,219 @@ def fingerprint(path: Path) -> str:
     return digest
 
 
+# Version 3 adds a conservative English command layer. Versions 1 and 2
+# retain their published token matching and caller-reviewed intent contracts.
+MODE = r"(?:persistent|persistant|max)[ -]mode|/(?:max|persistent|persistant)|keep going"
+MODEL = r"(?:model [a-z0-9.-]+|gpt[ -]?\d+(?:\.\d+)?(?: [a-z]+)?)"
+# Strip model-only prefixes only for a delimited identifier. "Model debt"
+# may be the task, and a question about model settings is itself a task.
+MODEL_PREFIX = re.compile(
+    r"^(?:please\s+)?(?:(?:with|use|in|using)\s+)?"
+    r"(?:model [a-z0-9]|gpt[ -]?\d+(?:\.\d+)*(?:-[a-z0-9]+)*)"
+    r"(?:(?:[,:;!–—]+|\.(?!\d))\s*|\s+to\s+|$)", re.I)
+LEADING = re.compile(
+    rf"^(?:please\s+)?(?:(?:with|use|in|using)\s+)?(?:{MODEL}[\s,:()–—-]+(?:in\s+)?)?"
+    rf"(?P<mode>{MODE})(?=$|[\s,.;:!()–—-])[\s,.;:!()–—-]*(?:(?:to|for)\s+)?", re.I)
+ENDING = re.compile(
+    rf"(?:\s+(?:with|in|using)\s+|[\s,;]*(?:—|–|\()\s*|\s+(?=/))(?:{MODEL}\s+)?(?:{MODE})[.)! ]*$", re.I)
+QUESTION = re.compile(r"\b(?:which|whether|how|why|can|does|is|what)\b.*"
+                      r"\b(?:configuration|settings?|available|enabled|support|compatible|effort|choose|compare)\b", re.I)
+NEG = re.compile(r"(?:^|\W)(?:do not|don't|avoid|ignore|not|exclude|excluding|skip|without|never|no|omit|"
+                 r"instead of|rather than|except|no need (?:to|for)|neither|not to|leave out|do not want to|don't want to)"
+                 r"(?:\s+(?:use|using|run|running|select|invoke|load|choose|apply|include|recommend|launch))?$")
+POS = re.compile(r"(?:^|\W)(?:use|using|run|invoke|select|apply|choose|try|load|route to|via|call|start with)$")
+KEEP = re.compile(r"(?:^|\W)(?:(?:do not|don't|never)\s+(?:exclude|skip|avoid|ignore|omit)|not only use)$")
+JOIN = re.compile(r"[\s'\x60*”\"]*(?:skills?\s*)?(?:,|/|\+|&|and|or|nor|and then|then)"
+                  r"(?:\s+(?:and|or|then|also))?(?:\s+(?:the|our|my|a|an))?[\s\x60'\"“*]*", re.I)
+ACTIONS = frozenset("prepare draft build plan compare check inspect find reconcile retrieve verify maintain "
+                    "improve analyze review recompute insert".split())
+ARTICLE = re.compile(r"(?:^|\s)(?:the|our|my|a|an|any|either|both|skill|skills)$")
+REFERENCE = re.compile(r"^\s+(?:as (?:an? |the )?(?:source|input|example|reference)|output|file|log|results?)\b", re.I)
+IGNORED = STOPWORDS | frozenset("about also am an any at been being both could did does each else get help here if "
+    "into make may me need new now only other should so some still than then there these they those us want what "
+    "when where which who will without work write your after before tell show give run draft keep using".split())
+
+
+def remove_modifiers(query):
+    text = " ".join(query.split())
+    while match := (LEADING.match(text) or MODEL_PREFIX.match(text)):
+        rest = text[match.end():]
+        if not rest or re.match(r"(?:and|vs|or|versus|settings|configuration|support|limits|reasoning)\b", rest, re.I):
+            break
+        if match.groupdict().get("mode", "").lower() != "keep going" and QUESTION.match(rest):
+            break
+        text = rest
+    comparing_modes = (len(re.findall(rf"\b(?:{MODE})\b", text, re.I)) >= 2
+                       and re.search(r"\b(?:compare|vs|versus|or|difference|between|choose)\b", text, re.I))
+    if not comparing_modes and not QUESTION.search(text):
+        text = ENDING.sub("", text).strip() or text
+    return text
+
+
+def directives(text, entries):
+    """Match full labels, longest first. Only a delimited list inherits the last instruction."""
+    by_head = {}
+    for entry in entries:
+        for name in (entry["id"], *entry["aliases"]):
+            key = tokens(name)
+            by_head.setdefault(key[0], []).append((key, entry["id"], name))
+    for group in by_head.values():
+        group.sort(key=lambda item: -len(item[0]))
+    # Mask reported commands before parsing. Quoted labels in actual calls
+    # remain available. Treat other unmarked prose as a lexical hint only.
+    text = text.replace("’", "'").replace("‘", "'")
+    text = re.sub(r"""(?i)\b(?:says?|said|reads?|mentions?|example|quoted?|titled)\s*[:,]?\s*"""
+                  r"""(?:"[^"]*"|'[^']*'|“[^”]*”|\x60[^\x60]*\x60)""", " ", text)
+    lower = text.translate(str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"))
+    words = list(re.finditer(r"[a-z0-9]+", lower))
+    names = tuple(m[0] for m in words)
+    requested, forbidden, mentions, cuts = [], set(), {}, []
+    previous = 0
+    state = None
+    pos = 0
+    while pos < len(words):
+        start = words[pos].start()
+        found = None
+        for seq, owner, name in by_head.get(names[pos], ()):
+            if names[pos:pos + len(seq)] != seq:
+                continue
+            stop = words[pos + len(seq) - 1].end()
+            if re.fullmatch(r"[a-z0-9 _-]+", lower[start:stop]) and (
+                    not start or lower[start-1] not in "-_") and lower[stop:stop+1] not in ("-", "_"):
+                found = (owner, name, stop, len(seq))
+                break
+        if not found:
+            pos += 1
+            continue
+        owner, name, end, length = found
+        pos += length
+        lead = lower[:start].rstrip(" \x60'\"“$/*:")
+        while article := ARTICLE.search(lead):
+            lead = lead[:article.start()].rstrip()
+        after = lower[end:].lstrip("'\x60\"”*")
+        forced = KEEP.search(lead)
+        negative = NEG.search(lead)
+        called = POS.search(lead)
+        cut = start
+        if forced:
+            state = "request"
+        elif negative:
+            state = "exclude"
+            cut = negative.start()
+        elif called or (start and lower[start-1] in "$/"):
+            state = None if REFERENCE.match(after) else "request"
+        elif (not lead or lead.endswith((".", ";", "!", "?"))) and names[pos-length] in ACTIONS:
+            state = "request"
+        elif state and JOIN.fullmatch(lower[previous:start]):
+            connector = lower[previous:start].strip()
+            # "skip X and prepare Y" starts a new action. "skip X or Y"
+            # carries the exclusion over a second name or verb phrase.
+            if state == "exclude" and connector in {"and", "then", "and then", ", then"} and (
+                    names[pos-length] in ACTIONS):
+                state = "request"
+            else:
+                cut = previous
+        elif re.match(r"^\s+(?:is\s+)?(?:excluded|off limits|forbidden)\b", after):
+            state = "exclude"
+        elif names == tokens(name) or (not lead and re.match(r"^\s+(?:skill|workflow)\b", after)):
+            state = "request"
+        else:
+            state = None
+        previous = end
+        if state == "exclude":
+            forbidden.add(owner)
+            suffix = re.match(r"['\x60\"”*]*(?:\s+(?:skills?|workflow)\b)?", lower[end:])
+            previous = end + (suffix.end() if suffix else 0)
+            cuts.append((cut, previous))
+        else:
+            mentions.setdefault(owner, []).append(name)
+            if state == "request" and owner not in requested:
+                requested.append(owner)
+    for start, end in reversed(cuts):
+        text = text[:start] + " " + text[end:]
+    return " ".join(text.split()).strip(" ,.;:!?"), requested, forbidden, mentions
+
+
+def stems(text):
+    """Coalesce simple English plurals. Exact labels and output tokens stay unchanged."""
+    def singular(s):
+        if len(s) > 4 and s.endswith("ies"):
+            return s[:-3] + "y"
+        if len(s) > 4 and s.endswith("s") and not s.endswith(("ss", "us", "is")):
+            return s[:-1]
+        return s
+    return [singular(w) for w in tokens(text) if w in {"skill", "skills"} or w not in IGNORED]
+
+
+def rank_v3(entries, request):
+    text = remove_modifiers(request["query"])
+    lookup, ordered, denied, mentions = directives(text, entries)
+    mandatory = request.get("required_skill_ids", [])
+    require(set(mandatory) <= {e["id"] for e in entries}, "unknown required skill")
+    conflict = sorted((set(ordered) | set(mandatory)) & denied)
+    mode_only = bool(LEADING.fullmatch(text) or MODEL_PREFIX.fullmatch(text))
+    # Preserve every instruction in original_query. A clause declining to perform
+    # an underlying task describes a boundary and should not outrank the requested work.
+    lookup = re.sub(r"\bwithout\s+(?:actually\s+)?(?:doing|performing|executing|running|solving)\s+"
+                    r"(?:the\s+)?(?:underlying|original|embedded)\b[^.;!?]*", " ", lookup, flags=re.I).strip()
+    terms = stems(lookup) if not mode_only else []
+    if set(terms) <= {"skill", "workflow"} and not ordered:
+        terms = []
+    phrases = set(zip(terms, terms[1:]))
+    unique = set(terms)
+    priority = {owner: i for i, owner in enumerate(ordered)}
+    frequencies = Counter()
+    fields = []
+    for e in entries:
+        title = stems(e["id"])
+        description = stems(e["description"])
+        labels = [title, *[stems(a) for a in e["aliases"]]]
+        vocabulary = set(description).union(*labels)
+        compound = {pair for words in [description, *labels] for pair in zip(words, words[1:])}
+        frequencies.update(vocabulary)
+        fields.append((e, set(title), vocabulary, compound))
+    candidates = []
+    for e, title, vocab, compound in fields:
+        owner = e["id"]
+        if owner in denied:
+            continue
+        matched = sorted(unique & vocab)
+        exact = sorted(set(mentions.get(owner, [])))
+        if mode_only or (not matched and not exact):
+            continue
+        # Rare vocabulary and adjacent terms break ties between tools with
+        # overlapping descriptions. Capability gaps never override an explicit choice.
+        weight = sum(1 + int(4 * frequencies[t] <= len(entries)) for t in matched)
+        weight += 2 * len(title & unique) + 4 * len(phrases & compound)
+        if exact:
+            weight += 4
+        if "mode" in matched and re.search(r"\b(?:settings?|vs|versus|compare|difference|choose|effort)\b", lookup, re.I):
+            weight += 6
+        candidates.append((priority.get(owner, len(priority)), -weight, owner, e, exact, matched))
+    candidates.sort(key=lambda v: v[:3])
+    result = []
+    for _, score, owner, entry, labels, matched in candidates[:request["limit"]]:
+        missing = sorted(set(entry["required_capabilities"]) - set(request["available_capabilities"]))
+        result.append({"id": owner, "path": entry["path"],
+                       "match_kind": "requested" if owner in priority else "mentioned" if labels else "lexical",
+                       "matched_names": labels, "matched_terms": matched, "lexical_overlap": len(matched),
+                       "ranking_points": -score, "skill_sha256": fingerprint(entry["_target"]),
+                       "missing_capabilities": missing,
+                       "capability_status": "missing_declared" if missing else "declared_available"})
+    return {"schema_version": 3, "original_query": request["query"], "lookup": lookup,
+            "requested_skill_ids": ordered, "excluded_skill_ids": sorted(denied),
+            "required_skill_ids": list(mandatory), "conflicts": conflict,
+            "method": "english_commands_then_weighted_terms",
+            "status": "conflict" if conflict else "needs_task" if mode_only else "suggestions" if result else "no_match",
+            "candidate_count": len(candidates), "omitted_count": len(candidates) - len(result),
+            "suggestions": result, "assessment": "Review meaning, constraints and actual capabilities before use. No dispatch or approval."}
+
+
 def route(catalog: object, request: object, root: Path) -> dict:
     entries = validate_catalog(catalog, root)
     request = validate_request(request)
+    if request["schema_version"] == 3:
+        return rank_v3(entries, request)
     intent = request.get("intent")
     excluded = set(intent["excluded_skill_ids"]) if intent else set()
     require(excluded <= {entry["id"] for entry in entries}, "excluded skill is not in catalog")
@@ -219,16 +442,29 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", required=True, type=Path)
     parser.add_argument("--root", required=True, type=Path)
-    parser.add_argument("--request", required=True, type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--request", type=Path)
+    source.add_argument("--query", help="English request using contract 3")
+    parser.add_argument("--capability", action="append", default=[])
+    parser.add_argument("--require-skill", action="append", default=[])
+    parser.add_argument("--limit", type=int, choices=range(1, 6))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     try:
-        result = route(load_json(args.catalog), load_json(args.request), args.root)
+        if args.request:
+            require(not args.capability and not args.require_skill and args.limit is None,
+                    "Use --capability, --require-skill and --limit with --query only")
+            request = load_json(args.request)
+        else:
+            request = {"schema_version": 3, "query": args.query, "limit": args.limit or 3,
+                       "available_capabilities": args.capability, "required_skill_ids": args.require_skill}
+        result = route(load_json(args.catalog), request, args.root)
         rendered = json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
         if args.output:
             write_new(args.output, rendered)
         else:
-            print(rendered, end="")
+            # JSON on a redirected Windows stream may contain Unicode from the original query.
+            print(json.dumps(result, indent=2, ensure_ascii=True, allow_nan=False))
         return 0
     except (ValidationError, OSError) as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)

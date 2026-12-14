@@ -1,6 +1,6 @@
 ---
 name: independent-model-audit
-description: Audit a declared debt and coverage snapshot by recomputing balances, debt service, DSCR and covenant results from mapped inputs. Use when reviewing model correctness, testing a model before freezing regression outputs, or investigating plausible-looking but inconsistent financial results. Reports every comparison and missing observation; the bundled helper does not extract or recalculate Excel files.
+description: Recompute the closing balance from opening debt, draws and principal paid. Check debt service, DSCR and covenant results from mapped inputs. Check whether a reported coverage breach reflects a shortfall or a calculation error. Audit model correctness before freezing regression outputs. Report missing observations and inconsistent results. The helper does not extract or recalculate Excel files.
 compatibility: Python 3.11+; standard library only.
 ---
 

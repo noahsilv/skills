@@ -23,6 +23,27 @@ Use `--output /tmp/new-route.json` to write a new result file. Output paths may
 not already exist. A catalog-wide validation failure returns exit 2 and a JSON
 error on stderr; a valid result, including no matches, returns exit 0.
 
+## Route an English request
+
+After the demo has created its catalog, try a mixed request from this package.
+
+```sh
+python scripts/route.py --catalog /tmp/skill-router-demo/catalog.json \
+  --root /tmp/skill-router-demo/catalog-root \
+  --query "Persistent mode. Use sheet inspection. Skip claim review." \
+  --capability python3.11 --limit 2
+```
+
+The first suggestion is `table-inspector`. The required `office-engine` is
+missing from the declaration. The alias `claim review` excludes `claim-review`
+before the limit applies. Add `--require-skill claim-review` to see a conflict.
+Both the exclusion and the requirement stay visible.
+
+Use a request file for sensitive prompts to keep their text out of shell
+history. `--query` selects contract 3. Repeat `--capability` and
+`--require-skill` to declare available capabilities and mandatory owners.
+The default limit is three. These options cannot override a request file.
+
 ## Catalog contract
 
 ```json
@@ -59,7 +80,7 @@ whitespace. Aliases and capabilities have at most 100 entries each and each
 entry is at most 100 characters. Capabilities use lowercase letters, digits,
 hyphens, and dots, for example `python3.11` or `office-engine`.
 
-## Request contract
+## Original request contract, version 1
 
 ```json
 {
@@ -76,7 +97,39 @@ Available capabilities are exact declarations; aliases for capabilities are
 not inferred. Both JSON files must be UTF-8 and at most 2 MiB. Duplicate JSON
 keys, nonfinite numbers, unknown keys, and wrong types are rejected.
 
-## Ranking and output
+## English commands, version 3
+
+Use the same four keys as version 1 with `schema_version` set to 3.
+Optionally include `required_skill_ids`, a list of unique exact catalog IDs.
+The input catalog still uses schema 1. The new mode is opt-in.
+
+- `original_query` retains the exact input. `lookup` separates outer mode
+  instructions, common reported examples and negative commands from the
+  words being ranked. Version 3 accepts line breaks and tabs. Whitespace
+  is normalized only for lookup. A delimited label such as “Model X.” can
+  introduce a request. A comparison between model versions stays intact.
+  Only the original should be passed on.
+- Commands such as “use”, “run”, “skip”, “avoid” and “do not use” apply to
+  full IDs and aliases. Delimited lists can inherit the preceding command.
+  “Don’t use either X or the Y skill” excludes both recognized labels.
+  “Don't skip” requests the owner. A new imperative starts a new instruction.
+- `requested_skill_ids` preserves explicit order. An exclusion filters the
+  whole list. If an excluded ID is also required or requested, it appears
+  in `conflicts`. Resolve that scope before continuing. Required checks are
+  caller declarations and remain visible even when outside the result limit.
+- Suggestions distinguish `requested`, `mentioned` and `lexical` matches.
+  Ranking favors requested order, adjacent words, rare terms and title matches.
+  `matched_terms` uses simple English plural normalization. `ranking_points`
+  records the weighting. Exact ties sort by ID.
+- `status` is `conflict`, `needs_task`, `suggestions` or `no_match`. Exit
+  zero means the report was generated. An empty list or conflict still needs
+  attention. No suggestion can authorize execution or waive a required check.
+
+The parser recognizes common English forms. It may misread quoted material,
+nested negation or the boundary of a list. For uncertain cases, use a reviewed
+version 2 request. No wording changes the host's actual mode.
+
+## Reviewed intent and ranking in versions 1 and 2
 
 Request version 2 adds a required `intent` object with exactly `normalized_query`,
 `excluded_skill_ids`, `reviewer`, and `rationale`. The original `query` remains
@@ -111,9 +164,9 @@ tested. The example's readable result is [examples/output.md](examples/output.md
 
 ## Limits and engineering choices
 
-This is an explainable lexical baseline, not a semantic classifier. It does not
-infer synonyms, handle negation, assess instruction quality, or prove that a
-suggestion is appropriate. Quoted and negated aliases still match. A hash
+These contracts provide lexical suggestions. Version 1 can match quoted and
+negated aliases. Version 2 filters the reviewed list. Version 3 recognizes
+bounded English directives. Review meaning before dispatch. A hash
 identifies file bytes and says nothing about correctness or safety. The script
 never executes discovered skills, imports their Python, traverses companions,
 opens connectors, or dispatches agents. A caller reviews selected instructions

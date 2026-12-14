@@ -13,6 +13,49 @@ regression = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(regression)
 
 
+class FormulaChecks(unittest.TestCase):
+    def setUp(self):
+        self.base = {"schema_version": 2, "label": "before", "value_basis": "formula_text",
+                     "source_sha256": "0" * 64, "items": [
+                         {"id": "cash", "sheet": "Model", "cell": "B5", "unit": "USD",
+                          "period": "FY25", "value": "=B3-B2"}]}
+        self.current = copy.deepcopy(self.base)
+        self.current["source_sha256"] = "1" * 64
+
+    def test_exact_formula_drift(self):
+        result = regression.compare(self.base, self.current)
+        self.assertEqual(result["status"], "PASS")
+        self.assertEqual(result["calculation"], "formula_text_only")
+        self.current["items"][0]["value"] = "=170"
+        self.assertEqual(regression.compare(self.base, self.current)["status"], "FAIL")
+        change = {"schema_version": 1, "changes": [{"id": "cash", "reason": "temporary example"}]}
+        self.assertEqual(regression.compare(self.base, self.current, change)["status"], "REVIEW")
+
+    def test_moved_cell_is_not_silently_equivalent(self):
+        self.current["items"][0]["cell"] = "C5"
+        self.assertEqual(regression.compare(self.base, self.current)["counts"]["BASIS_CHANGED"], 1)
+
+    def test_malformed_formula_location_and_repeated_watch(self):
+        for key, value in (("cell", "XFE1"), ("cell", "A1048577"), ("value", " =12"),
+                           ("value", "="), ("value", 170), ("sheet", "")):
+            broken = copy.deepcopy(self.base)
+            broken["items"][0][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(regression.ContractError):
+                regression.validate_snapshot(broken)
+        self.current["items"].append(dict(self.current["items"][0], id="another"))
+        with self.assertRaises(regression.ContractError):
+            regression.validate_snapshot(self.current)
+
+    def test_snapshot_type_and_hash_required(self):
+        with self.assertRaises(regression.ContractError):
+            regression.compare(self.base, snapshot())
+        for field in ("source_sha256", "schema_version"):
+            broken = copy.deepcopy(self.base)
+            del broken[field]
+            with self.assertRaises(regression.ContractError):
+                regression.validate_snapshot(broken)
+
+
 def snapshot():
     return {"schema_version": 1, "label": "Synthetic baseline", "value_basis": "literal", "items": [
         {"id": "profit", "value": 250, "unit": "USD thousands", "period": "FY2025"},

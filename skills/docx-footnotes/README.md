@@ -1,4 +1,4 @@
-# docx-footnotes
+# Native Word footnotes
 
 A small, dependency-free workflow for inserting native Word footnotes into a new document copy. It can create a missing footnotes part, preserve existing notes, and reject edits it cannot safely represent.
 
@@ -16,6 +16,10 @@ python scripts/add_footnotes.py example.docx annotated.docx --notes examples/not
 The expected result is `STRUCTURALLY_CHECKED`, with two inserted notes and `visual_validation: NOT_RUN`. The generator fails if `example.docx` already exists. The editor also refuses to replace an existing `annotated.docx`.
 
 Open `annotated.docx` in your intended editor to inspect marker/footnote correspondence and layout. This repository's checks exercise package structure, preservation and error handling. They are not Microsoft Word rendering certification.
+
+## Before sharing the copy
+
+Trace each entry in the [sample note map](examples/notes.json) to its marker and the corresponding native note. Confirm existing notes survive the edit and check page breaks in the target editor. A structural pass leaves the visible layout unchecked.
 
 ## Test
 

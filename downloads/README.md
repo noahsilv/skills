@@ -1,34 +1,61 @@
-# Finance skill downloads
+# Download an individual skill
 
-Each `.skill` archive contains the source files of one public package, including its instructions, examples, license and tests. The worked examples use synthetic data. Use is subject to the [repository license](../LICENSE).
+Each `.skill` file is a ZIP archive with one package directory. Open the guide
+to review its purpose and limits, or choose the archive and use GitHub's
+download control. Use is subject to the [license](../LICENSE).
 
-## Choose a package
-
-| Finance task | Download | Read the worked example |
-| --- | --- | --- |
-| Analyze historical financial statements and check six accounting reconciliations | [Financial statement analysis](financial-statement-analysis.skill) | [Statement checks and metrics](../skills/financial-statement-analysis/examples/README.md) |
-| Plan an update from reported actuals to a forecast model | [Actuals update planner](actuals-update-planner.skill) | [Period, scale and sign mapping](../skills/actuals-update-planner/examples/README.md) |
-| Calculate the dated cash payments on a fixed-rate facility | [Debt schedule](debt-schedule.skill) | [Draws, principal and interest](../skills/debt-schedule/examples/README.md) |
-| Stress operating assumptions and compare debt service coverage | [Scenario analysis](scenario-analysis.skill) | [Operating case and debt handoff](../skills/scenario-analysis/examples/README.md) |
-| Compare refinancing with capital spending at closing | [Financing pro forma](financing-pro-forma.skill) | [Uses of proceeds and closing balances](../skills/financing-pro-forma/README.md) |
+| Package guide | What to try | Download |
+|---|---|---|
+| [Financial statement analysis](../skills/financial-statement-analysis/README.md) | Reconcile six accounting identities | [financial-statement-analysis.skill](financial-statement-analysis.skill) |
+| [Actuals update planner](../skills/actuals-update-planner/README.md) | Map reported data to forecast inputs | [actuals-update-planner.skill](actuals-update-planner.skill) |
+| [Financing pro forma](../skills/financing-pro-forma/README.md) | Compare refinancing with capital spending | [financing-pro-forma.skill](financing-pro-forma.skill) |
+| [Debt schedule](../skills/debt-schedule/README.md) | Trace principal and dated cash interest | [debt-schedule.skill](debt-schedule.skill) |
+| [Scenario analysis](../skills/scenario-analysis/README.md) | Stress operating cash using explicit assumptions | [scenario-analysis.skill](scenario-analysis.skill) |
+| [Workbook tieout](../skills/workbook-tieout/README.md) | Compare mapped Excel cells and units | [workbook-tieout.skill](workbook-tieout.skill) |
+| [Independent model audit](../skills/independent-model-audit/README.md) | Recompute debt service and coverage | [independent-model-audit.skill](independent-model-audit.skill) |
+| [Model regression testing](../skills/model-regression-testing/README.md) | Detect changed formulas and unexpected output movement | [model-regression-testing.skill](model-regression-testing.skill) |
+| [Evidence ledger](../skills/evidence-ledger/README.md) | Preserve accepted figures and proposed revisions | [evidence-ledger.skill](evidence-ledger.skill) |
+| [Diligence request tracker](../skills/diligence-request-tracker/README.md) | Check returned requests and scoped waivers | [diligence-request-tracker.skill](diligence-request-tracker.skill) |
+| [Evidence brief](../skills/evidence-brief/README.md) | Write a decision update from supplied evidence | [evidence-brief.skill](evidence-brief.skill) |
+| [Document review coverage](../skills/document-review-coverage/README.md) | Match reviewer records to the saved draft | [document-review-coverage.skill](document-review-coverage.skill) |
+| [Native Word footnotes](../skills/docx-footnotes/README.md) | Insert citations while preserving existing notes | [docx-footnotes.skill](docx-footnotes.skill) |
+| [Office package audit](../skills/office-package-audit/README.md) | Inspect file structure and review hidden content | [office-package-audit.skill](office-package-audit.skill) |
+| [Skill router](../skills/skill-router/README.md) | Find a workflow and check exclusions | [skill-router.skill](skill-router.skill) |
+| [Artifact quality gate](../skills/artifact-quality-gate/README.md) | Identify stale or missing checks | [artifact-quality-gate.skill](artifact-quality-gate.skill) |
+| [Prompt optimizer](../skills/prompt-optimizer/README.md) | Write a verifiable prompt or handoff | [prompt-optimizer.skill](prompt-optimizer.skill) |
+| [Bloomberg workbooks](../skills/bloomberg-workbooks/README.md) | Build an offline BDP formula matrix | [bloomberg-workbooks.skill](bloomberg-workbooks.skill) |
+| [Capital IQ workbooks](../skills/capiq-workbooks/README.md) | Preserve supplied formulas and output areas | [capiq-workbooks.skill](capiq-workbooks.skill) |
+| [Financial data retrieval](../skills/financial-data-retrieval/README.md) | Retrieve a series with recorded data gaps | [financial-data-retrieval.skill](financial-data-retrieval.skill) |
+| [MCP API integration](../skills/mcp-api-integration/README.md) | Test a local adapter on synthetic data | [mcp-api-integration.skill](mcp-api-integration.skill) |
 
 ## Inspect a package
 
-Open the archive with a ZIP reader and extract the package. Start with its README for the financial question and example command. `SKILL.md` gives the agent workflow. Use a new directory outside the repository for outputs you retain.
+Each download contains `SKILL.md`, a README, its license and the referenced
+examples. Nineteen also contain code and tests. The evidence brief and prompt
+optimizer are instruction-only. Their worked responses illustrate judgment
+calls. Source-only review prompts stay in each package's `evals` directory
+in the repository.
 
-The scenario package can run the operating case on its own. To calculate contractual debt payments and carry them into the operating case, also download the debt schedule package.
+Extract one package to a new directory. Follow its README for dependencies,
+commands and limitations. The operating scenario runs on its own. To feed
+it contractual debt payments, also download the debt schedule. Multi-package
+[walkthroughs](../harnesses/README.md) run from a repository checkout.
 
-## Verify a download
+## Verify the files
 
-The [release manifest](../release-manifest.json) lists the SHA-256 digest and size of each archive. To check all five against their source files, run the following commands from a repository checkout with the development requirements installed.
+The [manifest](../release-manifest.json) records the SHA-256 digest and size
+of every download. From a checkout with the development requirements installed,
+run the following commands.
 
 ```sh
+python scripts/build_downloads.py --check
 python scripts/validate.py --manifest
 python scripts/test_downloads.py
 ```
 
-The first command compares every archive member with its corresponding public source file. The skill packager leaves two authoring files in the repository, the [actuals review prompts](../skills/actuals-update-planner/evals/evals.json) and [statement analysis prompts](../skills/financial-statement-analysis/evals/evals.json). The executable tests ship with all five packages.
-
-The second command extracts each verified package into its own temporary directory and runs its tests there. All 121 tests passed across the five downloads on Ubuntu. Some tests require a filesystem with link support. See the [recorded CI run](https://github.com/noahsilv/skills/actions/runs/45125961888).
-
-The [harnesses](../harnesses/README.md) run across packages from a repository checkout. Their guides show the inputs, commands and evidence for each financial review.
+The build uses fixed member order, timestamps, permissions and uncompressed
+ZIP entries. The checks compare each member to its public source and the
+entire archive to a fresh build. The last command extracts verified archives
+separately, runs executable suites and checks instruction-only resources.
+See the [validation record](../docs/VALIDATION.md) for results and exceptions.
+Downloading or building a file leaves installation to the chosen host.

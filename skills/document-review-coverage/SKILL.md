@@ -1,6 +1,6 @@
 ---
 name: document-review-coverage
-description: Inventory a Markdown or plain-text document, record review judgments for each declared unit and check, and reconcile the records against the current source. Use for a document review coverage audit, a review proposal sheet, or tracking reviewer comments and supported revisions. Finds missing or duplicate review slots, stale artifacts, unmatched quotations, and unresolved work. Coverage is a recordkeeping check; it does not certify that judgments or proposed revisions are correct. Does not edit the document or inspect Word/PDF layout.
+description: Review a Markdown or plain-text document one block at a time. Track which required checks cover a memo paragraph after it is edited. Inventory blank-line-separated units, record reviewer judgments and reconcile proposed revisions. Find missing or duplicate review slots, stale quotations and unresolved work. The helper cannot judge reasoning or inspect Word or PDF layout.
 license: See LICENSE.
 compatibility: Python 3.11+ and the standard library. Inputs are local UTF-8 .md/.txt files and JSON review records. No network service is used.
 ---

@@ -24,6 +24,10 @@ python scripts/audit.py /tmp/office-audit-demo/broken.docx
 
 Expected exits are 0, 1 and 2 respectively. Run each command even though the latter two deliberately return a nonzero status. The second file contains a hidden sheet and synthetic metadata. The third has a broken main-document relationship. The generator refuses to overwrite existing demonstration files.
 
+## If Office asks to repair a file
+
+Keep the original and the repaired copy separate. Use the findings to locate a broken relationship or missing part in the original, then inspect the repaired copy for lost content. Record which version actually opened. See the [workflow](SKILL.md) for interpreting exit codes.
+
 ## What is checked
 
 - ZIP member paths, exact and ASCII case-equivalent duplicates, original names before ZIP-library normalization, encryption flags, supported compression, CRC/read failures and resource limits.

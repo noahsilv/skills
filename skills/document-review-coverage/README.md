@@ -2,6 +2,10 @@
 
 Keep reviewer records tied to the text and review inventory they cover. The portable workflow and independently implemented Python helper inventory content blocks and reconcile unit/check pairs. They retain comments and proposed changes, and flag changed scope, stale files and missing quote spans.
 
+## Count the review work
+
+A four-paragraph memo with blank lines between paragraphs and two required checks has eight review slots. A duplicate entry cannot fill a missing slot. Even if all eight are present, inspect any open revision before relying on the draft.
+
 ## Run the example
 
 Follow the [example guide](examples/README.md) to compare complete records, missing checks and a review tied to an earlier document. The complete case still has an unresolved revision. Reducing the checklist changes the scope and invalidates the earlier records.

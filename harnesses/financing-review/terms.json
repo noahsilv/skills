@@ -1,0 +1,22 @@
+{
+  "accepted": {
+    "id": "D-7", "date": "2029-11-12", "amount": "90", "unit": "millions",
+    "currency": "USD", "status": "approved", "scope": "existing limit"
+  },
+  "memo": {
+    "amount": "100", "currency": "USD", "unit": "millions",
+    "effective": "2030-01-01", "period": "Y1", "status": "proposed"
+  },
+  "offer": {
+    "amount": "100000", "currency": "USD", "unit": "thousands",
+    "effective": "2030-01-01", "period": "Y1", "status": "proposed"
+  },
+  "risk": {
+    "amount": "100", "currency": "USD", "unit": "millions",
+    "effective": "2030-01-01", "period": "Y1", "status": "proposed"
+  },
+  "replacement_offer": {
+    "amount": "105", "currency": "EUR", "unit": "millions",
+    "effective": "2031-01-01", "period": "Y2", "status": "approved"
+  }
+}

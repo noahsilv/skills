@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "items": [
+    {"id": "cash-less-profit", "sheet": "Model", "cell": "B5", "unit": "USD thousands", "period": "FY2025"},
+    {"id": "twice-profit", "sheet": "Model", "cell": "B6", "unit": "USD thousands", "period": "FY2025"}
+  ]
+}
