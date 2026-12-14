@@ -8,7 +8,7 @@ Linux with the dependency versions pinned in `requirements-dev.txt`.
 
 | Check | Observed result |
 |---|---|
-| Executable packages | 571 tests across 19 skills from source and the same 571 from isolated archive extractions. The source suites also passed under Python 3.12. |
+| Executable packages | 573 tests across 19 skills from source and the same 573 from isolated archive extractions. The source suites also passed under Python 3.12. |
 | Standalone files | All 21 archives rebuilt byte for byte. The two instruction-only packages include local examples and references. Their [worked responses](PROMPT_EVALUATIONS.md) received separate self-review. |
 | Commands from the extracted packages | 45 example commands completed with their expected exit codes. Twelve intentionally report discrepancies, incomplete checks or review conditions. |
 | Walkthroughs | All eight cases passed, including 45 harness tests. The optional LibreOffice run checked 44 saved formula results against an independent calculation. |
@@ -31,7 +31,9 @@ Linux with the dependency versions pinned in `requirements-dev.txt`.
   On 39 pre-existing package prompts, first choices rose from 25 to 30 and
   top-three matches fell from 34 to 33.
 
-The local calculation engine was LibreOfficeDev 26.8.0.0.alpha0. These tests
+The evidence-directory check accepts two spellings of the same directory,
+including a Windows short name. It still rejects linked paths, changed
+directories and hard-linked exhibits. The local calculation engine was LibreOfficeDev 26.8.0.0.alpha0. These tests
 do not establish desktop Excel or Word behavior, live provider access or
 independent professional approval.
 

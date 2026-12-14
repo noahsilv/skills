@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "examples"))
@@ -105,6 +106,26 @@ class FollowupTests(unittest.TestCase):
     def test_caller_can_use_relative_parent_to_select_evidence_directory(self):
         self.evidence = self.evidence / ".." / "evidence"
         self.assertEqual(self.report()["counts"]["delivered"], 1)
+
+    def test_another_spelling_of_the_same_evidence_directory(self):
+        # Simulate a host that expands a short directory name during resolution.
+        alternate = self.evidence / ".." / "evidence"
+        self.assertNotEqual(alternate, self.evidence)
+        with patch.object(Path, "resolve", return_value=alternate):
+            store = followup.Evidence(self.evidence)
+        store.verify(self.findings[0]["evidence"])
+        with patch.object(Path, "resolve", return_value=self.folder):
+            with self.assertRaisesRegex(t.Invalid, "directory changed"):
+                followup.Evidence(self.evidence)
+
+    def test_linked_evidence_directory_is_rejected(self):
+        alias = self.folder / "alias"
+        try:
+            alias.symlink_to(self.evidence, target_is_directory=True)
+        except OSError as exc:
+            self.skipTest(str(exc))
+        with self.assertRaisesRegex(t.Invalid, "without links"):
+            followup.Evidence(alias)
 
     def test_symbolic_link_rejected(self):
         alias = self.evidence / "alias.txt"

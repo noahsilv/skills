@@ -58,8 +58,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "sha256": "76ee113509258e350a84f78db34b4c2db20f0feb97604979eedabdfa34bd409c",
-      "bytes": 10711
+      "sha256": "7dae23339a7e85c1fbc52f85b04c7dfc927b4fa3bdbedf3203117405f4f0c3fc",
+      "bytes": 10894
     },
     {
       "path": "docs/case-studies/data-and-model-review.md",
@@ -133,8 +133,8 @@
     },
     {
       "path": "downloads/diligence-request-tracker.skill",
-      "sha256": "0c30a8129ebdc82fb06e2cf4e785eb764518a8ab4b8fd6f330c42026357268a7",
-      "bytes": 104267
+      "sha256": "a6cfdc508aba519c5bc236b8f9dfbf1fc2ba901d5497ff6652b3af4061ccc12a",
+      "bytes": 105761
     },
     {
       "path": "downloads/document-review-coverage.skill",
@@ -863,8 +863,8 @@
     },
     {
       "path": "skills/diligence-request-tracker/scripts/followup.py",
-      "sha256": "6ba1242fe80a0c98c72ddf187fa0e49f381ffcc9383dff5d2e9b8de2b6bde80e",
-      "bytes": 10953
+      "sha256": "010c893ab265b036f25d2399b389c368f965110c0cb0715c273b18f49ad42669",
+      "bytes": 11444
     },
     {
       "path": "skills/diligence-request-tracker/scripts/tracker.py",
@@ -873,8 +873,8 @@
     },
     {
       "path": "skills/diligence-request-tracker/tests/test_followup.py",
-      "sha256": "dadba09419b456e1233d31dfbe9357e47fac154123dd09aee06f22e36f9489bb",
-      "bytes": 7686
+      "sha256": "ffb280beef8abb3e0f7ca202febc7ed1953c7c7f67a2c3f9c8781bd992c55048",
+      "bytes": 8689
     },
     {
       "path": "skills/diligence-request-tracker/tests/test_tracker.py",

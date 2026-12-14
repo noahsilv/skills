@@ -7,6 +7,7 @@ import os
 from collections import Counter, defaultdict
 from pathlib import Path
 import re
+import stat
 import sys
 
 import tracker as t
@@ -54,14 +55,23 @@ def scope_parts(scope, proposal):
     return parts
 
 
+def is_link(path):
+    # Junctions are not always reported as symlinks by Python on Windows.
+    return path.is_symlink() or (os.name == "nt" and
+                                 path.lstat().st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+
+
 class Evidence:
     """Only read reviewer-selected plain text within one trusted local directory."""
 
     def __init__(self, root):
         supplied = Path(root).absolute()
-        self.root = Path(os.path.abspath(supplied))
-        t.require(supplied.is_dir() and all(not p.is_symlink() for p in (supplied, *supplied.parents))
-                  and supplied.resolve() == self.root, "use a real evidence directory without links")
+        t.require(supplied.is_dir() and not any(is_link(p) for p in (supplied, *supplied.parents)),
+                  "use a real evidence directory without links")
+        # A Windows temporary path may use an 8.3 alias. Compare directory
+        # identity after checking the caller's path, then use the resolved name.
+        self.root = supplied.resolve(strict=True)
+        t.require(self.root.samefile(Path(os.path.abspath(supplied))), "evidence directory changed")
         self.files = {}
         self.size = 0
 
@@ -78,8 +88,8 @@ class Evidence:
         if name not in self.files:
             t.require(len(self.files) < MAX_FILES, "too many evidence files")
             path = self.root / name
-            t.require(not path.is_symlink() and path.is_file() and path.stat().st_nlink == 1 and
-                      path.resolve().parent == self.root, "missing or linked evidence file")
+            t.require(path.is_file() and not is_link(path) and path.stat().st_nlink == 1 and
+                      path.resolve(strict=True).parent.samefile(self.root), "missing or linked evidence file")
             raw = t.read_bytes(path)
             self.size += len(raw)
             t.require(self.size <= MAX_EVIDENCE_BYTES and b"\0" not in raw, "invalid or oversized evidence")
