@@ -29,9 +29,25 @@ Read the [first export](examples/outputs/client-round-1.csv),
 intended for client delivery; internal JSON files and reports can contain private
 notes and historical responses. No files are transmitted by these commands.
 
+## What remains open in round two?
+
+A borrower returns the accounts, promises the notes and supplies a waiver
+covering only the tax certificate. The permit register and the reply disagree.
+The site plan needs consent. The insurance reply was cleared.
+
+```sh
+python examples/followup_demo.py /tmp/round-two
+```
+
+Open `report.json` in that new directory. Of six parts, four need follow-up.
+The old insurance reply remains in the history. The report links the
+contradictory permit claim to both the response and the dated register.
+[Check the files again](references/followup.md) to detect a changed exhibit.
+No response is applied and no request is closed by this step.
+
 ## Commands
 
-Prefix with `python scripts/tracker.py`:
+Run the tracker subcommands with `python scripts/tracker.py`.
 
 | Command | Result |
 |---|---|
@@ -89,8 +105,8 @@ remain open. Request wording cannot be changed through a client return.
 
 Hashes are not signatures, reviews are not authenticated, and manual modification
 of an entire JSON history is outside this helper's protections. The helper does
-not lock other applications, merge competing tracker branches, verify source
-document contents, open evidence links, judge response adequacy or perform legal,
+not lock other applications, merge competing tracker branches, authenticate sources,
+open client evidence links, judge response adequacy or perform legal,
 credit or investment diligence. A stale export must be reconciled against its
 original snapshot before a human resolves any later competing changes.
 

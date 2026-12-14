@@ -1,6 +1,6 @@
 ---
 name: model-regression-testing
-description: Detect unexpected changes to a model's watched outputs using immutable JSON snapshots, explicit intended-change declarations and typed comparisons. Use before and after actuals updates, formula edits, scenario rewiring or other changes to an already reviewed model. Includes an optional read-only XLSX exporter.
+description: Compare two versions of a forecast workbook against an immutable baseline. Check watched outputs against frozen values with explicit tolerances. Find unexpected differences after a formula edit, an assumption change, an actuals update or a scenario run. Use typed JSON snapshots and intended-change declarations. An optional read-only XLSX exporter captures selected values or formula text.
 compatibility: Python 3.11+; JSON comparison uses the standard library. Optional XLSX export requires openpyxl 3.1.5.
 ---
 
@@ -42,7 +42,14 @@ python scripts/export_workbook.py model.xlsx --watch watch.json --label "Before 
 
 The helper reads only specified single cells, records the source file's SHA-256, and writes a new snapshot. Existing destinations are refused. It supports `.xlsx`, not macros or encrypted files. Unit and period labels come from the watch map; verify them against the workbook. Dates/times require explicit normalization outside this exporter.
 
-Mapped formulas are blocked unless `--allow-cached-values` is supplied. That flag only reads last-saved formula results. Missing caches and spreadsheet errors remain blocked. An exported snapshot containing any formula cache is marked `saved_formula_cache`; comparisons using it cannot return PASS. A hash identifies a file, not proof that its formulas were recalculated. Do not relabel cached values as literal to obtain a pass.
+For a value snapshot, mapped formulas are blocked unless `--allow-cached-values` is supplied. That flag only reads last-saved formula results. Missing caches and spreadsheet errors remain blocked. An exported snapshot containing any formula cache is marked `saved_formula_cache`; comparisons using it cannot return PASS. A hash identifies a file, not proof that its formulas were recalculated. Do not relabel cached values as literal to obtain a pass.
+
+For a formula check, use a separate map and `--formula-text` on each
+workbook. Compare the new snapshots with `regression.py`. Use the same
+watch IDs and addresses. Investigate changed formulas even when cached
+values agree. A literal replacement, blank or unsupported formula makes
+the export incomplete. Formula text can contain private data. Keep the
+snapshot with the workbook. See the [worked example](examples/README.md).
 
 ## Deliver
 

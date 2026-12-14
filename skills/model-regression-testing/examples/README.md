@@ -10,13 +10,13 @@ python scripts/regression.py examples/baseline.json examples/current.json --decl
 
 Expected exit **1 / FAIL**: one STABLE check, one EXPECTED_CHANGED profit item, and one REGRESSION cash item. A user could verify that the cash effect is correct and document it; the script cannot make that judgment. Comparing `baseline.json` with itself without declarations exits **0 / PASS**. Doing so with the example declarations exits **3 / REVIEW**, since profit was expected to change but did not.
 
-## Snapshot schema
+## Value snapshot schema
 
 The example files show the complete required structure:
 
 - `schema_version`: integer `1`.
 - `label`: nonempty description of the state.
-- `value_basis`: `literal` or `saved_formula_cache`. These are the only supported bases; the tool cannot attest to recalculation.
+- `value_basis`: `literal` or `saved_formula_cache`. Neither attests to recalculation.
 - `items`: nonempty list of objects with unique `id`, `value`, `unit`, and `period`.
 - Optional `source_sha256`: lowercase 64-character SHA-256 of the source artifact.
 
@@ -52,4 +52,26 @@ python scripts/export_workbook.py /tmp/regression-workbooks/current.xlsx --watch
 python scripts/regression.py /tmp/exported-baseline.json /tmp/exported-current.json --declarations examples/changes.json --out /tmp/exported-report.json
 ```
 
-The final command intentionally exits **1** with the same three outcomes. Use fresh output paths each time. The generated workbooks contain only literal synthetic values; no formula evaluation is simulated. `watch.json` supplies the explicit cell mappings. The exporter refuses missing sheets, blank cells, unsupported types and spreadsheet errors. It never saves the source workbook.
+The final command intentionally exits **1** with the same three outcomes. Use fresh output paths each time. The first watch map covers literal synthetic values. Two other cells contain formulas without caches. `watch.json` supplies the explicit cell mappings. The exporter refuses missing sheets, blank cells, unsupported types and spreadsheet errors. It never saves the source workbook.
+
+## Check linked formulas separately
+
+Use the workbooks created above and the [formula map](formulas.json).
+
+```sh
+python scripts/export_workbook.py /tmp/regression-workbooks/baseline.xlsx --watch examples/formulas.json --label before --formula-text --out /tmp/formulas-before.json
+python scripts/export_workbook.py /tmp/regression-workbooks/current.xlsx --watch examples/formulas.json --label after --formula-text --out /tmp/formulas-after.json
+python scripts/regression.py /tmp/formulas-before.json /tmp/formulas-after.json
+```
+
+The comparison exits 1. In B5, `=170` replaced `=B3-B2`. B6 still contains
+`=2*B2`. No formula has been calculated. A stable formula may still give a
+different number if an input changes.
+
+Version 2 formula snapshots use `formula_text` and require `source_sha256`.
+Each watch item keeps its `sheet` and `cell` alongside `id`, `unit`, `period`
+and the formula string in `value`. Comparisons are exact on the ordinary
+formula strings exposed by openpyxl. Moved cells fail. Changes declared in
+advance require review. A mixed formula and value comparison is invalid.
+No semantic equivalence, array formulas, dependencies, defined names or
+unlisted cells are checked.

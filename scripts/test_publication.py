@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 import check_publication as scan
 import validate
@@ -91,7 +91,10 @@ class ArchiveSourceTests(unittest.TestCase):
     def check(self, files, comment=b""):
         with ZipFile(self.archive, "w") as archive:
             for name, value in files.items():
-                archive.writestr(name, value)
+                info = ZipInfo(name)
+                info.create_system = 3
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info, value)
             archive.comment = comment
         with patch.object(validate, "ROOT", self.root):
             validate.verify_download(self.archive, "example", [self.source])
@@ -100,6 +103,43 @@ class ArchiveSourceTests(unittest.TestCase):
         self.check({"example/SKILL.md": self.source.read_bytes()})
         with self.assertRaisesRegex(ValueError, "differs from source"):
             self.check({"example/SKILL.md": b"public version 2"})
+
+    def test_reproducible_archive_and_source_only_prompts(self):
+        prompts = self.source.parent / "evals" / "evals.json"
+        prompts.parent.mkdir()
+        prompts.write_bytes(b"[]")
+        readme = self.source.parent / "README.md"
+        readme.write_bytes(b"Read me")
+        files = [self.source, readme, prompts]
+        with patch.object(validate, "ROOT", self.root), patch.object(
+                validate, "SOURCE_ONLY", {"example/evals/evals.json"}):
+            built = validate.archive_bytes("example", files)
+            self.assertEqual(built, validate.archive_bytes("example", list(reversed(files))))
+            self.archive.write_bytes(built)
+            validate.verify_download(self.archive, "example", files)
+            with ZipFile(self.archive) as archive:
+                self.assertEqual(archive.namelist(), ["example/README.md", "example/SKILL.md"])
+
+    def test_unsafe_member_type_or_trailing_bytes_rejected(self):
+        with patch.object(validate, "ROOT", self.root):
+            with ZipFile(self.archive, "w") as archive:
+                info = ZipInfo("example/SKILL.md")
+                info.create_system = 3
+                info.external_attr = 0o120777 << 16
+                archive.writestr(info, self.source.read_bytes())
+            with self.assertRaisesRegex(ValueError, "deterministic build"):
+                validate.verify_download(self.archive, "example", [self.source])
+            self.archive.write_bytes(validate.archive_bytes("example", [self.source]) + b"extra")
+            with self.assertRaisesRegex(ValueError, "deterministic build"):
+                validate.verify_download(self.archive, "example", [self.source])
+
+    def test_rejects_unexpected_distribution_sources(self):
+        with patch.object(validate, "ROOT", self.root):
+            for name in (".local.txt", "review.xlsx", "SKILL.MD"):
+                file = self.source.parent / name
+                file.write_bytes(b"unreviewed")
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    validate.archive_bytes("example", [self.source, file])
 
     def test_missing_extra_and_commented_archives_are_rejected(self):
         expected = {"example/SKILL.md": self.source.read_bytes()}

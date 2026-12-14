@@ -1,6 +1,6 @@
 ---
 name: capiq-workbooks
-description: Plan and review Capital IQ Excel workflows using supplied Pro SPG or legacy CIQ formulas. Use for provider-linked financials, history, security tables or screens that need formula preservation, reserved result areas and linked presentation cells. Live retrieval requires the licensed add-in.
+description: Plan and review Capital IQ Excel workflows using supplied Pro SPG or legacy CIQ formulas. Use for provider-linked financials, history, security tables or screens that need formula preservation, reserved result areas and linked presentation cells. Live retrieval requires the licensed Excel add-in.
 compatibility: Python 3.11 standard library for the formula-plan helper. Licensed Capital IQ access and the corresponding Excel add-in are required for provider execution; a separate authoring route is needed for XLSX files.
 ---
 

@@ -2,10 +2,13 @@
 
 Record the checks a reviewer requested, the files each check covered and the result supplied by its caller. The gate rechecks the file hashes when it combines those records. It runs on Python 3.11 or newer with the standard library.
 
-The strongest successful verdict is **ATTESTED**: every required check has a
-self-reported pass, the files still match, and the records belong to the same
-run. This is not independent checker execution, proof of correctness, or a
-calculation-engine certification.
+The gate reports **ATTESTED** when every required check has a self-reported
+pass, the files still match and the records belong to the same run. Check
+execution, arithmetic and spreadsheet recalculation need separate evidence.
+
+## After the artifact changes
+
+A delivery check can become stale even when the filename stays the same. Start a new run against the edited file, obtain fresh results for the required checks and retain the earlier report with its original version. If a check could not run, record `not_run`.
 
 ## Synthetic demonstration
 

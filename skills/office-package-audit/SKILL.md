@@ -1,6 +1,6 @@
 ---
 name: office-package-audit
-description: Inspect an Office document, spreadsheet or presentation for broken package relationships, malformed XML, duplicate identifiers and content that needs review before sharing. Use after scripted Office edits or when checking metadata, hidden content, comments, revisions, notes, embedded objects or external links. Produces a read-only JSON report with part locations and explicit inspection limits.
+description: Inspect a Word document, Excel spreadsheet or PowerPoint presentation for missing OOXML parts, broken package relationships, invalid internal links, malformed XML and duplicate identifiers. Use for a structural inventory or an Office repair warning. Check hidden content, metadata, comments, notes, embedded objects and external links. Produce a read-only JSON report with explicit limits.
 compatibility: Python 3.10 or newer; standard library only. Does not require or launch Office. Supports modern Office Open XML formats, not legacy binary Office files or PDFs.
 ---
 

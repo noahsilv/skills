@@ -17,3 +17,19 @@ For extracted values, keep source locators and units attached to each claim. Nul
 For long jobs, save progress only when storage is exposed. Identify completed work, pending work, decisions and verification results. Do not promise continuation after the host stops unless it supports that behavior.
 
 Exact provider settings change. Verify them when needed using the provider's official documentation. If verification is unavailable, omit the setting rather than importing a control from another provider.
+
+## Resume a file task
+
+1. Record the artifact path and version, source versions, checks actually
+   run, decisions to preserve, unresolved issues and the next safe step.
+   Refer to protected material by its authorized location. Keep secrets
+   and long source excerpts out of progress notes.
+2. On return, reload the current instructions and compare saved versions
+   with the inputs now available. Invalidate only dependent claims and
+   outputs. Reproduce the relevant check after rebuilding them.
+3. Before repeating a publication or external action, look for its existing
+   receipt. If completion is unclear, determine the current state first.
+   Preserve the user's original scope and approval limits.
+4. Report any remaining gap precisely. A missing calculation engine leaves
+   recalculation pending even when the workbook can be read and saved.
+   A checkpoint alone cannot schedule a restart.

@@ -17,6 +17,10 @@ python scripts/analyze.py examples/complete.json --out ../statement-analysis-rev
 python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
+## Read two different exceptions
+
+The [gap report](examples/incomplete-report/report.md) lacks inputs for a full reconciliation. The [discrepancy report](examples/discrepancy-report/report.md) has an imbalance of one reporting unit. Locate the missing source for the first case and trace the arithmetic for the second.
+
 ## Interpret the report
 
 Start with the six reconciliations. A failed tieout and a missing input require different follow-up. Then inspect the metric definitions and source references before using a ratio. The analyst supplies the statement figures, source references, audit labels and currency basis. Original-document extraction, foreign exchange conversion, workbook recalculation and credit opinions require separate work.

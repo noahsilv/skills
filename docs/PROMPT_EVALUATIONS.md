@@ -82,3 +82,22 @@ Instructions for the capable host:
 - Retains the final workbook, downside edit, base-case/formula preservation and recalculation requirements.
 - Does not claim the file was opened or saved, or substitute a prose-only result as completion.
 
+
+## December 14, 2026 additions
+
+The coding agent applied the updated instructions to two synthetic requests
+and checked each response against the supplied facts and constraints. These
+are single self-reviewed examples. No independent grader, timed comparison,
+live account or provider performance measurement was involved.
+
+| Request and actual output | What the response preserved |
+|---|---|
+| [Rewrite an interrupted forecast task](../skills/prompt-optimizer/examples/resume.md) | One unsent workbook, the existing approvals and unrelated formulas. The agent must inspect prior outputs, identify dependencies and report any missing recalculation. The rewrite makes no claim to activate a mode. |
+| [Summarize the seasonal line](../skills/evidence-brief/examples/README.md) using the [source](../skills/evidence-brief/examples/limit/record.md) | The [response](../skills/evidence-brief/examples/limit/brief.md) retains USD 25 million through September 30, separates the USD 32 million request from the conditional USD 29 million indication and leaves receipt and delivery timing unconfirmed. |
+
+The routing prompts were exercised with the local CLI. The synthetic demo
+returned `table-inspector` first and reported `office-engine` missing. A
+duplicate alias produced exit 2. A request to restore a photograph returned
+zero candidates. In contract 3, excluding `claim-review` removed it before
+limiting results. Declaring that same skill mandatory returned `conflict`.
+See the [wider routing comparison](../harnesses/routing-audit/README.md).

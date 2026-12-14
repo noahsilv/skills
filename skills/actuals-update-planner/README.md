@@ -4,6 +4,10 @@ Prepare a plan for updating a forecast model with reported financial results. Th
 
 Read [SKILL.md](SKILL.md), [the mapping contract](references/schema.md) and [the synthetic examples](examples/README.md).
 
+## Follow one proposed edit
+
+In the [annual plan](examples/annual-plan.md), revenue moves from 1,200 to 1,280 after converting the disclosure to USD millions. Trace the old estimate and the source value before applying the change. Use the [quarterly plan](examples/cumulative-plan.md) when the release reports a cumulative period.
+
 ## Run the annual update
 
 From this package directory, choose new sibling directories for the generated case and the review.

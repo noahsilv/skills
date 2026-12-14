@@ -1,6 +1,6 @@
 ---
 name: workbook-tieout
-description: Reconcile explicitly mapped cells between two Excel workbooks, with declared periods, units and conversions. Use when checking re-keyed historical data, an actuals update, or a model against its identified source. Reports mismatches and incomplete coverage without changing either workbook.
+description: Verify that selected cells agree across a source XLSX and a destination workbook. Reconcile mapped balances using explicit period, unit and conversion rules, including figures reported in thousands. Compare two workbooks for a historical data or actuals check. Report mismatches and missing coverage without changing either file.
 compatibility: Python 3.11+ and openpyxl 3.1.5; XLSX files only.
 ---
 

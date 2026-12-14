@@ -13,6 +13,10 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
+## Check the scale before the variance
+
+A reported 2.5 in millions corresponds to 2,500 in thousands for the same currency and period. Declare that conversion in the mapping. If the columns refer to different periods, resolve the dates before interpreting a difference as a model error.
+
 ## Interpret the result
 
 Read [the workflow](SKILL.md) for the coverage requirements and the meanings of `PASS`, `FAIL`, `INCOMPLETE` and `REVIEW`. Each result applies to the declared cell pairs. A cached formula value requires review because the helper does not recalculate the workbook. Source accuracy and whole-workbook coverage require separate checks. The helper preserves both workbooks and writes to a new report file.

@@ -1,6 +1,6 @@
 ---
 name: evidence-brief
-description: Prepare a concise decision brief from meeting records, source documents, or project updates. Use when asked for a management readout, decision memo, evidence-based summary, or a short account of what was agreed and what remains uncertain. Trace material claims to sources, preserve qualifications, distinguish proposals from decisions, and identify only supported actions and owners. Do not use for creative summaries or as a substitute for substantive financial, legal, or technical diligence.
+description: Prepare a concise decision brief from meeting records, source documents or project updates. Use for a management note, a decision memo or a short financing briefing. Separate a sponsor request, conditional lender interest, proposals and approved decisions. Trace material claims to sources, preserve qualifications and identify only supported actions and owners. Keep substantive financial, legal and technical diligence separate.
 license: See LICENSE.
 compatibility: Works with readable text and Markdown using ordinary file tools. No connector or external service is required.
 ---
@@ -39,11 +39,24 @@ Work from a compact internal claim list before writing. For each decision-releva
 
 Use a brief opening, a few findings, and a short source key. Add a small decision/action table only if it helps the request. A one-page request usually calls for about 250–450 words, including citations, rather than a replay of the meeting. Use plain professional prose; no organization-specific stationery or fixed approval language is supplied.
 
+## When a source changes
+
+Compare the revised passage with the last accepted decision. Carry forward
+the prior amount, approval date and scope. Show any proposed replacement
+separately until the evidence establishes approval. Trace affected claims to
+their supporting versions and revisit every dependent paragraph, table and
+action. Preserve unrelated decisions. Mark gaps in the review if an input
+is unavailable. A draft reply stays unsent unless delivery was authorized.
+
 ## Check and deliver
 
 Read the draft against the sources in a separate pass. Start at each citation and check that the cited passage supports the whole associated claim, including its subject, amount, timing, certainty, and decision status. Then scan the sources for any omitted constraint or disagreement that would change the reader's understanding.
 
 Check action owners and timing separately. Search the draft for strong verbs such as `approved`, `confirmed`, `will`, and `completed`; retain them only where the record warrants them. Fix unsupported statements, or identify the exact unresolved point and its effect on the brief.
+
+If a separate review is requested, supply the exact saved version,
+the supporting evidence and the acceptance criteria. A later edit requires
+a fresh check of the changed version. Name any remaining review as pending.
 
 Deliver the brief with source labels resolved to readable file names or supplied source titles. State whether review was a self-check or a separate reviewer pass and describe any material unresolved evidence issue. Citation presence alone cannot establish that a claim is true or supported. Do not claim independent verification unless another reviewer actually examined the draft and sources.
 

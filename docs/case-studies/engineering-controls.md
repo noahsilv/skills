@@ -20,6 +20,19 @@ python examples/engineering_controls_demo.py /tmp/engineering-controls-example
 
 The destination contains the routing results, actual checker log, run/record fingerprints and stale-file error. No external service is called. The deliberately changed file is a newly created synthetic fixture.
 
+## What a new request changes
+
+The [router example](../../skills/skill-router/README.md) accepts a plain
+English command under contract 3. An exclusion removes the candidate before
+the result limit. If the same skill is mandatory, the report shows a conflict.
+The [routing audit](../../harnesses/routing-audit/README.md) measures exclusions,
+owner rank and stability separately, including where the first reserved run
+lost accuracy.
+
+The [financing note](../../harnesses/financing-review/README.md) binds each
+paragraph to its review scope. Editing the note invalidates the prior coverage.
+Tests also change a source while keeping the artifact filename fixed.
+
 ## Design decisions
 
 - Routing is bounded and explainable; lexical matching is not presented as semantic certainty.

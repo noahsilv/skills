@@ -8,6 +8,8 @@ Start with the [closing-date financing comparison](../skills/financing-pro-forma
 
 For a question about payment timing, use the [debt and liquidity harness](../harnesses/debt-liquidity/README.md). The combined stress leaves a surplus over the full horizon. The period ledger shows how a distribution at the first payment date changes the later funding need.
 
+Then compare the [decision note](../harnesses/financing-review/decision.md) with the [financing review](../harnesses/financing-review/README.md). Follow the accepted limit into the proposed increase. Read the revised offer and identify which terms conflict before opening the report. The debt arithmetic remains valid for the original scenario even when the proposal needs a new review.
+
 ## Inspect a control that catches a mistake
 
 The [actuals review](../harnesses/actuals-review/README.md) compares a submitted workbook with the disclosure and with the original estimate workbook. Read the cost row in the source comparison, then the growth row in the regression report. They answer different questions about the same update.
@@ -17,6 +19,10 @@ The [financing brief](case-studies/diligence-workflow.md) handles a different ki
 ## Inspect a calculation that can be resumed
 
 Run the [credit review walkthrough](../harnesses/credit-review/README.md). Follow a liquidity receipt to the operating calculation and the debt schedule. Change the operating assumption and compare the two histories. Each completed attempt retains its inputs alongside its results.
+
+## Try a request with an exclusion
+
+The [routing audit](../harnesses/routing-audit/README.md) tests how the suggested owner changes when the caller adds a mode preference or excludes a named tool. Look at the first reserved results and the separate sample of existing package prompts before interpreting the regression score.
 
 ## Inspect the integrations
 

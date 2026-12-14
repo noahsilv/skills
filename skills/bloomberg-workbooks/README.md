@@ -2,6 +2,10 @@
 
 Build a Bloomberg BDP formula matrix from a list of securities and fields. The example writes four formulas for two invented securities and two fields. Controls, identifiers and field definitions occupy separate parts of the workbook.
 
+## If the cells look blank
+
+Inspect one generated formula against the security and field labels. Record separately whether the add-in ran and whether it returned data. A blank result in a newly generated workbook leaves the observation unknown. See the [workflow](SKILL.md) for the provider checks.
+
 ## Build the example
 
 Run the commands from this package directory. Choose a new output directory in a scratch location.

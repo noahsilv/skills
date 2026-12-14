@@ -4,6 +4,10 @@ Calculate balances, cash interest and debt service for a single fixed-rate, non-
 
 Read [SKILL.md](SKILL.md), the [input contract](references/input-contract.md) and the [synthetic example](examples/README.md). Requires Python 3.11+ with no third-party dependencies.
 
+## Why the first payment uses two balances
+
+The [accrual detail](examples/output/accruals.csv) shows 104 days on USD 400,000 and 77 days on USD 600,000. The second draw changes the balance between payment dates. Follow both segments to the [payment schedule](examples/output/schedule.csv) before rounding interest.
+
 ## Run the example
 
 From this package directory, choose a new output directory next to the package.

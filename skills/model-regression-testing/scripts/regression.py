@@ -5,6 +5,7 @@ import argparse
 from decimal import Decimal, InvalidOperation, localcontext
 import hashlib
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -79,20 +80,36 @@ def parse_json(path):
 
 def validate_snapshot(snapshot):
     fields(snapshot, {"schema_version", "label", "value_basis", "items"}, {"source_sha256"}, "snapshot")
-    if type(snapshot["schema_version"]) is not int or snapshot["schema_version"] != 1:
-        raise ContractError("snapshot schema_version must be 1")
+    formula = snapshot["value_basis"] == "formula_text"
+    if type(snapshot["schema_version"]) is not int or snapshot["schema_version"] != (2 if formula else 1):
+        raise ContractError("use version 2 for formula_text and version 1 for values")
+    if formula and "source_sha256" not in snapshot:
+        raise ContractError("formula snapshots require source_sha256")
     label(snapshot["label"], "snapshot label")
-    if snapshot["value_basis"] not in ("literal", "saved_formula_cache"):
-        raise ContractError("value_basis must be literal or saved_formula_cache; no recalculation is claimed")
+    if snapshot["value_basis"] not in ("literal", "saved_formula_cache", "formula_text"):
+        raise ContractError("unsupported value_basis")
     if "source_sha256" in snapshot:
-        import re
         if not isinstance(snapshot["source_sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", snapshot["source_sha256"]):
             raise ContractError("source_sha256 must be a lowercase SHA-256 digest")
     if not isinstance(snapshot["items"], list) or not snapshot["items"]:
         raise ContractError("items must be nonempty; zero watch items cannot pass")
-    result = {}
+    result, endpoints = {}, set()
+    required = {"id", "value", "unit", "period"}
+    if formula:
+        required.update({"sheet", "cell"})
     for item in snapshot["items"]:
-        fields(item, {"id", "value", "unit", "period"}, set(), "watch item")
+        fields(item, required, set(), "watch item")
+        if formula:
+            sheet = label(item["sheet"], "sheet")
+            address = label(item["cell"], "cell")
+            match = re.fullmatch(r"([A-Z]{1,3})([1-9][0-9]{0,6})", address)
+            if (not match or int(match[2]) > 1048576 or
+                    (len(match[1]) == 3 and match[1] > "XFD") or (sheet, address) in endpoints):
+                raise ContractError("invalid or duplicate formula location")
+            endpoints.add((sheet, address))
+            value = item["value"]
+            if not isinstance(value, str) or not value.startswith("=") or not value[1:].strip():
+                raise ContractError("formula_text requires a nonempty formula at each watched cell")
         for key in ("id", "unit", "period"):
             label(item[key], key)
         kind(item["value"])
@@ -157,6 +174,10 @@ def equal(a, b, tolerance):
 
 def compare(baseline, current, declarations=None, tolerances=None):
     old, new = validate_snapshot(baseline), validate_snapshot(current)
+    formula = baseline["value_basis"] == "formula_text"
+    if formula != (current["value_basis"] == "formula_text"):
+        raise ContractError("cannot compare formulas with values")
+    basis = ("period", "unit", "sheet", "cell") if formula else ("period", "unit")
     declared = validate_declarations(declarations if declarations is not None else {"schema_version": 1, "changes": []}, old)
     limits = validate_tolerances(tolerances if tolerances is not None else {"schema_version": 1, "items": []}, old)
     rows = []
@@ -169,7 +190,7 @@ def compare(baseline, current, declarations=None, tolerances=None):
             row["status"] = "ADDED"
         elif name not in new:
             row["status"] = "REMOVED"
-        elif any(old[name][key] != new[name][key] for key in ("period", "unit")):
+        elif any(old[name][key] != new[name][key] for key in basis):
             row["status"] = "BASIS_CHANGED"
         elif old[name]["value"] is None or new[name]["value"] is None:
             row["status"] = "INCOMPLETE"
@@ -192,7 +213,8 @@ def compare(baseline, current, declarations=None, tolerances=None):
               else "REVIEW" if declared or cache else "PASS")
     return {"schema_version": 1, "status": status, "baseline_label": baseline["label"],
             "current_label": current["label"], "baseline_items": len(old), "current_items": len(new),
-            "counts": counts, "calculation": "saved_formula_caches_unverified" if cache else "literal_values_only",
+            "counts": counts, "calculation": ("formula_text_only" if formula else
+                "saved_formula_caches_unverified" if cache else "literal_values_only"),
             "number_encoding": "Decimal JSON fractions are emitted as exact text; row value_type fields identify numeric values. Integers remain JSON numbers.",
             "scope": "Typed watch snapshots only; source accuracy, recalculation and unlisted outputs are not verified.",
             "results": rows}

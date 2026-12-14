@@ -1,6 +1,6 @@
 ---
 name: artifact-quality-gate
-description: Validate that explicitly required artifact checks have complete self-reported records bound to current file hashes and one immutable run. Use when collecting file review evidence, reconciling check logs, or preparing a delivery note that must distinguish attested checks from missing, stale, or failed checks. Rehashes artifacts, checker files, and logs; does not execute checkers, independently certify correctness, or validate recalculation.
+description: Check whether a delivery is still supported by each required check log after an artifact was edited. Rehash the artifact, checker and result files against one frozen run. Flag a missing, stale or failed review before sign-off. Summarize self-reported evidence. This helper does not execute checkers, certify correctness or validate recalculation.
 ---
 
 # Artifact Quality Gate

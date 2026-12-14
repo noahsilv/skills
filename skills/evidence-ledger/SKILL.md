@@ -1,6 +1,6 @@
 ---
 name: evidence-ledger
-description: Maintain cited claims across source versions, flag conflicting values or units, and stage reviewed updates without silently replacing accepted records. Use for financing diligence, investment memo evidence, research handoffs, and questions about which source supports a figure or what changed. This skill records evidence and review decisions; it does not determine source truth, creditworthiness, or investment merit.
+description: Maintain cited claims across source versions. Keep the original citation, page or cell locator and accepted value visible beside proposed corrections. Flag conflicting values or units. Trace which source supports a figure in a financing memo, research handoff or diligence review. Record decisions without deciding source truth, creditworthiness or investment merit.
 compatibility: Python 3.10+ standard library. Local JSON and text files; no account, connector, network access, or sibling skill is required.
 ---
 

@@ -1,6 +1,41 @@
 # Validation and limitations
 
-## Finance harnesses and closing-date pro forma
+## December 14, 2026 review
+
+The current portfolio contains 21 skills and eight runnable walkthroughs.
+The checks ran on synthetic inputs in a clean Python 3.11 environment on
+Linux with the dependency versions pinned in `requirements-dev.txt`.
+
+| Check | Observed result |
+|---|---|
+| Executable packages | 571 tests across 19 skills from source and the same 571 from isolated archive extractions. The source suites also passed under Python 3.12. |
+| Standalone files | All 21 archives rebuilt byte for byte. The two instruction-only packages include local examples and references. Their [worked responses](PROMPT_EVALUATIONS.md) received separate self-review. |
+| Commands from the extracted packages | 45 example commands completed with their expected exit codes. Twelve intentionally report discrepancies, incomplete checks or review conditions. |
+| Walkthroughs | All eight cases passed, including 45 harness tests. The optional LibreOffice run checked 44 saved formula results against an independent calculation. |
+| Publication controls | Eleven tests covered archive contents and metadata, stable builds and local review terms. The external terms scan found no matches in paths, text or archive members. |
+
+### Results worth inspecting
+
+- The [financing review](../harnesses/financing-review/README.md) checks an
+  existing USD 90 million decision against four sources for a proposed increase.
+  Five planted model errors were detected. The correct version has a covenant
+  breach even though all 21 arithmetic checks pass. Independent review is pending.
+- The [formula comparison](../skills/model-regression-testing/examples/README.md)
+  flagged a linked expression replaced by a constant with the same current
+  result. A second formula stayed intact. The formula exporter never calculates.
+- The [two-round diligence example](../skills/diligence-request-tracker/references/followup.md)
+  preserved a cleared response, checked a scoped waiver and kept four parts open.
+- The [routing audit](../harnesses/routing-audit/README.md) improved first
+  choices from 87 to 117 of 126 on the first comparison. The reserved subset
+  fell from 15 to 12 first choices out of 21. All 126 are now regression cases.
+  On 39 pre-existing package prompts, first choices rose from 25 to 30 and
+  top-three matches fell from 34 to 33.
+
+The local calculation engine was LibreOfficeDev 26.8.0.0.alpha0. These tests
+do not establish desktop Excel or Word behavior, live provider access or
+independent professional approval.
+
+## Earlier finance harnesses and closing-date pro forma
 
 | Check | Observed result |
 | --- | --- |
@@ -49,12 +84,15 @@ From the repository root, create a virtual environment with `python -m venv .ven
 ```sh
 python -m pip install -r requirements-dev.txt
 python scripts/build_catalog.py --check
+python scripts/build_downloads.py --check
 python scripts/validate.py --manifest
 python scripts/test.py
+python scripts/test_downloads.py
+python scripts/test_publication.py
 python scripts/test_harnesses.py
 ```
 
-Each package has its own instructions, synthetic examples and limits. The package runner rejects absent or zero-test executable suites. Ubuntu runs the full package suite. Several package tests use symbolic links or hard links and need suitable filesystem permissions. Both CI jobs run the six finance cases. Ubuntu adds the spreadsheet engine check with `--with-calc`; Windows runs the portable checks.
+Each package has its own instructions, synthetic examples and limits. The package runner rejects absent or zero-test executable suites. Ubuntu runs the full package suite. Several package tests use symbolic links or hard links and need suitable filesystem permissions. Both CI jobs run the eight portable cases. Ubuntu adds the spreadsheet engine check with `--with-calc`.
 
 ## Check private names before release
 

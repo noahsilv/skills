@@ -1,0 +1,548 @@
+[
+  {
+    "query": "Plan the replacement of FY2025 estimates with the reported annual results. Preserve forecast formulas.",
+    "owner": "actuals-update-planner"
+  },
+  {
+    "query": "Map interim actuals to the right forecast inputs, including period and unit conversions.",
+    "owner": "actuals-update-planner"
+  },
+  {
+    "query": "I need proposed cell edits and the variance to last year's estimate before anyone changes the workbook.",
+    "owner": "actuals-update-planner"
+  },
+  {
+    "query": "Skip workbook-tieout. Use the actuals-update-planner to outline the input changes.",
+    "owner": "actuals-update-planner",
+    "exclude": "workbook-tieout"
+  },
+  {
+    "query": "Compare reported results to the estimate inputs and build an update plan for next quarter.",
+    "owner": "actuals-update-planner"
+  },
+  {
+    "query": "Our annual report just arrived. Which forecast input cells would need changing and what was the old estimate?",
+    "owner": "actuals-update-planner",
+    "reserved": true
+  },
+  {
+    "query": "Recheck the saved checker logs and tell me if all required checks cover the current files.",
+    "owner": "artifact-quality-gate"
+  },
+  {
+    "query": "I have a run and several self-reported records. Identify any missing or stale checks before delivery.",
+    "owner": "artifact-quality-gate"
+  },
+  {
+    "query": "Verify current check evidence for both the credit note and the operating workbook.",
+    "owner": "artifact-quality-gate"
+  },
+  {
+    "query": "Avoid office-package-audit. Validate the final artifact hashes and the review logs.",
+    "owner": "artifact-quality-gate",
+    "exclude": "office-package-audit"
+  },
+  {
+    "query": "Do we still have complete evidence of every check after replacing a file?",
+    "owner": "artifact-quality-gate"
+  },
+  {
+    "query": "A workbook was edited after sign-off. Can the old check log still support delivery?",
+    "owner": "artifact-quality-gate",
+    "reserved": true
+  },
+  {
+    "query": "Build a BDP matrix for bond pricing and label the Excel fields that still need a refresh.",
+    "owner": "bloomberg-workbooks"
+  },
+  {
+    "query": "The Bloomberg-linked workbook is displaying blank cached values. Help me check the formulas.",
+    "owner": "bloomberg-workbooks"
+  },
+  {
+    "query": "Lay out BDH historical series and distinguish a missing add-in from an unavailable observation.",
+    "owner": "bloomberg-workbooks"
+  },
+  {
+    "query": "Do not use capiq-workbooks. Draft a Bloomberg bond comparison in Excel.",
+    "owner": "bloomberg-workbooks",
+    "exclude": "capiq-workbooks"
+  },
+  {
+    "query": "Keep the BDS bulk formulas intact and make a current Bloomberg market data table.",
+    "owner": "bloomberg-workbooks"
+  },
+  {
+    "query": "The data terminal is offline. Prepare a Bloomberg-linked sheet for closing yields without inventing returns.",
+    "owner": "bloomberg-workbooks",
+    "reserved": true
+  },
+  {
+    "query": "Inspect the supplied CIQ formulas for this public-company pricing grid in Excel.",
+    "owner": "capiq-workbooks"
+  },
+  {
+    "query": "Help migrate the legacy Capital IQ workbook layout without guessing new field identifiers.",
+    "owner": "capiq-workbooks"
+  },
+  {
+    "query": "Review these SPG formulas and check the date columns for all peer firms.",
+    "owner": "capiq-workbooks"
+  },
+  {
+    "query": "Skip bloomberg-workbooks and prepare Capital IQ formulas using this supplied template.",
+    "owner": "capiq-workbooks",
+    "exclude": "bloomberg-workbooks"
+  },
+  {
+    "query": "Plan an Excel refresh of a Capital IQ workbook and report missing observations honestly.",
+    "owner": "capiq-workbooks"
+  },
+  {
+    "query": "Our pricing grid mixes SPG and older CIQ syntax. Which formulas require the licensed Excel extension?",
+    "owner": "capiq-workbooks",
+    "reserved": true
+  },
+  {
+    "query": "Build the annual principal and cash interest schedule for a fixed-rate facility.",
+    "owner": "debt-schedule"
+  },
+  {
+    "query": "Map contractual drawings and repayments into a dated debt roll-forward.",
+    "owner": "debt-schedule"
+  },
+  {
+    "query": "Check a loan amortization example with interest due every six months.",
+    "owner": "debt-schedule"
+  },
+  {
+    "query": "Do not use scenario-analysis. Give me a payment schedule for the loan.",
+    "owner": "debt-schedule",
+    "exclude": "scenario-analysis"
+  },
+  {
+    "query": "Compute the principal balance and contractual payment on each payment date.",
+    "owner": "debt-schedule"
+  },
+  {
+    "query": "I have a non-revolving facility with staged drawdowns. When are interest and principal due?",
+    "owner": "debt-schedule",
+    "reserved": true
+  },
+  {
+    "query": "Reconcile the returned diligence CSV to permanent request IDs and keep earlier answers.",
+    "owner": "diligence-request-tracker"
+  },
+  {
+    "query": "The sponsor reordered the request rows. Flag missing and duplicate responses for review.",
+    "owner": "diligence-request-tracker"
+  },
+  {
+    "query": "Prepare an information request roundtrip and export only the client-facing columns.",
+    "owner": "diligence-request-tracker"
+  },
+  {
+    "query": "No evidence-ledger. Show open diligence requests and identify which replies are still promises.",
+    "owner": "diligence-request-tracker",
+    "exclude": "evidence-ledger"
+  },
+  {
+    "query": "Archive this client return and propose updates without automatically closing requests.",
+    "owner": "diligence-request-tracker"
+  },
+  {
+    "query": "What can be removed from the next diligence list when only one annex was waived?",
+    "owner": "diligence-request-tracker",
+    "reserved": true
+  },
+  {
+    "query": "Inventory the sections in a Markdown document and tell me which reviewer checks are missing.",
+    "owner": "document-review-coverage"
+  },
+  {
+    "query": "Check reviewer coverage of the draft against our fixed list of required checks.",
+    "owner": "document-review-coverage"
+  },
+  {
+    "query": "Which paragraphs of the memo were skipped in the line-by-line review?",
+    "owner": "document-review-coverage"
+  },
+  {
+    "query": "Ignore evidence-brief. Show missing review records for each block of the document.",
+    "owner": "document-review-coverage",
+    "exclude": "evidence-brief"
+  },
+  {
+    "query": "Reconcile the reviewer records with the latest version of the credit note.",
+    "owner": "document-review-coverage"
+  },
+  {
+    "query": "The memo was edited between reviews. Which required checks still cover each paragraph?",
+    "owner": "document-review-coverage",
+    "reserved": true
+  },
+  {
+    "query": "Add native footnotes in a Word document at the supplied markers.",
+    "owner": "docx-footnotes"
+  },
+  {
+    "query": "Preserve existing notes and insert the two new Word citations.",
+    "owner": "docx-footnotes"
+  },
+  {
+    "query": "Check that every text marker for a DOCX footnote maps to one citation.",
+    "owner": "docx-footnotes"
+  },
+  {
+    "query": "Skip office-package-audit and use insert native citations for these Word references.",
+    "owner": "docx-footnotes",
+    "exclude": "office-package-audit"
+  },
+  {
+    "query": "The report was drafted in Word. Turn the marked source references into real footnotes.",
+    "owner": "docx-footnotes"
+  },
+  {
+    "query": "The Word file already has footnotes. Can we add two more without changing the existing references?",
+    "owner": "docx-footnotes",
+    "reserved": true
+  },
+  {
+    "query": "Summarize this meeting record into a decision note with follow-up actions.",
+    "owner": "evidence-brief"
+  },
+  {
+    "query": "Draft a decision brief from the lender discussion and separate conditions from decisions.",
+    "owner": "evidence-brief"
+  },
+  {
+    "query": "Explain the difference between the sponsor request and the lender offer in a concise management note.",
+    "owner": "evidence-brief"
+  },
+  {
+    "query": "Do not use evidence-ledger. Produce a one-page briefing on the pending financing decision.",
+    "owner": "evidence-brief",
+    "exclude": "evidence-ledger"
+  },
+  {
+    "query": "Prepare a short brief from the project updates and name the missing evidence.",
+    "owner": "evidence-brief"
+  },
+  {
+    "query": "The meeting recap implies approval. Write a short decision note reflecting the actual record.",
+    "owner": "evidence-brief",
+    "reserved": true
+  },
+  {
+    "query": "Track two conflicting source values with their units and preserve both original citations.",
+    "owner": "evidence-ledger"
+  },
+  {
+    "query": "Maintain sourced claims across revisions of the disclosure.",
+    "owner": "evidence-ledger"
+  },
+  {
+    "query": "Stage a new source version and list which older claims need review.",
+    "owner": "evidence-ledger"
+  },
+  {
+    "query": "Avoid evidence-brief. I need a ledger of conflicting claims with dates and references.",
+    "owner": "evidence-ledger",
+    "exclude": "evidence-brief"
+  },
+  {
+    "query": "Retain the accepted claim while I review the updated amount and its different unit.",
+    "owner": "evidence-ledger"
+  },
+  {
+    "query": "The original citation moved to another page. Keep the old value visible when staging the correction.",
+    "owner": "evidence-ledger",
+    "reserved": true
+  },
+  {
+    "query": "Fetch annual World Bank indicators for two countries while preserving missing years.",
+    "owner": "financial-data-retrieval"
+  },
+  {
+    "query": "Retrieve public financial data with provider metadata and source links.",
+    "owner": "financial-data-retrieval"
+  },
+  {
+    "query": "Get a country time series from the World Bank Indicators API with bounded pagination.",
+    "owner": "financial-data-retrieval"
+  },
+  {
+    "query": "Do not use mcp-api-integration. Retrieve the annual country indicator directly.",
+    "owner": "financial-data-retrieval",
+    "exclude": "mcp-api-integration"
+  },
+  {
+    "query": "Return a table of country observations with year, unit, source and missing entries.",
+    "owner": "financial-data-retrieval"
+  },
+  {
+    "query": "I need annual GDP data by country and a record of the World Bank series definitions.",
+    "owner": "financial-data-retrieval",
+    "reserved": true
+  },
+  {
+    "query": "Normalize annual historical statements into an analysis with consistent scales and currencies.",
+    "owner": "financial-statement-analysis"
+  },
+  {
+    "query": "Calculate changes in margins using the reported balance sheet and income statement.",
+    "owner": "financial-statement-analysis"
+  },
+  {
+    "query": "Reconcile three annual periods of historical financial statements for the same entity.",
+    "owner": "financial-statement-analysis"
+  },
+  {
+    "query": "Skip actuals-update-planner. Analyze normalized statements and check the accounting identities.",
+    "owner": "financial-statement-analysis",
+    "exclude": "actuals-update-planner"
+  },
+  {
+    "query": "Prepare normalized financial ratios and flag any historical periods that fail to reconcile.",
+    "owner": "financial-statement-analysis"
+  },
+  {
+    "query": "The annual filings mix thousands and millions. Build a consistent historical income statement analysis.",
+    "owner": "financial-statement-analysis",
+    "reserved": true
+  },
+  {
+    "query": "How does a refinancing change closing cash, equity and net debt?",
+    "owner": "financing-pro-forma"
+  },
+  {
+    "query": "Compare closing financing cases with identical proceeds but different uses of cash.",
+    "owner": "financing-pro-forma"
+  },
+  {
+    "query": "I need a sources and uses bridge and a funding gap at the transaction date.",
+    "owner": "financing-pro-forma"
+  },
+  {
+    "query": "Without debt-schedule, compare the closing balance sheet after a dividend versus a debt repayment.",
+    "owner": "financing-pro-forma",
+    "exclude": "debt-schedule"
+  },
+  {
+    "query": "Model two uses of a new loan and reconcile closing leverage against the opening balances.",
+    "owner": "financing-pro-forma"
+  },
+  {
+    "query": "The borrower can spend the proceeds on plant or refinance a loan. Which alternative leaves less net debt at closing?",
+    "owner": "financing-pro-forma",
+    "reserved": true
+  },
+  {
+    "query": "Recompute model outputs for principal, debt service, and the coverage covenant.",
+    "owner": "independent-model-audit"
+  },
+  {
+    "query": "Independently check the DSCR and reported covenant test in the saved debt snapshot.",
+    "owner": "independent-model-audit"
+  },
+  {
+    "query": "Does the reported closing balance agree with draws and principal paid? Check the supplied model figures.",
+    "owner": "independent-model-audit"
+  },
+  {
+    "query": "Do not run debt-schedule. Recompute DSCR from CFADS and test the reported covenant.",
+    "owner": "independent-model-audit",
+    "exclude": "debt-schedule"
+  },
+  {
+    "query": "A model reports a clean covenant despite a low cash-flow ratio. Audit the snapshot.",
+    "owner": "independent-model-audit"
+  },
+  {
+    "query": "Check whether a reported coverage breach is real or a calculation error in the debt model.",
+    "owner": "independent-model-audit",
+    "reserved": true
+  },
+  {
+    "query": "Expose an existing read-only API through a local MCP server.",
+    "owner": "mcp-api-integration"
+  },
+  {
+    "query": "Build an API-backed MCP tool with a bounded response and proper error handling.",
+    "owner": "mcp-api-integration"
+  },
+  {
+    "query": "Review the local stdio integration for a financial data API.",
+    "owner": "mcp-api-integration"
+  },
+  {
+    "query": "Skip financial-data-retrieval. I need an MCP integration for a read-only endpoint.",
+    "owner": "mcp-api-integration",
+    "exclude": "financial-data-retrieval"
+  },
+  {
+    "query": "Define the tool input schema and the loopback HTTP adapter for this API.",
+    "owner": "mcp-api-integration"
+  },
+  {
+    "query": "My data service already has an HTTP interface. How can a client call it through the Model Context Protocol?",
+    "owner": "mcp-api-integration",
+    "reserved": true
+  },
+  {
+    "query": "Compare model snapshots and flag any changes outside the approved set.",
+    "owner": "model-regression-testing"
+  },
+  {
+    "query": "Our workbook changed. Check the new output against frozen values with tolerances.",
+    "owner": "model-regression-testing"
+  },
+  {
+    "query": "I need a regression test for the next forecast run that ignores only the declared changes.",
+    "owner": "model-regression-testing"
+  },
+  {
+    "query": "Do not use independent-model-audit. Compare the watched outputs before and after editing.",
+    "owner": "model-regression-testing",
+    "exclude": "independent-model-audit"
+  },
+  {
+    "query": "A formula edit moved unrelated ratios. Find the differences from the immutable baseline.",
+    "owner": "model-regression-testing"
+  },
+  {
+    "query": "Compare two versions of the forecast and identify the unintended growth assumption change.",
+    "owner": "model-regression-testing",
+    "reserved": true
+  },
+  {
+    "query": "Inspect Office package structure for broken relationships and missing XML targets.",
+    "owner": "office-package-audit"
+  },
+  {
+    "query": "The presentation has duplicate entries in the ZIP and will not open. Inspect the package.",
+    "owner": "office-package-audit"
+  },
+  {
+    "query": "Find malformed XML in this Word document without rewriting any files.",
+    "owner": "office-package-audit"
+  },
+  {
+    "query": "Exclude docx-footnotes. Diagnose missing OOXML relationships in a spreadsheet.",
+    "owner": "office-package-audit",
+    "exclude": "docx-footnotes"
+  },
+  {
+    "query": "Give me a structural inventory of the Excel package and flag missing parts.",
+    "owner": "office-package-audit"
+  },
+  {
+    "query": "A PowerPoint file requests a repair after export. Does its package contain broken internal links?",
+    "owner": "office-package-audit",
+    "reserved": true
+  },
+  {
+    "query": "Improve a prompt for a model that only accepts text and has no file tools.",
+    "owner": "prompt-optimizer"
+  },
+  {
+    "query": "Rewrite the agent brief so the expected output is testable and the constraints remain explicit.",
+    "owner": "prompt-optimizer"
+  },
+  {
+    "query": "Make my prompt clearer without doing the underlying financial analysis.",
+    "owner": "prompt-optimizer"
+  },
+  {
+    "query": "Do not run scenario-analysis. Rewrite my prompt for a forecast stress test instead.",
+    "owner": "prompt-optimizer",
+    "exclude": "scenario-analysis"
+  },
+  {
+    "query": "How should the instructions change when the execution host lacks spreadsheet tools?",
+    "owner": "prompt-optimizer"
+  },
+  {
+    "query": "Adapt this prompt for a longer task that could stop and resume on another machine.",
+    "owner": "prompt-optimizer",
+    "reserved": true
+  },
+  {
+    "query": "Compare a base operating case and a downside with lower volume and higher costs.",
+    "owner": "scenario-analysis"
+  },
+  {
+    "query": "Apply the proposed shock to revenue, preserve all base assumptions and compare cash coverage.",
+    "owner": "scenario-analysis"
+  },
+  {
+    "query": "Build an assumption override registry for three operating scenarios.",
+    "owner": "scenario-analysis"
+  },
+  {
+    "query": "Do not use debt-schedule. Compare financial cases under a revenue decline.",
+    "owner": "scenario-analysis",
+    "exclude": "debt-schedule"
+  },
+  {
+    "query": "Stress operating assumptions and compare debt service coverage across scenarios.",
+    "owner": "scenario-analysis"
+  },
+  {
+    "query": "Show how far operating cash can fall in the adverse case using the same contractual payments.",
+    "owner": "scenario-analysis",
+    "reserved": true
+  },
+  {
+    "query": "Find a workflow for this job and list any missing capabilities.",
+    "owner": "skill-router"
+  },
+  {
+    "query": "Which skill in this local catalog can handle my next request?",
+    "owner": "skill-router"
+  },
+  {
+    "query": "Suggest the most relevant installed skills, without executing any of them.",
+    "owner": "skill-router"
+  },
+  {
+    "query": "Exclude prompt-optimizer. Rank the local skills against this request.",
+    "owner": "skill-router",
+    "exclude": "prompt-optimizer"
+  },
+  {
+    "query": "Validate the skill catalog and explain how its aliases affect candidate selection.",
+    "owner": "skill-router"
+  },
+  {
+    "query": "I have several tools installed. Identify the best candidate and any capabilities I still need.",
+    "owner": "skill-router",
+    "reserved": true
+  },
+  {
+    "query": "Reconcile spreadsheet cells for two workbooks with different units.",
+    "owner": "workbook-tieout"
+  },
+  {
+    "query": "Compare mapped balances across the source XLSX and the destination Excel file.",
+    "owner": "workbook-tieout"
+  },
+  {
+    "query": "Check that every historical period and row is mapped correctly in the workbook tie-out.",
+    "owner": "workbook-tieout"
+  },
+  {
+    "query": "Avoid model-regression-testing and tie the reported values to specific workbook cells.",
+    "owner": "workbook-tieout",
+    "exclude": "model-regression-testing"
+  },
+  {
+    "query": "Match the cells between two Excel workbooks using the supplied conversion factors.",
+    "owner": "workbook-tieout"
+  },
+  {
+    "query": "One workbook uses dollars and the other uses thousands. Verify that the selected cells agree.",
+    "owner": "workbook-tieout",
+    "reserved": true
+  }
+]

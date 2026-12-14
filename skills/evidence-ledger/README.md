@@ -6,6 +6,10 @@ The package is independently authored and self-contained. Python 3.10+ and the
 standard library are sufficient. There are no connectors, network calls or
 institution-specific rules. All bundled data is synthetic.
 
+## When a figure is revised
+
+Keep the prior accepted value and its citation. Record the new source version and exact locator, then compare the currency, scale, period and basis. If the scope differs, preserve both claims until a reviewer resolves the difference. See the [record contract](references/record-contract.md).
+
 ## Run the example
 
 From this package directory, use a new destination:

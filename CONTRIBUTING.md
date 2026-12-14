@@ -10,6 +10,8 @@ For a proposed change:
 4. Run `python scripts/validate.py` and `python scripts/test.py` from the repository root.
 5. If instructions change, exercise representative prompts and record the actual output. Static text checks are not a behavioral evaluation.
 
+When package contents change, regenerate the catalog with `python scripts/build_catalog.py` and rebuild managed downloads with `python scripts/build_downloads.py --write`. Keep private review lists, temporary output and original documents outside the checkout. Follow the [verification steps](docs/VALIDATION.md) to test source packages, isolated extractions and the integrated cases.
+
 A source change invalidates the existing release manifest. Maintainers regenerate it only after reviewing the complete change and its results. Tests are not a substitute for that review.
 
 Please open an issue before contributing code while reuse/contribution terms remain restricted by the current license. Do not submit material you lack permission to share.
