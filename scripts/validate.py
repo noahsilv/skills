@@ -17,11 +17,7 @@ from build_catalog import REGISTRY, build
 SKILLS = set(REGISTRY)
 IGNORED_DIRS = {".git", ".venv", "__pycache__", ".pytest_cache", "dist"}
 ALLOWED_SUFFIXES = {".md", ".py", ".json", ".txt", ".yml", ".yaml", ".csv"}
-DOWNLOADS = {f"downloads/{name}.skill": name for name in (
-    "actuals-update-planner", "debt-schedule", "financial-statement-analysis",
-    "financing-pro-forma", "scenario-analysis",
-    "closing-checklist", "covenant-headroom", "term-comparison",
-)}
+DOWNLOADS = {f"downloads/{name}.skill": name for name in sorted(SKILLS)}
 # The skill packager keeps these authoring prompts in the source repository.
 SOURCE_ONLY = {"actuals-update-planner/evals/evals.json", "financial-statement-analysis/evals/evals.json"}
 

@@ -50,3 +50,13 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 These are deterministic helper tests. They do not measure whether an agent consistently chooses the skill or correctly interprets new financial statements.
+
+## Factoring changes reported cash flow
+
+Read the receivables and financing notes together. Reconcile the change in transferred balances and check cash flow classification. Keep analytical adjustments outside the reported series.
+
+**Review exercise**
+
+Operating cash rose by 12. Newly factored receivables generated 10 of incremental operating receipts.
+
+Only 2 of the increase remains after isolating that effect, assuming no other changes. Verify recourse and fees before treating the improvement as recurring.

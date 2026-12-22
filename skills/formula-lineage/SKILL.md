@@ -16,3 +16,13 @@ description: Trace a reported workbook value back to its inputs and locate break
 ## Scope
 
 A predicted result is distinct from an observed recalculation. Dynamic links can require native spreadsheet tools.
+
+## A named range moves
+
+Resolve workbook and sheet names in the context of the consuming cell. Record the resolved address and test which input changes the result on a copy.
+
+**Review exercise**
+
+A workbook rate is 5% and a local name with the same spelling points to 6%.
+
+Trace the formula’s scope. Perturb the local rate in isolation and verify the expected sensitivity. Preserve both original definitions until the intended scope is confirmed.

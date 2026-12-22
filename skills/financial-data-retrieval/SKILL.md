@@ -47,3 +47,13 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 The tests use synthetic responses and mocked behavior. Live API access, current provider availability and series-specific methodology require separate verification. See [the example](examples/README.md) and [API scope](references/contract.md).
+
+## A provider revises history
+
+Save the observation date separately from the publication vintage and access date. In a historical backtest reject values first published after the decision date.
+
+**Review exercise**
+
+A March estimate of 2.1% is revised to 1.8% in June. The decision was made in April.
+
+Use 2.1% for the April reconstruction. Show a −0.3 percentage point revision in a separate current-data comparison.

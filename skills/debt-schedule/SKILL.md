@@ -49,3 +49,13 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 The tests compare hand-calculated debt service and interest, leap-year behavior, same-day events, boundary dates, payment rounding, maturity reconciliation, commitment use and strict schema rejection. They also verify input preservation and output refusal. See [the example guide](examples/README.md) for the synthetic case.
+
+## Principal paid between interest dates
+
+Before transferring period totals to a cash forecast, reconstruct the event dates from the draw and repayment inputs. Tie the dated principal sum back to each schedule row.
+
+**Review exercise**
+
+A loan pays 30 principal on May 4 and 5 interest on June 30. The period closes June 30.
+
+Reserve 30 for May and 5 for June. A single June payment of 35 would reconcile the period while hiding a May funding gap.

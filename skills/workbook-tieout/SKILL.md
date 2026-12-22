@@ -49,3 +49,13 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 The tests cover conversions, type differences, missing values, error cells, invalid mappings, tolerance boundaries and the distinction between formula caches and literal values.
+
+## A sign convention masks a mismatch
+
+Declare the sign mapping from statement presentation to model logic before comparing cells. Check a reversal as well as a normal expense.
+
+**Review exercise**
+
+The statement records expense of 20 and a credit of −3. The model stores signed cash effects.
+
+Expect −20 and +3 in the model if both are cash items. An absolute-value comparison would miss a credit entered as an outflow.

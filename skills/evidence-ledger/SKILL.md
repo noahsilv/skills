@@ -60,3 +60,13 @@ source verification. Never describe validation as automatic truth checking.
 
 Run `python -m unittest discover -s tests -v` for the synthetic tests. See the
 [README](README.md) for an executable example, expected output and limitations.
+
+## Two sources use the same label
+
+Key each claim by scope, date, unit and definition before declaring a conflict. Preserve both locators and record the proposed reconciliation separately.
+
+**Review exercise**
+
+One report gives headcount of 70 employees. Another counts 82 workers including contractors.
+
+Retain both claims. The implied 12 contractors require matching dates, populations and explicit confirmation that no other categories differ.

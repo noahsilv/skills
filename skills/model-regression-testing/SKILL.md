@@ -51,3 +51,13 @@ State the status, baseline/current labels, watch coverage, counts by outcome, ca
 ## Validation
 
 Run `python -m unittest discover -s tests -p 'test_*.py' -v` from this directory. The suite exercises unexpected and intended changes, removed items, strict typing, nulls, nonfinite values, invalid schemas, tolerances, cache limitations and refusal to overwrite evidence.
+
+## Offsetting changes hide a regression
+
+Freeze component outputs as well as the headline result. Specify which differences are expected before viewing candidate results.
+
+**Review exercise**
+
+Revenue rises 8 and costs rise 8. Only the revenue change was authorized.
+
+Profit is unchanged. Flag the cost increase of 8 and the missing expected profit improvement. Recheck both components against the baseline.

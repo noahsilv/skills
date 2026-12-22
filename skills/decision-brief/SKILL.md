@@ -16,3 +16,13 @@ description: Frame a decision around options, financial consequences and the evi
 ## Scope
 
 Suggested actions require confirmation. Avoid inventing deadlines, probability estimates or delegated authority.
+
+## A reversible step buys time
+
+Identify the last date to reverse a decision, incremental cost of delay and what information will arrive before that date. Compare only costs that differ among options.
+
+**Review exercise**
+
+A refundable hold costs 2 today in nonrefundable fees. A binding order risks a loss of 40 if demand disappears.
+
+The hold breaks even at a 5% probability of avoiding the full loss, assuming timely cancellation and no other differences. Verify the refund deadline before recommending it.

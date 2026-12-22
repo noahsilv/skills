@@ -50,3 +50,13 @@ records, and stale files return an error with `INCOMPLETE`; no success report
 is created. Use the synthetic `scripts/demo.py --output-dir NEW_DIRECTORY`
 example to inspect the lifecycle, and `python -m unittest discover -s tests -v`
 to test the contracts. Python 3.11+ and the standard library are sufficient.
+
+## An artifact changes after review
+
+For each check record whether it depends on file bytes, calculated values or rendered pages. Bind the receipt to the delivered file and retain the earlier receipt only as history.
+
+**Review exercise**
+
+An approved PDF gains a cover sheet and all page references shift.
+
+Reopen pagination, links and citation checks against the new PDF. Preserve the previous sign-off with the old hash. A matching page count alone would also be insufficient.

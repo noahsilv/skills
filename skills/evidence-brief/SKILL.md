@@ -48,3 +48,13 @@ Check action owners and timing separately. Search the draft for strong verbs suc
 Deliver the brief with source labels resolved to readable file names or supplied source titles. State whether review was a self-check or a separate reviewer pass and describe any material unresolved evidence issue. Citation presence alone cannot establish that a claim is true or supported. Do not claim independent verification unless another reviewer actually examined the draft and sources.
 
 See [examples/README.md](examples/README.md) for a synthetic input and authored sample. Repository-only prompts in `evals/evals.json` exercise conflicting figures, conditional commitments, and incomplete records; their presence does not establish evaluation results. The evaluation folder is excluded from installable skill archives.
+
+## An adverse fact arrives late
+
+Identify the conclusion affected by the new evidence. Recheck the cited version and update the recommendation, opening sentence and action owner together.
+
+**Review exercise**
+
+A supplier promised delivery on Friday. A later dispatch note shows only half the order left the warehouse.
+
+Report partial dispatch and unconfirmed delivery. Ask logistics for the remaining shipment and proof of receipt before relying on the Friday promise.

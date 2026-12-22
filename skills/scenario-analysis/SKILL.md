@@ -52,3 +52,20 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 Tests cover independently calculated outputs, immutable base and case-order invariance, isolated levers, sensitivity identity, signed cash flows, undefined coverage ratios, exact rounding, strict validation and non-overwriting CLI outputs. They do not measure agent trigger selection or claim an external benchmark.
+
+## A combined case is nonlinear
+
+Run the baseline, each isolated shock and the combined case with other assumptions fixed. Calculate interaction as combined change less the sum of individual changes.
+
+**Review exercise**
+
+Price and volume both fall 10% from baseline revenue of 100.
+
+Each shock alone reduces revenue by 10. Combined revenue is 81. The interaction adds 1 relative to the additive estimate of 80.
+
+Run this separate diagnostic from the package directory. Pass four outcome levels in the same integer units, such as cents. Keep the period, metric and all other inputs fixed.
+
+```python
+from scripts.interaction import decompose
+print(decompose(100, 90, 90, 81))
+```

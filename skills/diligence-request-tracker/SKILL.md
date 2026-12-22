@@ -73,3 +73,13 @@ completed diligence review or imply that a file was sent.
 
 Run `python -m unittest discover -s tests -v`. The [README](README.md) provides
 an executable synthetic roundtrip and explains limits.
+
+## A reply answers only half a request
+
+Keep the parent request ID stable. Break its acceptance criteria into separately verifiable items in the review notes. Send only the residual question after checking the attachment.
+
+**Review exercise**
+
+Request 8 asks for annual debt and monthly maturities. The response gives a year-end balance of 60.
+
+Record the supplied balance against request 8. Ask for the maturity ladder and reconciliation to 60. Keep the request open pending review.

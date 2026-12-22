@@ -14,6 +14,17 @@
       ]
     },
     {
+      "id": "arrears-aging",
+      "path": "skills/arrears-aging/SKILL.md",
+      "description": "Calculate unpaid balances and days past due from a dated installment register.",
+      "aliases": [
+        "age overdue installments"
+      ],
+      "required_capabilities": [
+        "python3.11"
+      ]
+    },
+    {
       "id": "artifact-quality-gate",
       "path": "skills/artifact-quality-gate/SKILL.md",
       "description": "Validate that explicitly required artifact checks have complete self-reported records bound to current file hashes and one immutable run. Use when collecting file review evidence, reconciling check logs, or preparing a delivery note that must distinguish attested checks from missing, stale, or failed checks. Rehashes artifacts, checker files, and logs; does not execute checkers, independently certify correctness, or validate recalculation.",
@@ -23,6 +34,15 @@
       "required_capabilities": [
         "python3.11"
       ]
+    },
+    {
+      "id": "assumption-interview",
+      "path": "skills/assumption-interview/SKILL.md",
+      "description": "Test a proposed decision through a focused sequence of evidence questions.",
+      "aliases": [
+        "challenge a proposed plan"
+      ],
+      "required_capabilities": []
     },
     {
       "id": "bloomberg-workbooks",
@@ -37,6 +57,15 @@
       ]
     },
     {
+      "id": "calculation-block-repair",
+      "path": "skills/calculation-block-repair/SKILL.md",
+      "description": "Repair inconsistent formulas within a bounded calculation block while preserving deliberate exceptions.",
+      "aliases": [
+        "repair inconsistent model rows"
+      ],
+      "required_capabilities": []
+    },
+    {
       "id": "capiq-workbooks",
       "path": "skills/capiq-workbooks/SKILL.md",
       "description": "Plan and review Capital IQ Excel workflows using supplied Pro SPG or legacy CIQ formulas. Use for provider-linked financials, history, security tables or screens that need formula preservation, reserved result areas and linked presentation cells. Live retrieval requires the licensed add-in.",
@@ -46,6 +75,26 @@
       "required_capabilities": [
         "python3.11"
       ]
+    },
+    {
+      "id": "cash-waterfall",
+      "path": "skills/cash-waterfall/SKILL.md",
+      "description": "Apply operating, debt and reserve priorities before estimating distributable cash.",
+      "aliases": [
+        "allocate project cash"
+      ],
+      "required_capabilities": [
+        "python3.11"
+      ]
+    },
+    {
+      "id": "chart-integrity",
+      "path": "skills/chart-integrity/SKILL.md",
+      "description": "Check that a financial chart accurately represents its supporting table.",
+      "aliases": [
+        "validate chart ranges"
+      ],
+      "required_capabilities": []
     },
     {
       "id": "citation-review",
@@ -62,6 +111,17 @@
       "description": "Find missing, stale or misapplied evidence for one financing event.",
       "aliases": [
         "review conditions precedent"
+      ],
+      "required_capabilities": [
+        "python3.11"
+      ]
+    },
+    {
+      "id": "construction-funding",
+      "path": "skills/construction-funding/SKILL.md",
+      "description": "Calculate equity-first construction funding under a fixed commitment and identify unfunded cost.",
+      "aliases": [
+        "size construction draws"
       ],
       "required_capabilities": [
         "python3.11"
@@ -99,6 +159,24 @@
       "required_capabilities": []
     },
     {
+      "id": "deck-refresh",
+      "path": "skills/deck-refresh/SKILL.md",
+      "description": "Reconcile a presentation with a revised financial model and document every affected output.",
+      "aliases": [
+        "refresh linked presentation figures"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "id": "diligence-design",
+      "path": "skills/diligence-design/SKILL.md",
+      "description": "Turn material investment uncertainties into targeted evidence requests and tests.",
+      "aliases": [
+        "design a diligence workplan"
+      ],
+      "required_capabilities": []
+    },
+    {
       "id": "diligence-request-tracker",
       "path": "skills/diligence-request-tracker/SKILL.md",
       "description": "Build and reconcile local diligence information-request rounds with permanent request IDs, a client-only CSV export, archived original returns and response proposals. Use for financing or investment diligence lists, follow-up rounds and returned client spreadsheets. Responses remain proposals until reviewed; this skill does not send files, contact clients or update external systems.",
@@ -108,6 +186,15 @@
       "required_capabilities": [
         "python3.11"
       ]
+    },
+    {
+      "id": "disclosure-summary",
+      "path": "skills/disclosure-summary/SKILL.md",
+      "description": "Prepare a public project description using only information cleared for the intended audience.",
+      "aliases": [
+        "draft a public project summary"
+      ],
+      "required_capabilities": []
     },
     {
       "id": "document-review-coverage",
@@ -121,6 +208,15 @@
       ]
     },
     {
+      "id": "document-rollforward",
+      "path": "skills/document-rollforward/SKILL.md",
+      "description": "Update a decision document while preserving its approved history and unresolved issues.",
+      "aliases": [
+        "advance a draft to the next stage"
+      ],
+      "required_capabilities": []
+    },
+    {
       "id": "docx-footnotes",
       "path": "skills/docx-footnotes/SKILL.md",
       "description": "Add native footnotes to a supported Word .docx using explicit text markers, while preserving existing notes and writing a new file. Use for automated citations or supplementary notes when the document can be prepared with standalone marker runs and structural checks are required.",
@@ -130,6 +226,15 @@
       "required_capabilities": [
         "python3.11"
       ]
+    },
+    {
+      "id": "economic-appraisal",
+      "path": "skills/economic-appraisal/SKILL.md",
+      "description": "Build an incremental economic case from project cash flows and nonmarket effects.",
+      "aliases": [
+        "separate economic and financial benefits"
+      ],
+      "required_capabilities": []
     },
     {
       "id": "evidence-brief",
@@ -150,6 +255,24 @@
       "required_capabilities": [
         "python3.11"
       ]
+    },
+    {
+      "id": "executive-storyboard",
+      "path": "skills/executive-storyboard/SKILL.md",
+      "description": "Design a short presentation around a decision and the evidence behind it.",
+      "aliases": [
+        "structure a decision deck"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "id": "field-visit-report",
+      "path": "skills/field-visit-report/SKILL.md",
+      "description": "Turn field observations into an internal risk assessment and follow-up plan.",
+      "aliases": [
+        "report field findings"
+      ],
+      "required_capabilities": []
     },
     {
       "id": "financial-data-retrieval",
@@ -194,6 +317,15 @@
       "required_capabilities": []
     },
     {
+      "id": "implementation-monitoring",
+      "path": "skills/implementation-monitoring/SKILL.md",
+      "description": "Compare physical delivery, certified costs and disbursements against dated baselines.",
+      "aliases": [
+        "review project progress"
+      ],
+      "required_capabilities": []
+    },
+    {
       "id": "independent-model-audit",
       "path": "skills/independent-model-audit/SKILL.md",
       "description": "Audit a declared debt and coverage snapshot by recomputing balances, debt service, DSCR and covenant results from mapped inputs. Use when reviewing model correctness, testing a model before freezing regression outputs, or investigating plausible-looking but inconsistent financial results. Reports every comparison and missing observation; the bundled helper does not extract or recalculate Excel files.",
@@ -203,6 +335,15 @@
       "required_capabilities": [
         "python3.11"
       ]
+    },
+    {
+      "id": "joint-mission-record",
+      "path": "skills/joint-mission-record/SKILL.md",
+      "description": "Prepare a counterpart-facing record of site observations, agreements and open points.",
+      "aliases": [
+        "draft a shared visit record"
+      ],
+      "required_capabilities": []
     },
     {
       "id": "mcp-api-integration",
@@ -225,6 +366,15 @@
       "required_capabilities": []
     },
     {
+      "id": "model-architecture",
+      "path": "skills/model-architecture/SKILL.md",
+      "description": "Design a transparent projection model with explicit timing and independent checks.",
+      "aliases": [
+        "design a projection model"
+      ],
+      "required_capabilities": []
+    },
+    {
       "id": "model-regression-testing",
       "path": "skills/model-regression-testing/SKILL.md",
       "description": "Detect unexpected changes to a model's watched outputs using immutable JSON snapshots, explicit intended-change declarations and typed comparisons. Use before and after actuals updates, formula edits, scenario rewiring or other changes to an already reviewed model. Includes an optional read-only XLSX exporter.",
@@ -234,6 +384,15 @@
       "required_capabilities": [
         "python3.11"
       ]
+    },
+    {
+      "id": "municipal-budget",
+      "path": "skills/municipal-budget/SKILL.md",
+      "description": "Estimate recurring fiscal capacity after removing restricted and one-time receipts.",
+      "aliases": [
+        "assess local budget headroom"
+      ],
+      "required_capabilities": []
     },
     {
       "id": "office-package-audit",
@@ -265,11 +424,47 @@
       "required_capabilities": []
     },
     {
+      "id": "policy-research",
+      "path": "skills/policy-research/SKILL.md",
+      "description": "Resolve a procedural question against dated rules, exceptions and delegated authority.",
+      "aliases": [
+        "find the applicable rule"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "id": "project-screening",
+      "path": "skills/project-screening/SKILL.md",
+      "description": "Decide which feasibility questions warrant further diligence on an early proposal.",
+      "aliases": [
+        "triage a project proposal"
+      ],
+      "required_capabilities": []
+    },
+    {
       "id": "prompt-optimizer",
       "path": "skills/prompt-optimizer/SKILL.md",
       "description": "Rewrite prompts and agent briefs into clear, testable instructions while preserving the user's intent. Use when asked to improve a prompt, adapt it to a different model or tool environment, or diagnose inconsistent outputs.",
       "aliases": [
         "improve a prompt"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "id": "public-enterprise-credit",
+      "path": "skills/public-enterprise-credit/SKILL.md",
+      "description": "Separate an enterprise’s repayment capacity from uncertain public support.",
+      "aliases": [
+        "analyze government support"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "id": "recalculation-review",
+      "path": "skills/recalculation-review/SKILL.md",
+      "description": "Establish whether a saved workbook contains current calculated results.",
+      "aliases": [
+        "verify saved formula results"
       ],
       "required_capabilities": []
     },
@@ -323,6 +518,24 @@
       ]
     },
     {
+      "id": "source-intake",
+      "path": "skills/source-intake/SKILL.md",
+      "description": "Build a versioned source inventory that preserves references through extraction and conversion.",
+      "aliases": [
+        "inventory incoming documents"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "id": "submission-readiness",
+      "path": "skills/submission-readiness/SKILL.md",
+      "description": "Reconcile a decision package against an explicit list of required deliverables.",
+      "aliases": [
+        "check a submission pack"
+      ],
+      "required_capabilities": []
+    },
+    {
       "id": "task-resume",
       "path": "skills/task-resume/SKILL.md",
       "description": "Recover an interrupted task while protecting user edits and invalidating stale results.",
@@ -343,6 +556,15 @@
       ]
     },
     {
+      "id": "word-revision-review",
+      "path": "skills/word-revision-review/SKILL.md",
+      "description": "Plan and verify targeted Word edits while preserving unrelated revisions and structure.",
+      "aliases": [
+        "check a revised word document"
+      ],
+      "required_capabilities": []
+    },
+    {
       "id": "workbook-tieout",
       "path": "skills/workbook-tieout/SKILL.md",
       "description": "Reconcile explicitly mapped cells between two Excel workbooks, with declared periods, units and conversions. Use when checking re-keyed historical data, an actuals update, or a model against its identified source. Reports mismatches and incomplete coverage without changing either workbook.",
@@ -352,6 +574,26 @@
       "required_capabilities": [
         "python3.11",
         "openpyxl"
+      ]
+    },
+    {
+      "id": "workflow-evaluation",
+      "path": "skills/workflow-evaluation/SKILL.md",
+      "description": "Design a repeatable comparison between a workflow and a baseline on held-out tasks.",
+      "aliases": [
+        "evaluate a reusable skill"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "id": "working-capital-bridge",
+      "path": "skills/working-capital-bridge/SKILL.md",
+      "description": "Reconcile movements in operating receivables, inventory and payables to their cash impact.",
+      "aliases": [
+        "explain operating cash absorption"
+      ],
+      "required_capabilities": [
+        "python3.11"
       ]
     }
   ]

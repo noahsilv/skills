@@ -27,3 +27,13 @@ print(review("B", "2030-07-01", ["insurance", "permit"], [
     ("insurance", "A", "waived", "letter 1", "2030-01-01", "2030-12-31"),
     ("permit", "B", "submitted", "receipt 2", "2030-06-30", "2030-07-31")]))
 ```
+
+## A waiver covers only one draw
+
+Partition the register by facility and event before calling review. Preserve evidence for expired events separately. Track follow-up obligations after a waiver as new dated requirements.
+
+**Review exercise**
+
+A letter waives a permit for draw 1 and requires delivery before draw 2.
+
+Draw 1 may record a verified waiver. Draw 2 needs permit evidence or its own valid exception. Flag the second event even if both draws occur during the letter’s date range.

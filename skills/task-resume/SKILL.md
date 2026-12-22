@@ -16,3 +16,13 @@ description: Recover an interrupted task while protecting user edits and invalid
 ## Scope
 
 A checkpoint cannot create authorization. An ambiguous external action stays pending until its outcome is established.
+
+## An input changes during a run
+
+Compare the input identities at start and finish. Quarantine outputs made across a version change until their actual dependencies are known.
+
+**Review exercise**
+
+The forecast was refreshed midway through generating a report and its charts.
+
+Compare the report figures and chart source versions. Rebuild both from one frozen forecast if either version is uncertain. Preserve any later editorial changes.

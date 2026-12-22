@@ -16,3 +16,13 @@ description: Plan a new reporting column and test that the existing financial hi
 ## Scope
 
 Planning and review instructions only. Workbook integrity requires examination and recalculation of the actual file.
+
+## A comparative quarter was restated
+
+Align cumulative and prior-period values to the same reporting vintage. Retain the former period and record the restatement bridge separately.
+
+**Review exercise**
+
+First-quarter sales initially showed 30 and were restated to 34. Revised half-year sales are 80.
+
+Second-quarter sales are 46 on the revised basis. Show the first-quarter increase of 4 separately. A result of 50 mixes vintages.

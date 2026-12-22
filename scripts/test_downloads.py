@@ -14,6 +14,7 @@ def main():
     sources = list(source_files())
     total = 0
     failed = []
+    guides = 0
     for relative, package in sorted(DOWNLOADS.items()):
         archive = ROOT / relative
         verify_download(archive, package, sources)
@@ -23,6 +24,14 @@ def main():
             with ZipFile(archive) as verified:
                 verified.extractall(directory)
             extracted = Path(directory) / package
+            if not (extracted / "scripts").exists():
+                if not all((extracted / name).is_file() for name in ("LICENSE", "README.md", "SKILL.md")):
+                    failed.append(package)
+                    print(f"FAIL {package}: missing guide files")
+                else:
+                    guides += 1
+                    print(f"PASS {package}: instruction files verified, no code suite")
+                continue
             env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
             env.pop("PYTHONOPTIMIZE", None)
             result = subprocess.run(
@@ -38,7 +47,8 @@ def main():
             else:
                 print(f"PASS {package}: {count} tests from the extracted archive", flush=True)
                 total += count
-    print(f"{total} tests passed in {len(DOWNLOADS) - len(failed)} of {len(DOWNLOADS)} downloads.")
+    print(f"{total} tests passed. Verified {guides} instruction-only packages.")
+    print(f"{len(DOWNLOADS) - len(failed)} of {len(DOWNLOADS)} downloads passed.")
     return int(bool(failed))
 
 

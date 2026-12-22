@@ -50,3 +50,13 @@ Before returning the prompt, check:
 4. Is any clause redundant or an unbounded instruction?
 
 Return the copyable prompt first. Add a brief assumptions or configuration note only when useful. Do not claim the rewrite is empirically better unless comparable tasks have been evaluated in the actual target environment. The repository edition includes synthetic evaluation cases under `evals/`; they check intent preservation rather than universal model performance.
+
+## A requested source is unavailable
+
+Name the missing capability and build a fallback that preserves the intended evidence standard. State which conclusions must wait for access.
+
+**Review exercise**
+
+Improve “verify my totals against the ledger” for an assistant that has only a summary.
+
+Check arithmetic within the supplied summary. List totals requiring ledger verification, specify the rows needed and leave reconciliation pending until the ledger is supplied.

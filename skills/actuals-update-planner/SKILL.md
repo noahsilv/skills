@@ -44,3 +44,13 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 These deterministic tests validate the helper and protection behavior on synthetic files. No production outcome or agent-triggering benchmark is claimed.
+
+## A final filing replaces preliminary results
+
+Freeze the prior forecast and record the publication date beside each proposed source. Split revisions to closed periods from the first conversion of forecast to actual. Reconcile each class separately before handing off edits.
+
+**Review exercise**
+
+The preliminary June balance was 42. The signed filing reports 39. September still uses a forecast of 44.
+
+Record a June revision of −3. Leave September as forecast and flag any opening balance linked to June for recalculation. Do not roll the difference into September as a second adjustment.

@@ -45,3 +45,13 @@ Without that access, deliver formula construction and its checked references. St
 Preserve errors and missing observations. Do not replace them with zero or an old quote. Only create a values-only snapshot after a successful refresh; retain the live formulas and record the observed refresh time, or state that the time is unknown.
 
 Report the output paths, checked scope, unresolved fields and live-refresh status. Report native Excel rendering separately from package structure and formula checks.
+
+## Cached prices span two markets
+
+Capture observation date, market calendar, pricing field and currency for each instrument. Separate last available from same-day observations before calculating spreads.
+
+**Review exercise**
+
+On Tuesday, one bond shows a Monday close of 98 and the other a Tuesday close of 99.
+
+The apparent one-point gap mixes dates. Check the holiday calendar and request a common close or label the asynchronous observations. A populated cache cannot confirm freshness.

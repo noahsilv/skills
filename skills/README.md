@@ -1,6 +1,6 @@
 # Finance and AI skills
 
-Each row opens a package README with its inputs, supported tasks and examples. The `SKILL.md` in that folder gives instructions to an AI assistant. For cases that use several packages, see the [workflow harnesses](../harnesses/README.md).
+[Download any package](../downloads/README.md) or browse by task. Each row opens a package README with its inputs, supported tasks and examples. The `SKILL.md` in that folder gives instructions to an AI assistant. For cases that use several packages, see the [workflow harnesses](../harnesses/README.md).
 
 ## Financial analysis and modeling
 
@@ -64,3 +64,49 @@ The [JSON catalog](../catalog/skills.json) lists routing aliases and required ca
 | [Decision brief](decision-brief/README.md) | Frame a decision around options, financial consequences and the evidence that could change the recommendation. |
 | [Resume a multi-step task](task-resume/README.md) | Recover an interrupted task while protecting user edits and invalidating stale results. |
 | [Regression repair review](repair-review/README.md) | Evaluate a proposed repair against a reproduced failure, preserved behavior and an explicit edit boundary. |
+
+## Cash flow calculators
+
+| Skill | Purpose |
+| --- | --- |
+| [Construction funding](construction-funding/README.md) | Calculate equity-first construction funding under a fixed commitment and identify unfunded cost. |
+| [Project cash waterfall](cash-waterfall/README.md) | Apply operating, debt and reserve priorities before estimating distributable cash. |
+| [Working capital bridge](working-capital-bridge/README.md) | Reconcile movements in operating receivables, inventory and payables to their cash impact. |
+| [Arrears aging](arrears-aging/README.md) | Calculate unpaid balances and days past due from a dated installment register. |
+
+## Investment and disclosure reviews
+
+| Skill | Purpose |
+| --- | --- |
+| [Project screening](project-screening/README.md) | Decide which feasibility questions warrant further diligence on an early proposal. |
+| [Economic appraisal](economic-appraisal/README.md) | Build an incremental economic case from project cash flows and nonmarket effects. |
+| [Public enterprise credit](public-enterprise-credit/README.md) | Separate an enterprise’s repayment capacity from uncertain public support. |
+| [Municipal budget capacity](municipal-budget/README.md) | Estimate recurring fiscal capacity after removing restricted and one-time receipts. |
+| [Implementation monitoring](implementation-monitoring/README.md) | Compare physical delivery, certified costs and disbursements against dated baselines. |
+| [Risk-based diligence](diligence-design/README.md) | Turn material investment uncertainties into targeted evidence requests and tests. |
+| [Policy research](policy-research/README.md) | Resolve a procedural question against dated rules, exceptions and delegated authority. |
+| [Submission readiness](submission-readiness/README.md) | Reconcile a decision package against an explicit list of required deliverables. |
+| [Document roll-forward](document-rollforward/README.md) | Update a decision document while preserving its approved history and unresolved issues. |
+| [Public disclosure summary](disclosure-summary/README.md) | Prepare a public project description using only information cleared for the intended audience. |
+
+## Fieldwork, sources and presentations
+
+| Skill | Purpose |
+| --- | --- |
+| [Joint mission record](joint-mission-record/README.md) | Prepare a counterpart-facing record of site observations, agreements and open points. |
+| [Internal field visit report](field-visit-report/README.md) | Turn field observations into an internal risk assessment and follow-up plan. |
+| [Source intake](source-intake/README.md) | Build a versioned source inventory that preserves references through extraction and conversion. |
+| [Word revision review](word-revision-review/README.md) | Plan and verify targeted Word edits while preserving unrelated revisions and structure. |
+| [Executive storyboard](executive-storyboard/README.md) | Design a short presentation around a decision and the evidence behind it. |
+| [Presentation data refresh](deck-refresh/README.md) | Reconcile a presentation with a revised financial model and document every affected output. |
+
+## Model design and workflow evaluation
+
+| Skill | Purpose |
+| --- | --- |
+| [Financial chart integrity](chart-integrity/README.md) | Check that a financial chart accurately represents its supporting table. |
+| [Workbook recalculation review](recalculation-review/README.md) | Establish whether a saved workbook contains current calculated results. |
+| [Calculation block repair](calculation-block-repair/README.md) | Repair inconsistent formulas within a bounded calculation block while preserving deliberate exceptions. |
+| [Financial model architecture](model-architecture/README.md) | Design a transparent projection model with explicit timing and independent checks. |
+| [Assumption interview](assumption-interview/README.md) | Test a proposed decision through a focused sequence of evidence questions. |
+| [Workflow evaluation](workflow-evaluation/README.md) | Design a repeatable comparison between a workflow and a baseline on held-out tasks. |

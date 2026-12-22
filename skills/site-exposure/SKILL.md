@@ -16,3 +16,13 @@ description: Interpret a site overlay with explicit coverage, spatial accuracy a
 ## Scope
 
 Requires supplied measurements or GIS tools. Exposure does not estimate damage or certify site safety.
+
+## A corridor touches a hazard boundary
+
+Separate boundary contact, overlap length and buffered area. Use a documented engineering width before turning a line into an area.
+
+**Review exercise**
+
+A 4 km alignment touches a flood polygon at one point with no segment inside.
+
+Report the contact and zero interior length under this geometry. Check survey precision and any construction footprint before concluding exposure is immaterial.

@@ -26,3 +26,13 @@ from scripts.terms import compare
 print(list(compare([("margin", "150 bp", "§2"), ("reports", "quarterly", "§5")],
                    [("margin", "175 bp", "§7")])))
 ```
+
+## The rate stays fixed but its base changes
+
+Compare rate, base, timing and exclusions as separate IDs. Calculate the effect using the same utilization assumption on both sides.
+
+**Review exercise**
+
+A 1% fee moves from undrawn commitments to total commitments. The line is 100 with 60 drawn.
+
+Annual fees move from 0.4 to 1.0 at constant usage. Flag the base change and the 0.6 increase even though the quoted rate matches.

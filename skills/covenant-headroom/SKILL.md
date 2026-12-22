@@ -25,3 +25,20 @@ Use Python 3.11 or later from this package directory. The example only uses the 
 from scripts.headroom import check
 print(check("105", "35", "<", "3", "2.9"))
 ```
+
+## Thresholds step down
+
+Build a dated table of effective terms. Check each observation against its own threshold and decompose changes in room between operating performance and changes in terms.
+
+**Review exercise**
+
+Leverage improves from 3.2× to 3.0×. The inclusive ceiling moves from 3.5× to 3.1×.
+
+Room shrinks from 0.3× to 0.1×. A 0.2× improvement offsets only half the 0.4× tightening. Both observations pass.
+
+For two comparable observations, pass the same operator and two triples of numerator, denominator and effective limit. Results use exact fractions. A positive contribution adds room. Use separate checks for each period if the operator or definitions change.
+
+```python
+from scripts.headroom import movement
+print(movement("<=", ("32", "10", "3.5"), ("30", "10", "3.1")))
+```

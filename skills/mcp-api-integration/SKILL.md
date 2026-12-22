@@ -37,3 +37,13 @@ The demo starts a loopback-only synthetic HTTP API and sends MCP messages to a c
 Report the tool names, protocol and upstream contract; identify executed tests and untested deployment steps. The included server provides tools only, with newline-delimited JSON-RPC and protocol negotiation to MCP 2024-11-05. It does not offer HTTP MCP transport, OAuth, resources, prompts, subscriptions, cancellation of in-flight calls or concurrent execution.
 
 A host that accepts this protocol may launch `python scripts/server.py` over stdio. A remote service needs a maintained MCP transport implementation and appropriate authentication. Do not expose this stdio adapter as an unauthenticated web service. Recheck discovery and every tool through the intended client before claiming interoperability or deployment success.
+
+## A write times out after acceptance
+
+Identify which operations change state. Route uncertain outcomes to a status lookup using an existing operation ID. Retry only under the service’s documented duplicate protection.
+
+**Review exercise**
+
+A submission times out after the service issues a receipt number.
+
+Look up that receipt before retrying. If no lookup is available, return an unresolved submission status and keep confidential request contents out of logs.

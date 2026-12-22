@@ -21,3 +21,13 @@ Reconcile closing cash to opening cash plus new funding less repayments, capital
 Report the use of proceeds with the resulting cash and debt. State whether the figures include leases and which cash balance offsets gross debt. When a case has a funding gap, report its size and identify the unresolved funding source. The model leaves closing metrics open in that case.
 
 Debt-to-equity uses positive closing equity. A current ratio requires positive current liabilities. A null ratio means the denominator falls outside that definition. Assess earnings, future debt service and covenant headroom using separate forecasts and the applicable terms.
+
+## Fees use cash at closing
+
+Separate face amount, cash proceeds, fees and accounting carrying value. Check whether proceeds are stated gross or net before adding a fee as a use.
+
+**Review exercise**
+
+A lender advances 100 face less a fee of 2. The borrower retires 95 of debt.
+
+Net proceeds of 98 leave 3 cash. Gross principal rises by 5. Net debt on a face basis rises by 2. Charging the fee again would understate cash.

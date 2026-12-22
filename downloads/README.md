@@ -1,37 +1,121 @@
-# Finance skill downloads
+# Skill downloads
 
-Each `.skill` archive contains the source files of one public package, including its instructions, examples, license and tests. The worked examples use synthetic data. Use is subject to the [repository license](../LICENSE).
+Each archive contains a standalone package for authorized use under the [repository terms](../LICENSE). Choose a guide to see its example before downloading. The Python packages include executable checks. The instruction packages rely on the reader or host to apply the workflow.
 
-## Choose a package
+Open a `.skill` link and use GitHub’s download button. Extract the ZIP into a fresh folder. Read the package README and SKILL.md, check prerequisites and run any examples from the extracted package directory. No archive installs tools or grants access to external services.
 
-| Finance task | Download | Read the worked example |
+## Financial analysis and modeling
+
+| Guide | Package | Download |
 | --- | --- | --- |
-| Compare terms across versions | [Loan term comparison](term-comparison.skill) | [Pricing and reporting changes](../skills/term-comparison/README.md) |
-| Recalculate leverage | [Covenant headroom](covenant-headroom.skill) | [Strict limit and certificate](../skills/covenant-headroom/README.md) |
-| Review evidence for a draw | [Closing evidence checklist](closing-checklist.skill) | [Waiver scope](../skills/closing-checklist/README.md) |
-| Analyze historical financial statements and check six accounting reconciliations | [Financial statement analysis](financial-statement-analysis.skill) | [Statement checks and metrics](../skills/financial-statement-analysis/examples/README.md) |
-| Plan an update from reported actuals to a forecast model | [Actuals update planner](actuals-update-planner.skill) | [Period, scale and sign mapping](../skills/actuals-update-planner/examples/README.md) |
-| Calculate the dated cash payments on a fixed-rate facility | [Debt schedule](debt-schedule.skill) | [Draws, principal and interest](../skills/debt-schedule/examples/README.md) |
-| Stress operating assumptions and compare debt service coverage | [Scenario analysis](scenario-analysis.skill) | [Operating case and debt handoff](../skills/scenario-analysis/examples/README.md) |
-| Compare refinancing with capital spending at closing | [Financing pro forma](financing-pro-forma.skill) | [Uses of proceeds and closing balances](../skills/financing-pro-forma/README.md) |
+| [Financial statement analysis](../skills/financial-statement-analysis/README.md) | Python | [financial-statement-analysis.skill](financial-statement-analysis.skill) |
+| [Financing pro forma](../skills/financing-pro-forma/README.md) | Python | [financing-pro-forma.skill](financing-pro-forma.skill) |
+| [Debt schedule](../skills/debt-schedule/README.md) | Python | [debt-schedule.skill](debt-schedule.skill) |
+| [Scenario analysis](../skills/scenario-analysis/README.md) | Python | [scenario-analysis.skill](scenario-analysis.skill) |
+| [Actuals update planner](../skills/actuals-update-planner/README.md) | Python | [actuals-update-planner.skill](actuals-update-planner.skill) |
+| [Workbook tieout](../skills/workbook-tieout/README.md) | Python | [workbook-tieout.skill](workbook-tieout.skill) |
+| [Independent model audit](../skills/independent-model-audit/README.md) | Python | [independent-model-audit.skill](independent-model-audit.skill) |
+| [Model regression testing](../skills/model-regression-testing/README.md) | Python | [model-regression-testing.skill](model-regression-testing.skill) |
 
-## Inspect a package
+## Diligence, evidence and documents
 
-Open the archive with a ZIP reader and extract the package. Start with its README for the financial question and example command. `SKILL.md` gives the agent workflow. Use a new directory outside the repository for outputs you retain.
+| Guide | Package | Download |
+| --- | --- | --- |
+| [Evidence ledger](../skills/evidence-ledger/README.md) | Python | [evidence-ledger.skill](evidence-ledger.skill) |
+| [Diligence request tracker](../skills/diligence-request-tracker/README.md) | Python | [diligence-request-tracker.skill](diligence-request-tracker.skill) |
+| [Evidence brief](../skills/evidence-brief/README.md) | Instructions | [evidence-brief.skill](evidence-brief.skill) |
+| [Document review coverage](../skills/document-review-coverage/README.md) | Python | [document-review-coverage.skill](document-review-coverage.skill) |
+| [DOCX footnotes](../skills/docx-footnotes/README.md) | Python | [docx-footnotes.skill](docx-footnotes.skill) |
+| [Office package audit](../skills/office-package-audit/README.md) | Python | [office-package-audit.skill](office-package-audit.skill) |
 
-The scenario package can run the operating case on its own. To calculate contractual debt payments and carry them into the operating case, also download the debt schedule package.
+## AI workflow controls
 
-## Verify a download
+| Guide | Package | Download |
+| --- | --- | --- |
+| [Skill router](../skills/skill-router/README.md) | Python | [skill-router.skill](skill-router.skill) |
+| [Artifact quality gate](../skills/artifact-quality-gate/README.md) | Python | [artifact-quality-gate.skill](artifact-quality-gate.skill) |
+| [Prompt optimizer](../skills/prompt-optimizer/README.md) | Instructions | [prompt-optimizer.skill](prompt-optimizer.skill) |
 
-The [release manifest](../release-manifest.json) lists the SHA-256 digest and size of each archive. To check all eight against their source files, run the following commands from a repository checkout with the development requirements installed.
+## Financial data and integrations
+
+| Guide | Package | Download |
+| --- | --- | --- |
+| [Bloomberg workbooks](../skills/bloomberg-workbooks/README.md) | Python | [bloomberg-workbooks.skill](bloomberg-workbooks.skill) |
+| [Capital IQ workbooks](../skills/capiq-workbooks/README.md) | Python | [capiq-workbooks.skill](capiq-workbooks.skill) |
+| [Financial data retrieval](../skills/financial-data-retrieval/README.md) | Python | [financial-data-retrieval.skill](financial-data-retrieval.skill) |
+| [MCP API integration](../skills/mcp-api-integration/README.md) | Python | [mcp-api-integration.skill](mcp-api-integration.skill) |
+
+## Financing, evidence and workflow reviews
+
+| Guide | Package | Download |
+| --- | --- | --- |
+| [Loan term comparison](../skills/term-comparison/README.md) | Python | [term-comparison.skill](term-comparison.skill) |
+| [Closing evidence checklist](../skills/closing-checklist/README.md) | Python | [closing-checklist.skill](closing-checklist.skill) |
+| [Covenant headroom](../skills/covenant-headroom/README.md) | Python | [covenant-headroom.skill](covenant-headroom.skill) |
+| [Citation support review](../skills/citation-review/README.md) | Instructions | [citation-review.skill](citation-review.skill) |
+| [Meeting decisions and actions](../skills/meeting-actions/README.md) | Instructions | [meeting-actions.skill](meeting-actions.skill) |
+| [Review comment resolution](../skills/review-resolution/README.md) | Instructions | [review-resolution.skill](review-resolution.skill) |
+| [Peer benchmarking](../skills/peer-benchmark/README.md) | Instructions | [peer-benchmark.skill](peer-benchmark.skill) |
+| [Financial period roll-forward](../skills/period-rollforward/README.md) | Instructions | [period-rollforward.skill](period-rollforward.skill) |
+| [Formula lineage review](../skills/formula-lineage/README.md) | Instructions | [formula-lineage.skill](formula-lineage.skill) |
+| [Site exposure screening](../skills/site-exposure/README.md) | Instructions | [site-exposure.skill](site-exposure.skill) |
+| [Decision brief](../skills/decision-brief/README.md) | Instructions | [decision-brief.skill](decision-brief.skill) |
+| [Resume a multi-step task](../skills/task-resume/README.md) | Instructions | [task-resume.skill](task-resume.skill) |
+| [Regression repair review](../skills/repair-review/README.md) | Instructions | [repair-review.skill](repair-review.skill) |
+
+## Cash flow calculators
+
+| Guide | Package | Download |
+| --- | --- | --- |
+| [Construction funding](../skills/construction-funding/README.md) | Python | [construction-funding.skill](construction-funding.skill) |
+| [Project cash waterfall](../skills/cash-waterfall/README.md) | Python | [cash-waterfall.skill](cash-waterfall.skill) |
+| [Working capital bridge](../skills/working-capital-bridge/README.md) | Python | [working-capital-bridge.skill](working-capital-bridge.skill) |
+| [Arrears aging](../skills/arrears-aging/README.md) | Python | [arrears-aging.skill](arrears-aging.skill) |
+
+## Investment and disclosure reviews
+
+| Guide | Package | Download |
+| --- | --- | --- |
+| [Project screening](../skills/project-screening/README.md) | Instructions | [project-screening.skill](project-screening.skill) |
+| [Economic appraisal](../skills/economic-appraisal/README.md) | Instructions | [economic-appraisal.skill](economic-appraisal.skill) |
+| [Public enterprise credit](../skills/public-enterprise-credit/README.md) | Instructions | [public-enterprise-credit.skill](public-enterprise-credit.skill) |
+| [Municipal budget capacity](../skills/municipal-budget/README.md) | Instructions | [municipal-budget.skill](municipal-budget.skill) |
+| [Implementation monitoring](../skills/implementation-monitoring/README.md) | Instructions | [implementation-monitoring.skill](implementation-monitoring.skill) |
+| [Risk-based diligence](../skills/diligence-design/README.md) | Instructions | [diligence-design.skill](diligence-design.skill) |
+| [Policy research](../skills/policy-research/README.md) | Instructions | [policy-research.skill](policy-research.skill) |
+| [Submission readiness](../skills/submission-readiness/README.md) | Instructions | [submission-readiness.skill](submission-readiness.skill) |
+| [Document roll-forward](../skills/document-rollforward/README.md) | Instructions | [document-rollforward.skill](document-rollforward.skill) |
+| [Public disclosure summary](../skills/disclosure-summary/README.md) | Instructions | [disclosure-summary.skill](disclosure-summary.skill) |
+
+## Fieldwork, sources and presentations
+
+| Guide | Package | Download |
+| --- | --- | --- |
+| [Joint mission record](../skills/joint-mission-record/README.md) | Instructions | [joint-mission-record.skill](joint-mission-record.skill) |
+| [Internal field visit report](../skills/field-visit-report/README.md) | Instructions | [field-visit-report.skill](field-visit-report.skill) |
+| [Source intake](../skills/source-intake/README.md) | Instructions | [source-intake.skill](source-intake.skill) |
+| [Word revision review](../skills/word-revision-review/README.md) | Instructions | [word-revision-review.skill](word-revision-review.skill) |
+| [Executive storyboard](../skills/executive-storyboard/README.md) | Instructions | [executive-storyboard.skill](executive-storyboard.skill) |
+| [Presentation data refresh](../skills/deck-refresh/README.md) | Instructions | [deck-refresh.skill](deck-refresh.skill) |
+
+## Model design and workflow evaluation
+
+| Guide | Package | Download |
+| --- | --- | --- |
+| [Financial chart integrity](../skills/chart-integrity/README.md) | Instructions | [chart-integrity.skill](chart-integrity.skill) |
+| [Workbook recalculation review](../skills/recalculation-review/README.md) | Instructions | [recalculation-review.skill](recalculation-review.skill) |
+| [Calculation block repair](../skills/calculation-block-repair/README.md) | Instructions | [calculation-block-repair.skill](calculation-block-repair.skill) |
+| [Financial model architecture](../skills/model-architecture/README.md) | Instructions | [model-architecture.skill](model-architecture.skill) |
+| [Assumption interview](../skills/assumption-interview/README.md) | Instructions | [assumption-interview.skill](assumption-interview.skill) |
+| [Workflow evaluation](../skills/workflow-evaluation/README.md) | Instructions | [workflow-evaluation.skill](workflow-evaluation.skill) |
+
+## Verify the packages
+
+The [manifest](../release-manifest.json) records file sizes and SHA-256 hashes. With the development dependencies installed, run these commands from the repository root.
 
 ```sh
 python scripts/validate.py --manifest
 python scripts/test_downloads.py
 ```
 
-The first command compares every archive member with its corresponding public source file. The skill packager leaves two authoring files in the repository, the [actuals review prompts](../skills/actuals-update-planner/evals/evals.json) and [statement analysis prompts](../skills/financial-statement-analysis/evals/evals.json). The executable tests ship with all eight packages.
-
-The second command extracts each verified package into its own temporary directory and runs its tests there. In an earlier run, 121 tests passed across the original five downloads on Ubuntu. Some tests require a filesystem with link support. See the [recorded CI run](https://github.com/noahsilv/skills/actions/runs/45125961888).
-
-The [harnesses](../harnesses/README.md) run across packages from a repository checkout. Their guides show the inputs, commands and evidence for each financial review.
+Validation compares member names and bytes with the corresponding source. Two authoring files remain source-only, the [actuals prompts](../skills/actuals-update-planner/evals/evals.json) and [statement analysis prompts](../skills/financial-statement-analysis/evals/evals.json). Each verified archive is extracted separately. The runner checks guide files for instruction packages and runs the test suite for executable packages. These checks do not evaluate the quality of a model’s answers. See the [validation record](../docs/VALIDATION.md) for results and limitations.

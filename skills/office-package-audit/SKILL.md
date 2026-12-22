@@ -41,3 +41,13 @@ Do not describe exit 0 as confidential-data clearance or native application vali
 State the inspected file/hash, status, structural errors, unresolved review items, uninspected content and checks still required. Use source locations rather than reproducing sensitive excerpts. Separate an observed defect from a possibility that needs review. If a reviewer could not inspect a required part, leave it unresolved.
 
 See [README.md](README.md) for supported formats, limits and commands. The [synthetic examples](examples/make_examples.py) and [tests](tests/test_audit.py) illustrate behavior without distributing real Office documents.
+
+## The preview omits embedded content
+
+List embedded objects, hidden content and external targets separately. Inspect embedded material with a suitable reader before release or identify it as unreviewed.
+
+**Review exercise**
+
+A presentation shows a cropped chart, but its embedded workbook contains additional tabs.
+
+Block clearance of the embedded data until those tabs are reviewed. Reinspect any replacement package and compare its chart with the intended values.

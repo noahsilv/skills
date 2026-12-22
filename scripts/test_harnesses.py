@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 # Each entry names a real case, its walkthrough command and its test directory.
 CASES = {
+    "collections": (("harnesses/collections-stress/run.py",), "harnesses/collections-stress"),
     "closing": (("harnesses/closing-review/run.py",), "harnesses/closing-review"),
     "repair": (("harnesses/repair-trial/run.py",), "harnesses/repair-trial"),
     "actuals": (("harnesses/actuals-review/run.py",), None),

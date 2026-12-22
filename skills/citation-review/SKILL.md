@@ -16,3 +16,13 @@ description: Check whether the cited passage supports each material assertion, i
 ## Scope
 
 Missing access leaves support unresolved. An accurate quotation alone does not establish the broader claim.
+
+## A revised source moves a table
+
+Keep the old locator alongside the new one. Recheck definitions and footnotes before carrying forward a number. Reopen every claim that depends on the table.
+
+**Review exercise**
+
+The same 90 appears on page 8 of edition one and page 12 of edition two, which adds a tax exclusion.
+
+Update the locator and mark the tax-inclusive claim unsupported until a bridge is available. Matching figures can mask a changed definition.

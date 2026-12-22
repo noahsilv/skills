@@ -49,3 +49,13 @@ The helper uses superscript reference runs and 10-point note text with the docum
 - Other package content—including authorship metadata, comments, attachments and external links—is retained. This tool is **not a sanitizer**. Do a separate content review before sharing a document.
 
 For a synthetic end-to-end example and test instructions, read [README.md](README.md).
+
+## A repeated phrase has several anchors
+
+Identify the intended occurrence with section, surrounding text and paragraph location. Check ambiguity before editing. Inspect the final marker and note body together in a reader.
+
+**Review exercise**
+
+The phrase “annual revenue” occurs in both the contents and a table caption. Only the caption needs a source.
+
+Reject an unqualified text match. Isolate the caption, verify that the edit method supports it and confirm the contents remains untouched.

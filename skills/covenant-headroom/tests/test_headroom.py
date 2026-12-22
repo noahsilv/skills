@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from headroom import check
+from headroom import check, movement
 
 
 class Checks(unittest.TestCase):
@@ -30,3 +30,16 @@ class Checks(unittest.TestCase):
     def test_boolean_input(self):
         with self.assertRaises(ValueError):
             check(True, "1", "<", "1", "0")
+
+
+class Movement(unittest.TestCase):
+    def test_step_down(self):
+        self.assertEqual(movement("<=", ("32", "10", "3.5"), ("30", "10", "3.1")),
+                         {"performance": "1/5", "terms": "-2/5", "change_in_room": "-1/5"})
+
+    def test_floor(self):
+        self.assertEqual(movement(">", ("1", "3", "1"), ("2", "3", "1"))["change_in_room"], "1/3")
+
+    def test_zero(self):
+        with self.assertRaises(ValueError):
+            movement("<", ("1", "0", "1"), ("1", "1", "1"))

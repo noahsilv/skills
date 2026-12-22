@@ -1,5 +1,11 @@
 # Validation and limitations
 
+## Expanded collection
+
+All 60 packages passed archive verification on Linux with Python 3.12. The same 586 tests passed across 26 executable packages from source and from isolated extractions. The other 34 archives passed file checks. All 60 primary aliases returned the intended package first on exact queries. This does not measure free-form routing accuracy.
+
+Each of the prior 34 workflows gained a worked review exercise. The [additional cases](extension-cases.md) cover 26 new workflows. These examples are self-reviewed and synthetic. The [collections case](../harnesses/collections-stress/README.md) connects three calculators and checks the cash identity across 145 balances.
+
 ## Closing and repair checks
 
 The 34-skill edition passed 558 tests in 22 executable packages on Linux with Python 3.12. The eight extracted downloads passed 143 tests, including checks also run from source. All eight harness cases passed, including 44 saved formula results checked with LibreOfficeDev 26.8.0.0.alpha0. Each of the 13 new catalog aliases returned its intended skill first in a single exact-alias query.

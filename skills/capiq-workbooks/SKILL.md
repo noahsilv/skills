@@ -41,3 +41,13 @@ Refresh one control query, inspect its returns and save. Check all requested ide
 Keep errors and missing observations visible. Never replace them with zero or stale values. Only create a dated values-only snapshot after successful retrieval; retain the live formulas. Do not use a generic spreadsheet engine as evidence that provider functions ran.
 
 Report the plan or workbook, what was checked, any missing evidence and whether live refresh and native Excel rendering were run.
+
+## Fiscal dates drift across peers
+
+Preserve the exact provider expression. Independently record the period end returned for each peer, whether reported or estimated, and the extraction date.
+
+**Review exercise**
+
+Two columns labelled FY30 return June and December fiscal year ends.
+
+Keep separate date labels. Obtain aligned trailing periods before presenting a common-period ranking. Do not rewrite provider formulas based on the labels.

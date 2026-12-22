@@ -16,3 +16,13 @@ description: Reconcile comments with actual revisions and identify answers that 
 ## Scope
 
 A reply marked complete is insufficient evidence of an edit. Unavailable revisions prevent verification.
+
+## A later edit reverses a fix
+
+Bind each closure to the reviewed version and target passage. Compare the final export with the last accepted revision before carrying forward closure.
+
+**Review exercise**
+
+A reviewer accepted the revised amount of 45 in version 3. Version 4 restores 40.
+
+Reopen the item and ask whether a subsequent decision superseded the acceptance. Preserve both version references.

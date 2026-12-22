@@ -53,3 +53,13 @@ See [the examples](examples/README.md) for clean arithmetic, planted errors and 
 ```sh
 python -m unittest discover -s tests -p 'test_*.py' -v
 ```
+
+## A shared assumption hides a mistake
+
+Choose at least one material input from outside the model. Recompute from the underlying contract and show the difference between input errors and calculation errors.
+
+**Review exercise**
+
+A model applies 5% to 200 for a full year. The signed rate is 6%.
+
+The model arithmetic gives 10, while the contract implies 12. Report an input exception of 2 even though a check using the model rate passes.

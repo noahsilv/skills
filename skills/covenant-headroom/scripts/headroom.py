@@ -18,3 +18,24 @@ def check(numerator, denominator, operator, limit, reported):
     return {"ratio": str(actual), "headroom": str(margin),
             "meets": margin > 0 or (margin == 0 and "=" in operator),
             "certificate_difference": str(actual - stated)}
+
+
+def movement(operator, previous, current):
+    """Attribute the change in room to performance and a change in the limit."""
+    if operator not in ("<", "<=", ">", ">="):
+        raise ValueError("use the same comparison in both periods")
+    margins = []
+    limits = []
+    for row in (previous, current):
+        if not isinstance(row, (list, tuple)) or len(row) != 3:
+            raise ValueError("expected numerator, denominator and limit")
+        top, bottom, bound = map(amount, row)
+        if bottom <= 0:
+            raise ValueError("use positive denominators")
+        limits.append(bound)
+        margins.append(top / bottom)
+    direction = 1 if operator.startswith("<") else -1
+    performance = direction * (margins[0] - margins[1])
+    terms = direction * (limits[1] - limits[0])
+    return {"performance": str(performance), "terms": str(terms),
+            "change_in_room": str(performance + terms)}

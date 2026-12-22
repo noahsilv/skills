@@ -16,3 +16,13 @@ description: Turn meeting notes into a traceable decision and action log without
 ## Scope
 
 Produces a draft only. A suggestion or silence cannot establish consent.
+
+## Two people have the same display name
+
+Bind commitments to verified speaker identity. Keep ambiguous assignments in a confirmation list and preserve relevant timestamps.
+
+**Review exercise**
+
+At 14:03 Alex volunteers to send the schedule. Two participants named Alex are present.
+
+Record the schedule as promised at 14:03 with owner awaiting confirmation. Ask which Alex spoke before assigning or circulating the action.

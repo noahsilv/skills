@@ -16,3 +16,13 @@ description: Evaluate a proposed repair against a reproduced failure, preserved 
 ## Scope
 
 A small fixture covers specific behaviors only. Self-review cannot substitute for a requested independent review.
+
+## A retry duplicates side effects
+
+Test observable outcomes alongside return values. Replay a lost response against a synthetic store and count committed changes.
+
+**Review exercise**
+
+A payment simulator returns success after retrying a request whose initial response was lost.
+
+Require exactly one ledger entry for the logical payment. Run a second distinct payment with the same amount and expect two entries in total.

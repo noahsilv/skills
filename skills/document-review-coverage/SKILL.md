@@ -60,3 +60,13 @@ Exit 0 accompanies mechanically complete records, exit 2 accompanies an incomple
 Return the proposal/reconciliation report, integer expected and counted pairs, current source and inventory hashes, and unresolved findings that matter. Describe the actual review performed and its evidence limits. Report a self-check as such. Do not advertise a percentage as proof of judgment quality, full factual coverage, or an independent audit.
 
 See [examples/README.md](examples/README.md) for runnable synthetic complete, incomplete, stale-artifact, and changed-scope demonstrations, including a complete record set with an open revision. Run the meaningful mechanical tests with `python -m unittest discover -s tests -v`.
+
+## An appendix changes after review
+
+Map unchanged units by stable identity and content. Revisit cross-references, definitions and summary claims affected by a changed unit. Reissue coverage for the current version.
+
+**Review exercise**
+
+Appendix C changes the population from 12 sites to 14. The summary text still mentions 12.
+
+Reopen both Appendix C and the unchanged summary. Check whether the two sites enter the same reporting period before editing the count.

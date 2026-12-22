@@ -48,3 +48,13 @@ outside this package, then saves JSON and readable results there. Run
 `python -m unittest discover -s tests -v` for contract and CLI checks. The
 examples are fixtures; they do not represent a user's installed catalog.
 The package uses Python 3.11+ and the standard library.
+
+## A request names a method to avoid
+
+Read exclusions in the original request before selecting an intent. Confirm the excluded IDs against the current catalog and preserve the reason in version 2 input.
+
+**Review exercise**
+
+“Explain the existing repayment schedule without creating a new schedule.”
+
+Route toward a source-based explanation. Exclude schedule construction if the caller confirms that scope. Keep the original wording so the exclusion can be audited.
