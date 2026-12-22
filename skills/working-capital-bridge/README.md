@@ -1,19 +1,26 @@
 # Working capital bridge
 
-Reconcile movements in operating receivables, inventory and payables to their cash impact. See the [workflow](SKILL.md) for the required inputs and checks.
+Explain how receivables, inventory and payables affected cash.
 
-## Synthetic example
+## Where did the cash go?
 
-> Receivables move from 30 to 45, inventory from 10 to 14 and payables from 20 to 28.
+Receivables rose from 30 to 45 and inventory from 10 to 14. Over the same period, payables rose from 20 to 28.
 
-Working capital rises from 20 to 31. Receivables absorb 15 and stock absorbs 4. Supplier credit releases 8, giving a net cash use of 11.
+Customers owe 15 more and the business holds 4 more in stock. The extra 8 owed to suppliers offsets part of that 19. Working capital rose from 20 to 31, **using 11 in cash**.
 
-## Change one assumption
+**What if payables ended at 39?**
 
-> What if ending payables are 39 instead?
+The increase of 19 in supplier credit would cover both asset increases. The net cash effect would be zero.
 
-The 19 increase in payables funds the two operating asset increases exactly. Net cash impact is zero.
+## Try the example
 
-## Scope
+Run this in Python 3.11 or later from the package folder. The [instructions](SKILL.md) explain the inputs and how to interpret the result.
 
-Whole nonnegative balances on one basis. Excludes taxes, advances and noncash movements unless already removed.
+```python
+from scripts.bridge import bridge
+print(bridge([30, 10, 20], [45, 14, 28]))
+```
+
+## Limits
+
+Use nonnegative whole numbers in the same units for both dates. Remove taxes, advances and noncash movements before entering the balances.

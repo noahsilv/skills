@@ -1,6 +1,6 @@
 # Evidence brief
 
-Write a short decision brief from mixed source material, with explicit attribution, decision status and unresolved evidence. This portable workflow uses the language model to assess what each source supports. Finding a citation string alone is insufficient.
+A lender expresses interest in a proposal. What can you safely tell the decision maker? Use this guide to separate what each source says, what the parties agreed and what still needs confirmation. The assistant must read the cited passage to judge whether it supports the claim.
 
 ## Work through a brief
 
@@ -8,6 +8,6 @@ Read [the workflow](SKILL.md), then compare the [pilot meeting record](examples/
 
 ## Evaluation and scope
 
-The [example guide](examples/README.md) also describes financing and incident cases. The repository contains three evaluation prompts in `evals/evals.json`. Installable archives exclude this folder. The sample brief is an authored demonstration. Record the outcomes of independent runs separately.
+The [example guide](examples/README.md) also describes financing and incident cases. You’ll find three evaluation prompts in [evals/evals.json](evals/evals.json). The sample brief is an authored demonstration. Record the outcomes of independent runs separately.
 
 The author or reviewer must assess whether a source is current, whether a paraphrase is accurate and whether a material qualification was omitted. Source authentication, disputed evidence, approvals and external messages remain the responsibility of the people using the brief.

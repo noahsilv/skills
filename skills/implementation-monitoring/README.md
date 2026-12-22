@@ -1,19 +1,19 @@
 # Implementation monitoring
 
-Compare physical delivery, certified costs and disbursements against dated baselines. See the [workflow](SKILL.md) for the required inputs and checks.
+Compare work completed with spending and the approved schedule.
 
-## Synthetic example
+## How far behind schedule is the work?
 
-> Half the budget is paid, including an advance of 20% of budget. Verified completion is 35% versus 45% planned.
+The project has paid out half its budget, including an advance equal to 20% of the budget. Inspectors confirm 35% of the work is complete against a target of 45%.
 
-Delivery trails plan by 10 percentage points. Payments excluding the advance equal 30% of budget. Reconcile quantities to certificates before explaining the difference.
+Work is **10 percentage points behind plan**. Excluding the advance, payments account for 30% of the budget. Compare completed quantities with payment certificates before explaining the difference.
 
-## Change one assumption
+**The team informally revises the target to 35%.**
 
-> The plan is informally moved to 35%.
+Keep the approved 45% target in the comparison. Show the proposed revision separately until someone with authority approves it.
 
-Keep the approved 45% comparison and show the proposed revision separately until authorized.
-
-## Scope
+## Limits
 
 Financial progress alone cannot establish physical completion.
+
+[Step-by-step instructions](SKILL.md)

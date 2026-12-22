@@ -1,4 +1,4 @@
-# Reconcile complete, incomplete and inconsistent statements
+# How the checks handle missing figures and conflicting totals
 
 The three cases use invented entities, figures and source titles. The [synthetic disclosure](synthetic-disclosure.txt) also supplies the annual [actuals planner case](https://github.com/noahsilv/skills/blob/main/skills/actuals-update-planner/examples/README.md). The normalized input records the disclosure's SHA-256.
 

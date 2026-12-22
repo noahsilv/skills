@@ -1,19 +1,19 @@
 # Document roll-forward
 
-Update a decision document while preserving its approved history and unresolved issues. See the [workflow](SKILL.md) for the required inputs and checks.
+Update an earlier draft while preserving past decisions.
 
-## Synthetic example
+## What became of last month’s forecast?
 
-> A concept note expects permits in May. The June update confirms only one of three permits.
+A concept note expected permits in May. By June, the team can confirm only one of the three.
 
-Replace the forecast with one confirmed receipt and two outstanding permits. Retain the May expectation in the schedule variance discussion.
+Report one permit received and two outstanding. Keep the May forecast in the explanation of the delay so readers can see what changed.
 
-## Change one assumption
+**A July email says all the permits are nearly done.**
 
-> A July email says all are nearly done.
+Keep both outstanding items open and ask for copies of the issued permits.
 
-Keep the two unverified permits open and request issued copies.
-
-## Scope
+## Limits
 
 No automatic promotion of proposals to approved commitments.
+
+[Step-by-step instructions](SKILL.md)

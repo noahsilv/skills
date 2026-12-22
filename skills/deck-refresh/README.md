@@ -1,19 +1,19 @@
 # Presentation data refresh
 
-Reconcile a presentation with a revised financial model and document every affected output. See the [workflow](SKILL.md) for the required inputs and checks.
+Update slide figures and conclusions after a model changes.
 
-## Synthetic example
+## When rounding hides a change
 
-> A forecast moves from 9.96 to 10.04. Both display as 10.0, but the target is 10.
+The forecast rises from 9.96 to 10.04 against a target of 10. Both figures display as 10.0 on the slide.
 
-The threshold result changes even though the label does not. Update the narrative and show sufficient precision to explain the crossing.
+The forecast has crossed the target. Show enough decimal places to make the change visible and update the conclusion.
 
-## Change one assumption
+**The slide still shows a below-target icon.**
 
-> An icon still signals below target.
+Update the icon and its accessible description, then check the rendered slide again.
 
-Reopen the visual review and update the icon and accessible description.
-
-## Scope
+## Limits
 
 Requires the actual source model and deck to certify synchronization.
+
+[Step-by-step instructions](SKILL.md)

@@ -1,6 +1,6 @@
 # Debt schedule
 
-Calculate balances, cash interest and debt service for a single fixed-rate, non-revolving facility. The portable workflow and exact Python engine use dated draws and repayments and provide an accrual trail for review.
+How much interest accrues between a draw and the next repayment? This Python tool uses the dates of both events to calculate balances, cash interest and debt service for one fixed-rate, non-revolving loan. You can trace each interest charge back to the days and balance behind it.
 
 Read [SKILL.md](SKILL.md), the [input contract](references/input-contract.md) and the [synthetic example](examples/README.md). Requires Python 3.11+ with no third-party dependencies.
 

@@ -1,19 +1,19 @@
 # Workbook recalculation review
 
-Establish whether a saved workbook contains current calculated results. See the [workflow](SKILL.md) for the required inputs and checks.
+Check that recalculated values survive a save and reopen.
 
-## Synthetic example
+## Did the workbook save the new result?
 
-> A saved cell shows 50 for a formula doubling an input of 30.
+A formula doubles its input. The input is 30, but the saved result is 50.
 
-Expected output is 60. Test input 31 for a saved result of 62, then restore 30 and verify 60 after reopening.
+Expect 60. In a copy, change the input to 31 and check for 62 after saving and reopening. Restore 30 and repeat the check for 60.
 
-## Change one assumption
+**The screen updates, but the reopened file still shows 50.**
 
-> The live view changes but the reopened file still shows 50.
+Record the failed save check. Verify which copy was saved and inspect the calculation settings.
 
-Record a persistence failure and investigate the save destination and calculation settings.
-
-## Scope
+## Limits
 
 Requires a suitable calculation engine. A file parser can inspect stored values but cannot establish calculation freshness alone.
+
+[Step-by-step instructions](SKILL.md)

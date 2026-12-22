@@ -1,6 +1,6 @@
-# Synthetic tieout exercise
+# Why revenue agrees but operating profit differs
 
-All amounts are invented. The model has revenue of 1,250 and operating profit of 240 in USD thousands. The reference has 1.25 and 0.25 in USD millions. Revenue agrees; operating profit differs by -10 in USD thousands after the explicit conversion.
+In this fictional model, revenue is 1,250 and operating profit is 240 in USD thousands. The reference workbook shows 1.25 and 0.25 in USD millions. Convert both to thousands. Revenue matches, but the model shows 10 thousand dollars less profit than the reference.
 
 From the skill directory:
 

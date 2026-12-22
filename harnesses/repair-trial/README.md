@@ -1,6 +1,8 @@
 # A refund fix that breaks sales
 
-Run `python harnesses/repair-trial/run.py` from the repository root with Python 3.11+. Each line names a candidate and lists the cases it failed.
+Reversing every transaction fixes the refund and breaks the next sale. This example checks the original code and two proposed fixes against the same five cases.
+
+Run `python harnesses/repair-trial/run.py` from the repository root with Python 3.11 or later. Each line lists the tests that version failed. An empty list means it passed all five.
 
 The fixture accepts a sale or refund and an integer magnitude in cents. Refunds reduce revenue. A negative magnitude or unknown type must raise ValueError. The [runner](run.py) compares three implementations against the same five expectations.
 

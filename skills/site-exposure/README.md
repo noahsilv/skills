@@ -1,13 +1,15 @@
 # Site exposure screening
 
-Interpret a site overlay with explicit coverage, spatial accuracy and uncertainty limits. See the [instructions](SKILL.md) for the review procedure.
+Measure the part of a site exposed to a mapped hazard.
 
-## Worked example
+## How much of the site is in the flood zone?
 
-> A 50 ha site has 40 ha of valid flood mapping with 8 ha in the modelled zone. Report exposure.
+Of a 50 ha site, only 40 ha have valid flood mapping. The mapped flood zone covers 8 ha.
 
-The mapped overlap is 8 ha, or 20% of mapped land and 16% of the whole site. The remaining 10 ha are unknown. Total overlap could range from 8 to 18 ha under the supplied classification.
+That’s 20% of the mapped area and 16% of the whole site. The remaining 10 ha have no data. Under the same classification, the total overlap could be anywhere from 8 to 18 ha.
 
 ## Limits
 
 Requires supplied measurements or GIS tools. Exposure does not estimate damage or certify site safety.
+
+[Step-by-step instructions](SKILL.md)

@@ -1,19 +1,26 @@
 # Construction funding
 
-Calculate equity-first construction funding under a fixed commitment and identify unfunded cost. See the [workflow](SKILL.md) for the required inputs and checks.
+Determine when equity and committed debt run out.
 
-## Synthetic example
+## When does the project run out of funding?
 
-> Costs of 40 and 80 with 30 equity and 75 debt.
+A project has 30 in equity and a loan commitment of 75. It needs to pay invoices of 40 and 80, in that order. The agreement requires it to use equity first.
 
-Period one uses 30 equity and 10 debt. Period two draws the remaining 65 and leaves 15 unfunded.
+The first invoice takes all 30 of equity and 10 of debt. Only 65 remains available under the loan, so the project falls **15 short** on the second invoice.
 
-## Change one assumption
+**What if the first invoice costs 5 more?**
 
-> If the first invoice grows by 5, what changes?
+The first draw rises to 15. That leaves 60 for the second invoice and increases the shortfall to 20.
 
-The first draw becomes 15. Only 60 remains for the second invoice, so the gap rises to 20.
+## Try the example
 
-## Scope
+Run this in Python 3.11 or later from the package folder. The [instructions](SKILL.md) explain the inputs and how to interpret the result.
+
+```python
+from scripts.funding import fund
+print(fund([40, 80], 30, 75))
+```
+
+## Limits
 
 Uses whole units and a fixed nonrevolving commitment. Excludes interest, reimbursement and proportional funding.

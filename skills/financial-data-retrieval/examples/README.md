@@ -1,6 +1,6 @@
-# Synthetic annual series
+# Read an annual series without a live data connection
 
-All identifiers and observations in this fixture are invented. `ZZZ` and `DEMO.ANNUAL.RATE` are deliberately unsuitable as live provider identifiers. The fixture follows the supported response shape; it is not a downloaded World Bank dataset.
+This example uses invented observations in the same format as the API response. The identifiers `ZZZ` and `DEMO.ANNUAL.RATE` work only with these example files. No observations came from a World Bank download.
 
 From the package directory:
 

@@ -1,19 +1,19 @@
 # Joint mission record
 
-Prepare a counterpart-facing record of site observations, agreements and open points. See the [workflow](SKILL.md) for the required inputs and checks.
+Prepare a shared account of a visit for the parties to confirm.
 
-## Synthetic example
+## Did both sides agree to a date?
 
-> The site team proposes a September inspection. The contractor offers to check availability.
+The site team proposes a September inspection. The contractor offers to check availability.
 
-Record September as proposed. The contractor will check availability. No inspection date is agreed.
+Record September as a proposal and the availability check as the contractor’s action. The inspection date remains open.
 
-## Change one assumption
+**The contractor later confirms September 8.**
 
-> The contractor later confirms September 8 only.
+Ask the site team to confirm September 8 before describing it as a joint appointment.
 
-Ask the site team to confirm that date before calling it a joint appointment.
-
-## Scope
+## Limits
 
 No signature, transmission or representation of agreement without evidence.
+
+[Step-by-step instructions](SKILL.md)

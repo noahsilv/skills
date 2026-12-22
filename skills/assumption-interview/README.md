@@ -1,19 +1,19 @@
 # Assumption interview
 
-Test a proposed decision through a focused sequence of evidence questions. See the [workflow](SKILL.md) for the required inputs and checks.
+Challenge a plan one question at a time.
 
-## Synthetic example
+## How much evidence supports a 30% conversion rate?
 
-> A team expects a 30% conversion rate based on five interviews. What should I ask first?
+The team based its estimate on five interviews. Start by finding out what those interviews measured.
 
-How many eligible users actually completed a purchase at the proposed price, and out of how many offered it?
+Ask how many eligible users actually bought at the proposed price and how many received the offer.
 
-## Change one assumption
+**All five interviewees only expressed interest.**
 
-> All five only stated interest.
+Paid conversion is still unknown. Define the minimum viable rate and test an offer at the proposed price.
 
-Treat conversion as unmeasured. Test a priced offer and define the minimum viable paid conversion rate first.
-
-## Scope
+## Limits
 
 Use for interactive challenge. Avoid attributing hypothetical answers to the participant.
+
+[Step-by-step instructions](SKILL.md)

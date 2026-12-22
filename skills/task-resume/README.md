@@ -1,13 +1,15 @@
 # Resume a multi-step task
 
-Recover an interrupted task while protecting user edits and invalidating stale results. See the [instructions](SKILL.md) for the review procedure.
+Decide which results are safe to reuse after an interruption.
 
-## Worked example
+## What needs to run again?
 
-> Input A changed after creating B from A and C from B. D used only E, which is unchanged. A previous upload timed out. Resume.
+An input file (A) changed after you used it to build a model (B) and a report from that model (C). A separate chart (D) depends only on an unchanged file (E). An earlier upload timed out.
 
-Rebuild B and then C. Verify D against its saved hash and E before reuse. Check the destination for the attempted upload and its version before considering another write.
+Rebuild the model, then the report. Before reusing the chart, compare its hash with the saved one and check it against the unchanged source. Check the upload destination and version before attempting another write.
 
 ## Limits
 
 A checkpoint cannot create authorization. An ambiguous external action stays pending until its outcome is established.
+
+[Step-by-step instructions](SKILL.md)

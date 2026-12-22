@@ -1,6 +1,6 @@
 # Prompt optimizer
 
-Clarify a prompt without changing the task. This instruction-only skill separates the desired result from the evidence, available tools, model controls and completion checks.
+Keep the user’s goal intact while making the request easier to follow. This written guide helps you specify the evidence, tools and model settings available and explain how to check the answer.
 
 For authorized use, copy this entire folder into your agent's skill directory, or attach `SKILL.md` and its referenced material in a chat. The host decides whether and how skills are loaded.
 

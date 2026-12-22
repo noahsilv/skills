@@ -1,6 +1,6 @@
 # Trace a borrowing reclassification
 
-A synthetic issuer reclassifies USD5 million of other current liabilities as current borrowings. It reports the same total liabilities and cash. Which financing figures need to be revised?
+In this fictional filing, a company moves USD5 million from other current liabilities to current borrowings. Total liabilities and cash stay the same. Which figures need to change in the financing analysis?
 
 This harness follows a disclosed amount through statement normalization and two closing-date financing cases. It locates the quoted source line and recomputes each covered amount from its inputs. Each trace records a file hash and a location within the file.
 

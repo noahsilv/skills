@@ -2,7 +2,7 @@
 
 An analyst has replaced three estimates with reported results. Did the right amounts reach the model, and did a next-year assumption change during the update?
 
-This harness runs the statement analysis, actuals planner, workbook tieout and model regression tools against one synthetic annual disclosure. It creates two model returns for comparison.
+The example starts with one fictional annual disclosure and two versions of the updated model. Four checks follow the numbers from the statements into the model, then compare what changed between versions.
 
 ## Run
 

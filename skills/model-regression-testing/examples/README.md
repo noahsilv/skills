@@ -1,6 +1,6 @@
-# Synthetic regression exercise
+# A cost correction changes both profit and cash
 
-All data and changes in this directory are invented. A cost correction reduces operating profit and ending cash by 10. The example declaration lists only profit. The comparison therefore catches an undeclared cash change instead of assuming every downstream consequence was intended.
+In this fictional model, a correction reduces operating profit and ending cash by 10 each. The analyst listed only the change in profit. Look for the warning about cash in the comparison report.
 
 From this skill directory:
 

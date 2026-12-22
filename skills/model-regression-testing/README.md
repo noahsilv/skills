@@ -1,6 +1,6 @@
 # Model regression testing
 
-Compare selected model outputs and distinguish declared changes from unexpected movement. The comparison uses typed JSON snapshots, explicit declarations and strict coverage checks so each edit can be reviewed. An optional XLSX exporter creates new snapshots without saving the source workbook.
+You corrected one cost in a model. What else changed? Compare two JSON snapshots with a list of expected changes. The tool checks the types and coverage of the selected outputs and flags surprises. An optional XLSX exporter creates snapshots without saving the original workbook.
 
 Read [SKILL.md](SKILL.md) for the workflow and [the example guide](examples/README.md) for schemas and a synthetic regression exercise.
 

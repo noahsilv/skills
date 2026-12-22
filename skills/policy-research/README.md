@@ -1,19 +1,19 @@
 # Policy research
 
-Resolve a procedural question against dated rules, exceptions and delegated authority. See the [workflow](SKILL.md) for the required inputs and checks.
+Find the rule in force on the date of a decision.
 
-## Synthetic example
+## Which filing rule applies?
 
-> A new filing rule starts July 1 and exempts applications lodged before June 1. A case was lodged June 15.
+A new rule takes effect July 1. It exempts applications lodged before June 1. The applicant lodged this one on June 15.
 
-The stated exemption does not cover June 15. Determine the relevant filing event and whether it occurs on or after July 1.
+The June 15 application falls outside the exemption. Identify which filing event the rule covers and whether it takes place on or after July 1.
 
-## Change one assumption
+**What if the only available text is a draft?**
 
-> Only a draft rule is available.
+Explain how the proposal would apply and obtain the adopted text before describing an obligation.
 
-Describe the proposed effect conditionally. Obtain the adopted text before asserting an obligation.
-
-## Scope
+## Limits
 
 Requires authentic texts and effective dates. No legal opinion or invented policy thresholds.
+
+[Step-by-step instructions](SKILL.md)

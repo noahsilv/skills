@@ -1,19 +1,19 @@
 # Financial model architecture
 
-Design a transparent projection model with explicit timing and independent checks. See the [workflow](SKILL.md) for the required inputs and checks.
+Plan the timeline, schedules and checks for a new model.
 
-## Synthetic example
+## Monthly construction, quarterly payments
 
-> Construction runs monthly for 18 months and lenders collect quarterly thereafter.
+Construction takes 18 months. Afterward, the lender collects payments quarterly.
 
-Use a dated monthly backbone with quarterly aggregation. Sum period flows and use the final monthly balance for each quarter.
+Keep monthly dates in the model. Add up monthly cash flows for each quarter and use the final month’s closing balance for the quarter end.
 
-## Change one assumption
+**The first payment falls in the middle of a quarter.**
 
-> The first payment falls mid-quarter.
+Keep the contractual date and model a shorter first period if the agreement requires it.
 
-Preserve its actual date and use a stub period where required by the contract.
-
-## Scope
+## Limits
 
 A design alone cannot establish that a workbook calculates correctly.
+
+[Step-by-step instructions](SKILL.md)

@@ -1,6 +1,6 @@
-# Synthetic facility
+# Calculate interest when a draw falls between payment dates
 
-The [synthetic facility terms](terms.json) specify a USD750,000 non-revolving commitment, two draws totaling USD600,000, fixed interest of 5.5 percent and three repayments. The second draw falls between interest payment dates. The schedule crosses a leap year.
+The [loan agreement for this example](terms.json) sets a non-revolving limit of USD750,000 and a fixed rate of 5.5 percent. The borrower draws USD600,000 in two installments and makes three repayments. Watch how the schedule handles the second draw between interest dates and the leap year.
 
 ## Generate the schedule
 

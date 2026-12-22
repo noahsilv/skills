@@ -1,6 +1,6 @@
 # Capital IQ workbooks
 
-Build a cell-by-cell plan from supplied Capital IQ Pro or legacy formulas. The planner preserves the formula text, checks whether declared result areas overlap and links presentation cells to raw results.
+Two Capital IQ formulas can write results into the same cells. This planner checks the ranges you specify for overlap, keeps your Capital IQ Pro or legacy formulas intact and shows where the presentation cells get their values.
 
 ## Generate the plan
 

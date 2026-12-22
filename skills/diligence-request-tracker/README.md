@@ -1,6 +1,6 @@
 # Diligence request tracker
 
-Track diligence requests across client edits and follow-up rounds using permanent IDs. Returned responses become proposals for review. The review records which responses were accepted and which requests were explicitly closed. The workflow runs locally and keeps client and internal data separate.
+A client may reorder the questions in a diligence tracker or answer only part of a request. Permanent IDs keep each reply with the right question. You decide which responses to accept and which requests to close. The tracker runs locally and keeps internal notes separate from client data.
 
 This self-contained implementation uses Python 3.10+ and the standard library.
 It has no institutional policy fields, external systems, network calls or message

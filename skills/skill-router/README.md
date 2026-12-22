@@ -1,6 +1,6 @@
 # Skill Router
 
-Match a request against a supplied skill catalog and return candidates for the caller to review. The caller owns tool execution. The router uses Python 3.11 or newer and the standard library. All example names and requests are synthetic.
+Give the router a request and a catalog of skills. It suggests matches for you to review. You decide which tools to run. It runs on Python 3.11 or later with the standard library. The example names and requests are fictional.
 
 ## Run the example
 

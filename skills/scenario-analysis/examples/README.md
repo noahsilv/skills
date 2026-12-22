@@ -1,6 +1,6 @@
-# Synthetic operating cases
+# Compare three years of operating cash flow
 
-`cases.json` describes an invented operation with three annual periods. It combines units sold, unit prices, variable costs, fixed costs and explicitly supplied cash adjustments. The assumptions, cash payments and scenario choices are illustrative and carry no institutional thresholds or client evidence.
+The fictional business in `cases.json` reports three years of sales volumes, prices, variable costs, fixed costs and cash adjustments. All assumptions, payments and scenarios are illustrative.
 
 ## Run the operating cases
 

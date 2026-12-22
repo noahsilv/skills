@@ -1,19 +1,19 @@
 # Risk-based diligence
 
-Turn material investment uncertainties into targeted evidence requests and tests. See the [workflow](SKILL.md) for the required inputs and checks.
+Decide what evidence to request first.
 
-## Synthetic example
+## How much demand is under contract?
 
-> An expansion needs 80% of output contracted. Management reports 90% interest.
+An expansion needs binding contracts for 80% of output. Management reports buyer interest in 90%.
 
-Request executed offtake schedules and reconcile minimum binding quantities to capacity. Keep sales interest separate from contracted volume.
+Ask for signed purchase agreements and compare their minimum quantities with planned capacity. List expressions of interest separately.
 
-## Change one assumption
+**Half the interested buyers sign for equal volumes.**
 
-> Half the interested buyers sign equal volumes.
+If each buyer represents the same volume, contracts cover 45% of output. That leaves a gap of 35 percentage points.
 
-Only 45% is contracted on that assumption, leaving a 35 percentage point gap.
-
-## Scope
+## Limits
 
 Use the minimum necessary evidence and respect disclosure permissions.
+
+[Step-by-step instructions](SKILL.md)

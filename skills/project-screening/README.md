@@ -1,19 +1,19 @@
 # Project screening
 
-Decide which feasibility questions warrant further diligence on an early proposal. See the [workflow](SKILL.md) for the required inputs and checks.
+Find the assumption that could stop a proposed project.
 
-## Synthetic example
+## Can the access road handle the traffic?
 
-> A new terminal forecasts 500 daily loads. The only access road can handle 300.
+A proposed terminal expects 500 loads a day. Its only access road can handle 300.
 
-Pause the 500-load case until traffic engineering supports an upgrade. Model the existing 300-load ceiling and request signed operator demand.
+Test the economics at 300 loads before relying on the higher forecast. Ask for signed commitments from operators and an engineering assessment of the road upgrade needed to reach 500.
 
-## Change one assumption
+**An operator commits to 450 loads a day. Is that enough?**
 
-> The operator signs for 450. Is the constraint resolved?
+The commitment helps establish demand. The road still falls short by 150 loads a day.
 
-No. Demand evidence improves, but access capacity still falls short by 150 daily loads.
-
-## Scope
+## Limits
 
 No eligibility ruling, credit rating or investment approval.
+
+[Step-by-step instructions](SKILL.md)

@@ -1,6 +1,8 @@
 # The ratio passes. Can the file move forward?
 
-Run `python harnesses/closing-review/run.py` from the repository root with Python 3.11+. The [case inputs](run.py) are synthetic. The output is a review queue. Only the authorized decision maker can clear a draw.
+Leverage comes in at 2.85×, below the signed limit of 3.0×. Before the June 1 draw, the reviewer still has to resolve a change in the draft, a discrepancy in the certificate and an expired waiver.
+
+Run `python harnesses/closing-review/run.py` from the repository root with Python 3.11 or later. The [fictional case](run.py) lists the items to review. Only the authorized decision maker can clear the draw.
 
 | Review | Evidence | Result |
 | --- | --- | --- |

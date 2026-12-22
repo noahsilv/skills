@@ -1,9 +1,6 @@
-# Synthetic client roundtrip
+# Review a client’s returned answers
 
-`inputs/requests.json` has three diligence requests with deliberately nonsequential
-IDs. Each has a synthetic private note. `inputs/returned.csv` contains two changed
-responses and one unchanged request. Its formula-like second response is a
-literal string used to exercise export safety.
+Start with the three fictional requests in `inputs/requests.json`. Their IDs skip numbers and each has a private note. In `inputs/returned.csv`, the client changed two responses and left one alone. The second response looks like a formula. Check that the export treats it as text.
 
 Run `python examples/run_demo.py NEW_DIRECTORY` from the package root. The runner
 calls the actual CLI to initialize, export, archive, reconcile, apply simulated

@@ -1,6 +1,8 @@
 # Actuals update planner
 
-Prepare a plan for updating a forecast model with reported financial results. The plan shows period derivations, scale and sign conversions, estimate snapshots and variances linked to sources. It uses strict schemas, explicit coverage, decimal arithmetic and source hashes, and protects formulas.
+Before replacing estimates with reported results, check which period each figure covers and how the model stores it. The plan keeps the original estimates alongside the reported amounts, their sources and the differences. It shows how to derive periods and convert units and signs while protecting formula cells.
+
+The planner checks the input format, uses decimal arithmetic and records source hashes so a reviewer can identify the files behind the plan.
 
 Read [SKILL.md](SKILL.md), [the mapping contract](references/schema.md) and [the synthetic examples](examples/README.md).
 

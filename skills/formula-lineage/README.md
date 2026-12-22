@@ -1,13 +1,15 @@
 # Formula lineage review
 
-Trace a reported workbook value back to its inputs and locate breaks that a value comparison can miss. See the [instructions](SKILL.md) for the review procedure.
+Trace a summary figure to its inputs and find broken links.
 
-## Worked example
+## Two cells agree. Are they linked?
 
-> Summary B4 contains 75. Detail C9 contains 75 and should drive B4. Both are constants. What check would expose the break?
+On the Summary sheet, B4 should follow C9 on the Detail sheet. Both cells contain the number 75, typed directly into the workbook.
 
-The amounts agree but B4 has no dependency on C9. Change C9 to 76 in a test copy. B4 should rise to 76 and will remain at 75 if unchanged. Restore C9 and propose a direct link after checking scale.
+In a test copy, change C9 to 76. A working link would bring B4 to 76. Here B4 will stay at 75. Restore C9, check that the units match and propose a direct link.
 
 ## Limits
 
 A predicted result is distinct from an observed recalculation. Dynamic links can require native spreadsheet tools.
+
+[Step-by-step instructions](SKILL.md)

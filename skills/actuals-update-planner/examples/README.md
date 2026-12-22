@@ -1,6 +1,6 @@
-# Plan an annual update and derive a second quarter
+# Replace annual estimates and derive the second quarter
 
-The generator creates every workbook, number, source page and audit-status statement from scratch. No real company, financial disclosure or auditor is represented.
+The generator builds the workbooks and source pages for you. All figures, companies and audit statements in this exercise are fictional.
 
 ## Generate the plans
 

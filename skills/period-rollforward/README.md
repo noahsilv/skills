@@ -1,13 +1,15 @@
 # Financial period roll-forward
 
-Plan a new reporting column and test that the existing financial history survives the change. See the [instructions](SKILL.md) for the review procedure.
+Add a quarter or year without changing reported history.
 
-## Worked example
+## Which numbers should you subtract?
 
-> Q1 revenue is 40. H1 revenue is 95. June cash is 18 and March cash is 12. Prepare Q2 on an unchanged basis.
+Revenue was 40 in the first quarter and 95 for the first half on the same basis. Cash was 12 at the end of March and 18 at the end of June.
 
-Q2 revenue is 55 (95 less 40). Use 18 for closing cash and 12 for opening cash. The change of 6 is a bridge item. Verify the Q2 cash flow reconciles to it.
+Second-quarter revenue was 55 (95 less 40). Cash is a balance, so the quarter opens at 12 and closes at 18. Check that the quarter’s cash flows explain the increase of 6.
 
 ## Limits
 
 Planning and review instructions only. Workbook integrity requires examination and recalculation of the actual file.
+
+[Step-by-step instructions](SKILL.md)

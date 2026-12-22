@@ -1,19 +1,19 @@
 # Internal field visit report
 
-Turn field observations into an internal risk assessment and follow-up plan. See the [workflow](SKILL.md) for the required inputs and checks.
+Explain the implications of site observations for an internal audience.
 
-## Synthetic example
+## What can three site visits tell us?
 
-> Two of three inspected depots had idle equipment. The fleet includes 40 depots.
+Inspectors found idle equipment at two of the three depots they visited. The fleet has 40 depots.
 
-Investigate utilization at the two depots and request fleet-wide logs. Report the sample explicitly and avoid extrapolating two-thirds idle across the fleet.
+Report exactly where the inspectors saw idle equipment. Ask for fleet-wide operating logs before estimating how common the problem is.
 
-## Change one assumption
+**Both visits took place during maintenance.**
 
-> Both visits occurred during maintenance.
+Check the logs for normal operating days before concluding that equipment routinely sits idle.
 
-Reassess utilization using operating-day logs before inferring persistent underuse.
-
-## Scope
+## Limits
 
 Observations at sampled sites cannot establish conditions across the entire portfolio.
+
+[Step-by-step instructions](SKILL.md)

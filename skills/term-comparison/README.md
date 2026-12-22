@@ -1,12 +1,22 @@
 # Loan term comparison
 
-Identify changed, missing and added terms between two sourced financing records. See the [instructions](SKILL.md) for the review procedure and Python example.
+Find changes in pricing, reporting duties and other loan terms.
 
-## Worked example
+## How much does the new margin cost?
 
-> Signed §2 sets a 150 bp margin and §5 requires quarterly reports. Draft §7 sets 175 bp and is silent on reporting. Compare.
+The signed agreement sets a margin of 150 basis points in §2 and requires quarterly reports in §5. The draft raises the margin to 175 basis points in §7 and says nothing about reporting.
 
-Margin rises 25 bp (§2 to §7), adding 25,000 a year on a constant 10 million drawn balance. Reporting (§5) is missing from the supplied draft. Confirm whether a schedule carries it forward and seek authority for the price change.
+The extra 25 basis points cost 25,000 a year on a constant drawn balance of 10 million. Confirm who can approve the price change and check the schedules for the missing reporting requirement.
+
+## Try the example
+
+Run this in Python 3.11 or later from the package folder. The [instructions](SKILL.md) explain the inputs and how to interpret the result.
+
+```python
+from scripts.terms import compare
+print(list(compare([("margin", "150 bp", "§2"), ("reports", "quarterly", "§5")],
+                   [("margin", "175 bp", "§7")])))
+```
 
 ## Limits
 

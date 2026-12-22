@@ -1,6 +1,6 @@
 # Workbook tieout
 
-Reconcile explicitly mapped values in two Excel workbooks without changing either file. The package includes a portable agent workflow, a Python comparison helper, synthetic examples and tests.
+Compare figures across two Excel files, even when the corresponding cells are in different places. You tell the Python tool which cells belong together. It leaves both files unchanged. The package includes instructions for an assistant, fictional examples and tests.
 
 ## Compare the two workbooks
 

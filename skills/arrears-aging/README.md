@@ -1,19 +1,26 @@
 # Arrears aging
 
-Calculate unpaid balances and days past due from a dated installment register. See the [workflow](SKILL.md) for the required inputs and checks.
+Find unpaid installments and count the days each is overdue.
 
-## Synthetic example
+## How much is overdue on April 10?
 
-> As of April 10, 40 due April 1 has receipts of 15. Another 20 is due April 10.
+A borrower owed 40 on April 1 and has paid 15. Another 20 falls due on April 10.
 
-The overdue amount is 25 at nine days past due. Another 20 is due today. Total open is 45.
+The borrower still owes 45. Of that, **25 is nine days overdue**. The other 20 is due today.
 
-## Change one assumption
+**A further 25 arrives on April 11. Does the April 10 report change?**
 
-> A further 25 was paid April 11. Restate April 10?
+Keep the April 10 figures as they stood. Include the receipt in the next report.
 
-Keep the April 10 snapshot unchanged. Reflect the receipt in the next dated run.
+## Try the example
 
-## Scope
+Run this in Python 3.11 or later from the package folder. The [instructions](SKILL.md) explain the inputs and how to interpret the result.
+
+```python
+from scripts.aging import age
+print(age("2030-04-10", [("A", "2030-04-01", 40, 15), ("B", "2030-04-10", 20, 0)]))
+```
+
+## Limits
 
 Calendar days and whole amounts only. No grace periods, default judgments or automatic receipt allocation.

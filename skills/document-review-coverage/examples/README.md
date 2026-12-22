@@ -1,6 +1,6 @@
-# Synthetic review examples
+# Which parts of the draft still need review?
 
-The example uses fictional text and reviewer records created for this package.
+Compare five reviews of a fictional draft. Even when every passage has been checked, a proposed correction may still need a decision.
 
 [draft.md](draft.md) overstates approval of a component rollout. [supporting-note.md](supporting-note.md) describes a conditional proposal. The generated [inventory](inventory.json) contains four text blocks and two declared review checks, for eight expected unit/check pairs. The original draft is never changed by the helper.
 

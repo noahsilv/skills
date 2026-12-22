@@ -1,6 +1,6 @@
 # Financing pro forma
 
-Two transactions raise the same USD120 million and leave the same closing cash balance. One refinances existing debt. The other finances capital spending. How much does each add to net debt?
+A borrower raises USD120 million. It can refinance existing debt or use the money for capital spending. Both choices leave the same closing cash balance. Why does net debt differ?
 
 ## Worked result
 

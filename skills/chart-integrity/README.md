@@ -1,19 +1,19 @@
 # Financial chart integrity
 
-Check that a financial chart accurately represents its supporting table. See the [workflow](SKILL.md) for the required inputs and checks.
+Check dates, data ranges and labels against the source table.
 
-## Synthetic example
+## Do the year labels match the data?
 
-> The chart labels 2028–2030 but values reference 2027–2029.
+The chart shows 2028–2030 on its axis. Its values come from 2027–2029.
 
-All three points are displaced. Realign the value range and verify endpoints against 2028 and 2030.
+All three values appear under the wrong year. Shift the range and check the first and last points against the 2028 and 2030 figures.
 
-## Change one assumption
+**What if the two endpoints happen to match?**
 
-> The two end values are identical.
+Check the middle point and the actual cell references. Matching values can conceal a one-year shift.
 
-Check the interior point and actual range references. Equal endpoint values can conceal the offset.
-
-## Scope
+## Limits
 
 Requires access to source values. A screenshot alone cannot establish range correctness.
+
+[Step-by-step instructions](SKILL.md)

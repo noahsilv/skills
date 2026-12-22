@@ -1,19 +1,19 @@
 # Municipal budget capacity
 
-Estimate recurring fiscal capacity after removing restricted and one-time receipts. See the [workflow](SKILL.md) for the required inputs and checks.
+Estimate how much recurring revenue is available for debt service.
 
-## Synthetic example
+## How much revenue can the municipality count on?
 
-> Revenue of 150 includes a land sale of 30 and restricted grants of 20. Unrestricted spending is 80 and debt service 15.
+The municipality reported 150 in revenue, including 30 from a land sale and 20 in restricted grants. It needs 80 for unrestricted spending and 15 for debt service.
 
-Recurring unrestricted revenue is 100. The margin after spending and debt is 5. Reconcile restricted uses in a separate schedule.
+The sale won’t recur and the grants have designated uses. That leaves 100 in recurring unrestricted revenue and a margin of 5 after spending and debt service. Check the restricted spending separately.
 
-## Change one assumption
+**What happens if unrestricted receipts fall by 8?**
 
-> Unrestricted receipts fall by 8.
+The margin turns into a deficit of 3. Check available reserves and when payments fall due.
 
-The margin becomes a deficit of 3. Confirm reserves and the timing of payments.
-
-## Scope
+## Limits
 
 Requires local legal and accounting context. This is a cash screen only.
+
+[Step-by-step instructions](SKILL.md)

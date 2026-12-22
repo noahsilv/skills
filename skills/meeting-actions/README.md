@@ -1,13 +1,15 @@
 # Meeting decisions and actions
 
-Turn meeting notes into a traceable decision and action log without inventing commitments. See the [instructions](SKILL.md) for the review procedure.
+Separate commitments from suggestions and confirm who owns each action.
 
-## Worked example
+## What did the treasurer commit to?
 
-> 09:10 Chair suggests Friday approval. 09:12 Treasurer says ‘I will send the forecast Thursday if the audit arrives.’ Summarize.
+At 09:10 the chair suggests Friday approval. At 09:12 the treasurer says ‘I will send the forecast Thursday if the audit arrives.’
 
-Approval remains a proposal (09:10). The treasurer will send the forecast Thursday subject to receiving the audit (09:12). Confirm the calendar dates and the audit owner.
+Friday approval remains a proposal. The treasurer’s Thursday commitment depends on receiving the audit. Confirm the calendar dates and who owns the audit.
 
 ## Limits
 
 Produces a draft only. A suggestion or silence cannot establish consent.
+
+[Step-by-step instructions](SKILL.md)

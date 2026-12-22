@@ -1,6 +1,6 @@
 # Scenario analysis
 
-Compare named operating cases and one-factor sensitivities against a preserved base. This portable financial workflow has a standalone case registry, strict override validation and exact operating cash calculations. Its outputs show the effective assumption changes, cash bridges, deltas and defined DSCR coverage.
+How much of a cash shortfall comes from lower sales volume, and how much comes from price? Compare one change at a time, then run them together against the same base case. The tool checks the changes you specify, calculates operating cash exactly and shows how the changes affect cash and the debt service coverage ratio (DSCR).
 
 Read [SKILL.md](SKILL.md), the [model contract](references/model-contract.md) and the [synthetic example](examples/README.md). Requires Python 3.11+ and no third-party dependencies.
 

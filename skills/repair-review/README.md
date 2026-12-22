@@ -1,13 +1,15 @@
 # Regression repair review
 
-Evaluate a proposed repair against a reproduced failure, preserved behavior and an explicit edit boundary. See the [instructions](SKILL.md) for the review procedure.
+Check that a proposed fix preserves behavior that already worked.
 
-## Worked example
+## A refund fix that breaks sales
 
-> Refunds of 12 are incorrectly shown as +12. A patch negates every amount. Sales of 12 must remain positive. Accept?
+A refund of 12 appears as +12. A proposed fix reverses the sign of every transaction.
 
-Reject the patch. The refund moves from +12 to −12 as required, but the sale changes from +12 to −12. Restrict sign reversal to refunds and add zero and unknown-type cases.
+Reject the change. It corrects the refund to −12 but also turns a sale of +12 into −12. Reverse the sign only for refunds and test zero amounts and unknown transaction types.
 
 ## Limits
 
 A small fixture covers specific behaviors only. Self-review cannot substitute for a requested independent review.
+
+[Step-by-step instructions](SKILL.md)

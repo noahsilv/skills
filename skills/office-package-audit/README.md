@@ -1,6 +1,6 @@
 # Office package audit
 
-Inspect Office Open XML files without changing them. This Python tool checks selected structures and lists content a reviewer may otherwise overlook. It requires no third-party Python dependencies and makes no network calls.
+Before sharing a Word, Excel or PowerPoint file, check what else the file contains. This Python tool reads selected parts of the Office Open XML package without changing the original. It runs offline with no third-party dependencies.
 
 Run with Python 3.10 or newer:
 

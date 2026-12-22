@@ -1,6 +1,6 @@
 # Financial statement analysis
 
-Analyze historical financial statements using explicit source references and accounting reconciliations, and report missing data. The portable workflow uses a reproducible data contract with strict validation.
+Start with the reported accounts and the source for each figure. The tool checks that the historical statements reconcile, identifies missing data and rejects inputs that do not follow the required format.
 
 - Six checks cover the balance sheet, gross profit, operating profit, cash movement, cash cross-reference and equity movement.
 - Eight metrics cover margins, current liquidity, gross/net debt and debt/equity. Definitions are fixed and visible; no credit-rating thresholds are assigned.

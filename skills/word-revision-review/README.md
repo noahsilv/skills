@@ -1,19 +1,19 @@
 # Word revision review
 
-Plan and verify targeted Word edits while preserving unrelated revisions and structure. See the [workflow](SKILL.md) for the required inputs and checks.
+Check a Word edit for unintended changes to text, fields or revisions.
 
-## Synthetic example
+## A heading changed. Where else does it appear?
 
-> A section heading changes and three references still show the old title.
+An editor renamed a section, but three references still show the old title.
 
-Check whether each reference is a field or literal text. Refresh affected fields, correct approved literal references and inspect the contents page.
+Check which references are fields and which someone typed. Refresh the affected fields, correct approved text references and inspect the table of contents.
 
-## Change one assumption
+**Another reviewer has a deletion pending.**
 
-> An unrelated deletion is pending review.
+Leave that deletion for its reviewer and confirm it is still pending after the edit.
 
-Leave it pending and confirm its state survives the edit.
-
-## Scope
+## Limits
 
 Requires an appropriate document editor and reader for file-level verification.
+
+[Step-by-step instructions](SKILL.md)

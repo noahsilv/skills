@@ -1,6 +1,6 @@
 # When does a late customer payment affect the lender?
 
-A synthetic borrower collects 25 less than expected. Four units of surplus and a reserve contribution of 15 absorb most of the delay. The lender still receives 6 less than the scheduled payment.
+The borrower expected to have 4 left over after putting 15 into reserves. When collections fall short by 25, the surplus disappears and the borrower skips the reserve deposit. That still leaves the lender 6 short.
 
 Run `python harnesses/collections-stress/run.py` from the repository root with Python 3.11 or later. The [runner](run.py) passes each result to the next calculation in whole currency units.
 

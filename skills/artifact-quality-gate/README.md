@@ -1,6 +1,6 @@
 # Artifact Quality Gate
 
-Record the checks a reviewer requested, the files each check covered and the result supplied by its caller. The gate rechecks the file hashes when it combines those records. It runs on Python 3.11 or newer with the standard library.
+A reviewer signed off on a file. Is it still the same file you’re about to deliver? This tool records the requested checks, the files each covered and the results you supply. It checks the file hashes again when it combines the records. It runs on Python 3.11 or newer with the standard library.
 
 The strongest successful verdict is **ATTESTED**: every required check has a
 self-reported pass, the files still match, and the records belong to the same

@@ -1,6 +1,6 @@
 # Financial data retrieval
 
-A public-data workflow for financial analysis. The executable example retrieves one annual country indicator through the World Bank Indicators API v2. It checks the response scope and pagination, keeps provenance on each row, and distinguishes missing values from zero.
+A missing observation can look like a zero in a spreadsheet. This example retrieves one annual country indicator from the World Bank Indicators API v2 and keeps the two distinct. It checks which records and pages came back and records the source of each row.
 
 ## Run the offline example
 

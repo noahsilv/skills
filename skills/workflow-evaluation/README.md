@@ -1,19 +1,19 @@
 # Workflow evaluation
 
-Design a repeatable comparison between a workflow and a baseline on held-out tasks. See the [workflow](SKILL.md) for the required inputs and checks.
+Compare a workflow with a baseline using the same tasks.
 
-## Synthetic example
+## Same score, different failures
 
-> Two variants both solve four of five tasks, but they fail different tasks.
+Two workflows each solve four of five tasks. They fail on different tasks.
 
-Identify the loss and gain by task. Inspect severity and repeat uncertain cases before deciding which variant to keep.
+Identify which task improved and which got worse. Compare the consequences of the errors and repeat uncertain cases before choosing a workflow.
 
-## Change one assumption
+**The new failure reveals a private value.**
 
-> The new failure exposes a private value.
+Stop the release, investigate the cause and add a test that would catch the disclosure in future versions.
 
-Treat it as a release blocker, isolate the cause and add a confidentiality regression test.
-
-## Scope
+## Limits
 
 An unblinded small sample supports debugging only. Do not claim statistical superiority from it.
+
+[Step-by-step instructions](SKILL.md)

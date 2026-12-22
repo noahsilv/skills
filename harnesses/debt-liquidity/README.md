@@ -2,7 +2,7 @@
 
 A project earns a cash surplus over four payment periods. How much of that cash must it retain to make each payment under stress?
 
-This harness runs a fixed-rate debt schedule and maps the payments to an operating model by date. It compares policies that retain all cash, distribute every surplus or retain cash up to a limit. The included facility and operating cases are synthetic.
+The example matches each payment on a fixed-rate loan to the operating cash available that day. Compare three ways to handle a surplus. The project can keep it all, distribute it all or retain cash up to a limit. The loan and operating forecasts are fictional.
 
 ## Run
 

@@ -1,19 +1,19 @@
 # Economic appraisal
 
-Build an incremental economic case from project cash flows and nonmarket effects. See the [workflow](SKILL.md) for the required inputs and checks.
+Separate economic benefits from transfers between parties.
 
-## Synthetic example
+## Should tolls count as an extra benefit?
 
-> One year of time savings worth 80 costs 50 in resources. Users pay 20 in tolls to a local public operator.
+Over one year, a project saves users time worth 80 and costs 50 in resources. Users pay 20 in tolls to a local public operator.
 
-Net economic benefit is 30 before discounting. Within this boundary the toll transfers 20 and adds no resource benefit.
+The net economic benefit is 30 before discounting. Both users and the operator are inside the area being assessed, so the 20 changes hands without creating an additional benefit.
 
-## Change one assumption
+**What if the time savings are worth only 40?**
 
-> What if time savings are worth only 40?
+The project loses 10 in economic terms. It breaks even when the savings are worth 50.
 
-The net effect turns negative at −10. The break-even benefit is 50.
-
-## Scope
+## Limits
 
 Requires supplied valuations and discount assumptions. A financial surplus cannot establish social value.
+
+[Step-by-step instructions](SKILL.md)

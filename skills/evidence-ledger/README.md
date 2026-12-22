@@ -1,6 +1,6 @@
 # Evidence ledger
 
-Keep a local register of figures and other scalar claims used in financing, diligence and analytical writing. Each claim retains its citations through a deterministic proposal and review process. Accepting a new value preserves the previous record and its review history.
+When a figure changes, a reviewer needs to know where both values came from. This local register keeps each number or other individual claim with its citations. You propose a change, review it and decide whether to accept it. The earlier value and review history remain available.
 
 The package is independently authored and self-contained. Python 3.10+ and the
 standard library are sufficient. There are no connectors, network calls or

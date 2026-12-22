@@ -1,19 +1,19 @@
 # Executive storyboard
 
-Design a short presentation around a decision and the evidence behind it. See the [workflow](SKILL.md) for the required inputs and checks.
+Plan a presentation around the decision the audience needs to make.
 
-## Synthetic example
+## Does the business need more capacity?
 
-> Capacity is full on weekends but averages 55% across the week. Management wants expansion.
+The operation runs at capacity on weekends but averages 55% utilization across the week. Management wants to expand.
 
-Open with weekend congestion. Show daily utilization, compare scheduling changes with expansion and request a weekend pilot before capital approval.
+Open with the weekend bottleneck. Show daily usage, compare scheduling changes with expansion and ask to pilot a weekend schedule before committing capital.
 
-## Change one assumption
+**Only the weekly average can be verified.**
 
-> Only weekly average data can be verified.
+Remove the weekend claim. Ask for daily counts before recommending the pilot.
 
-Remove the weekend claim and request daily counts before recommending the pilot.
-
-## Scope
+## Limits
 
 Produces an outline and exhibit plan. It does not render slides.
+
+[Step-by-step instructions](SKILL.md)

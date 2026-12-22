@@ -2,7 +2,7 @@
 
 A reviewer changes the cost assumptions after the debt schedule is complete. Which results can the team keep, and which must it calculate again?
 
-This harness runs three local finance steps. Each completed step gets a receipt in SQLite. The receipt identifies the input versions, the calculation code, the upstream attempt and the output files.
+The review runs in three steps on your computer. After each step, the program saves a record in SQLite showing the inputs, code version, earlier run it relied on and files it produced. Those records tell you which results you can reuse.
 
 ## Run the worked revision
 

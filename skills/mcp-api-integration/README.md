@@ -1,6 +1,6 @@
 # API-to-MCP integration
 
-This example turns a small metrics API into two tools an AI assistant can call: discover series and retrieve annual observations. It shows the work between an API response and a usable tool result: validating scope, preserving units and missing values, and reporting partial pages.
+An assistant can use the two tools in this example to find a data series and retrieve annual observations from a small metrics API. The code checks whether the response matches the request, keeps the units and missing values intact and flags incomplete pages.
 
 The Python standard-library implementation includes a bounded MCP stdio server. A local demonstration connects it to a synthetic HTTP API. No external account or API key is needed for that demonstration.
 

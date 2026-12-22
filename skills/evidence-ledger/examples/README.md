@@ -1,4 +1,4 @@
-# Synthetic evidence exercise
+# What should happen when the revenue figure changes?
 
 `inputs/source-initial.txt` reports 18.5 million USD of FY2025 revenue for
 Synthetic Asset A. `inputs/source-revised.txt` reports 19.1 million USD for the

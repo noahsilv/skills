@@ -1,6 +1,6 @@
 # Check the saved results of a financing workbook
 
-Does a saved formula still give the right answer after a financing assumption changes? This harness builds two synthetic workbooks from the [financing pro forma](../../skills/financing-pro-forma/README.md). Each workbook compares refinancing with a capital investment. The challenge increases capital spending by USD10 million in one cell. All amounts below are USD millions.
+What happens to closing cash if the investment costs USD10 million more? The [financing example](../../skills/financing-pro-forma/README.md) compares a capital investment with refinancing. This check builds two fictional workbooks and changes one spending assumption in the second. All figures below are in USD millions.
 
 | Result to check | Refinancing, both runs | Investment, baseline | Investment, challenge |
 | --- | ---: | ---: | ---: |

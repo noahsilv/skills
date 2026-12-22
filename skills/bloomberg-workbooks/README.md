@@ -1,6 +1,6 @@
 # Bloomberg workbooks
 
-Build a Bloomberg BDP formula matrix from a list of securities and fields. The example writes four formulas for two invented securities and two fields. Controls, identifiers and field definitions occupy separate parts of the workbook.
+Start with two fictional securities and two Bloomberg fields. The example writes a BDP formula for each pairing, four formulas in all. The workbook keeps controls, identifiers and field definitions in separate areas so you can check the request before refreshing it.
 
 ## Build the example
 

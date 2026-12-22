@@ -1,6 +1,6 @@
 # Document review coverage
 
-Keep reviewer records tied to the text and review inventory they cover. The portable workflow and independently implemented Python helper inventory content blocks and reconcile unit/check pairs. They retain comments and proposed changes, and flag changed scope, stale files and missing quote spans.
+Which passages did the reviewers check, and which have changed since then? The Python tool lists the sections in scope and matches each required check to a review record. It keeps comments and proposed edits and flags changes to the scope, outdated files and quotes it can no longer locate.
 
 ## Run the example
 

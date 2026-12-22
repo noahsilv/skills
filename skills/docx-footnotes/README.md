@@ -1,6 +1,6 @@
 # docx-footnotes
 
-A small, dependency-free workflow for inserting native Word footnotes into a new document copy. It can create a missing footnotes part, preserve existing notes, and reject edits it cannot safely represent.
+Insert native Word footnotes into a new copy of a document. The tool preserves existing notes and creates the footnotes section if the file lacks one. It needs no extra packages and stops if it cannot make an edit safely.
 
 The implementation is independently authored for this public collection. It uses published WordprocessingML structures; no document template or example from a working project is included.
 

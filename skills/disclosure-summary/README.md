@@ -1,19 +1,19 @@
 # Public disclosure summary
 
-Prepare a public project description using only information cleared for the intended audience. See the [workflow](SKILL.md) for the required inputs and checks.
+Draft a public description using only cleared facts.
 
-## Synthetic example
+## What can the public summary say?
 
-> Only the sector and feasibility stage are cleared. A private schedule identifies a unique site.
+The team has cleared only the sector and the feasibility stage for publication. A private schedule identifies a unique site.
 
-Draft “A transport project is under feasibility review.” Omit site, schedule and identifying combinations.
+A suitable draft is “A transport project is under feasibility review.” Leave out the site, schedule and any combination of details that could identify the project.
 
-## Change one assumption
+**Can the writer estimate the budget from unit costs?**
 
-> May the project budget be inferred from unit costs?
+No. The clearance does not cover an inferred budget.
 
-No. The inferred figure falls outside the cleared fact set.
-
-## Scope
+## Limits
 
 Produces draft text only. A public source cannot authorize disclosure of additional private evidence.
+
+[Step-by-step instructions](SKILL.md)

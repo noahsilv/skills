@@ -1,6 +1,6 @@
-# Synthetic model-audit cases
+# Rebuild debt service and check the reported ratios
 
-All figures and cell references are fictional. The model hash is the digest of a fixture identity string, not a workbook. No external financial data is included.
+All figures and cell references are fictional. The model hash identifies a test string. No workbook or external financial data is included.
 
 The three annual periods start with USD 100 million of principal. Repayments are 30, 30 and 40; supplied cash interest is 10, 7 and 4. Independently adding repayment and cash interest gives debt service of 40, 37 and 44. CFADS of 50, 44.4 and 44 gives DSCR of 1.25, 1.2 and 1.0. The explicitly chosen minimum ratio is 1.2. This is an example assumption, not a lending-policy threshold.
 

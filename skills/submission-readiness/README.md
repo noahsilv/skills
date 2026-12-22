@@ -1,19 +1,19 @@
 # Submission readiness
 
-Reconcile a decision package against an explicit list of required deliverables. See the [workflow](SKILL.md) for the required inputs and checks.
+Check versions, approvals and consistency across a set of documents.
 
-## Synthetic example
+## Do the approvals cover the request?
 
-> Memo and annex agree at 75. A signed endorsement covers 70.
+The memo and annex both request 75. The signed endorsement covers 70.
 
-Flag the 5 difference. Verify delegated scope or obtain revised endorsement before treating 75 as covered.
+The request exceeds the endorsement by 5. Check who can approve that difference or obtain a revised endorsement.
 
-## Change one assumption
+**The author reduces the memo to 70.**
 
-> The memo is reduced to 70.
+Check the annex and every total that uses the amount. They may still show 75.
 
-Recheck the annex and downstream totals. They may still show 75.
-
-## Scope
+## Limits
 
 Readiness review does not submit files or confer approval.
+
+[Step-by-step instructions](SKILL.md)

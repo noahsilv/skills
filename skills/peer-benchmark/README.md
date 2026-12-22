@@ -1,13 +1,15 @@
 # Peer benchmarking
 
-Compare quoted financing terms while keeping noncomparable structures visible. See the [instructions](SKILL.md) for the review procedure.
+Compare financing quotes on a common basis.
 
-## Worked example
+## Which loans can you compare?
 
-> Two comparable floating loans quote 1.6% and 185 bp over the same index. A third quotes 6% fixed. Rank spreads.
+Two lenders quote floating rates over the same index. One adds 1.6% and the other adds 185 basis points (bp). A third lender offers a fixed rate of 6%.
 
-The comparable pair spans 160–185 bp (n = 2). The first margin is 25 bp lower. Exclude the fixed coupon until a comparable benchmark and date are supplied.
+The first two margins are 160 and 185 bp, a difference of 25 bp. Set the fixed offer aside until you have a comparable benchmark and date.
 
 ## Limits
 
 Observed quotes cannot establish fair value. A margin ranking ignores fees and other economics.
+
+[Step-by-step instructions](SKILL.md)

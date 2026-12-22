@@ -1,6 +1,6 @@
 # Independent model audit
 
-A model can carry the same wrong balance into the next year and still pass a continuity check. It can also use the wrong debt-service figure consistently in a ratio. This example recomputes both from separate inputs before comparing them with the reported outputs.
+A model can carry the wrong closing balance into the next year and still pass a continuity check. It can also use the wrong debt payment every time it calculates a ratio. This example catches both problems by rebuilding the calculations from separate inputs.
 
 The demonstration checks principal movements, cash debt service, DSCR and an explicitly supplied covenant. It distinguishes an accurately reported covenant breach from a calculation error, and missing evidence from a passed check.
 

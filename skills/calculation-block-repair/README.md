@@ -1,19 +1,19 @@
 # Calculation block repair
 
-Repair inconsistent formulas within a bounded calculation block while preserving deliberate exceptions. See the [workflow](SKILL.md) for the required inputs and checks.
+Fix a broken formula without overwriting deliberate exceptions.
 
-## Synthetic example
+## One year points to the wrong balance
 
-> Opening debt should equal prior closing debt. Year three points to year one instead of year two.
+Each year should open with the previous year’s closing debt. Year three points back to year one.
 
-Confirm no reset is intended, relink year three to year two and trace downstream interest and closing debt.
+Confirm that the loan terms require no reset. Link year three to year two, then trace the effect on interest and closing debt.
 
-## Change one assumption
+**Refinancing starts in year four.**
 
-> Year four begins a refinancing.
+Check settlement and opening balance rules separately before copying the formula into that year.
 
-Inspect its settlement and opening rules separately before extending the repair.
-
-## Scope
+## Limits
 
 Never fill across a structural break without establishing the intended formula.
+
+[Step-by-step instructions](SKILL.md)
