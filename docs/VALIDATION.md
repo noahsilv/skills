@@ -1,5 +1,11 @@
 # Validation and limitations
 
+## Closing and repair checks
+
+The 34-skill edition passed 558 tests in 22 executable packages on Linux with Python 3.12. The eight extracted downloads passed 143 tests, including checks also run from source. All eight harness cases passed, including 44 saved formula results checked with LibreOfficeDev 26.8.0.0.alpha0. Each of the 13 new catalog aliases returned its intended skill first in a single exact-alias query.
+
+The [review exercises](review-exercises.md) record a second synthetic case for each of ten instruction-only additions.
+
 ## Finance harnesses and closing-date pro forma
 
 | Check | Observed result |

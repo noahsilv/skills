@@ -10,6 +10,19 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 # Reviewed discovery aliases and executable demonstration requirements.
 REGISTRY = {
+    "term-comparison": (["compare a loan draft with agreed terms"], ["python3.11"]),
+    "closing-checklist": (["review conditions precedent"], ["python3.11"]),
+    "covenant-headroom": (["reconcile a covenant certificate"], ["python3.11"]),
+    "citation-review": (["check claims against citations"], []),
+    "meeting-actions": (["extract meeting commitments"], []),
+    "review-resolution": (["track reviewer responses"], []),
+    "peer-benchmark": (["normalize peer financing quotes"], []),
+    "period-rollforward": (["extend a model by one period"], []),
+    "formula-lineage": (["trace workbook links"], []),
+    "site-exposure": (["review a hazard overlay"], []),
+    "decision-brief": (["write a management recommendation"], []),
+    "task-resume": (["resume interrupted work"], []),
+    "repair-review": (["verify a proposed bug fix"], []),
     "actuals-update-planner": (["plan an actuals update"], ["python3.11", "openpyxl"]),
     "artifact-quality-gate": (["verify current check evidence"], ["python3.11"]),
     "bloomberg-workbooks": (["build a Bloomberg workbook"], ["python3.11", "openpyxl"]),

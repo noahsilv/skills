@@ -6,6 +6,7 @@
 
 | Finance question | What the example shows |
 | --- | --- |
+| [Can a loan pass its ratio test and still have open closing items?](harnesses/closing-review/README.md) | A draft changes the limit, a certificate understates leverage and a waiver expires one day before the draw. |
 | [How much cash must a project retain to service debt?](harnesses/debt-liquidity/README.md) | One stressed project generates a surplus overall but falls short at three payment dates. The cash ledger shows what can be distributed and what must be retained. |
 | [Did the reported results reach the forecast model?](harnesses/actuals-review/README.md) | A source check catches a USD18 million cost discrepancy. A separate comparison catches an undeclared change in next year's growth assumption. |
 | [How do two uses of the same financing change net debt?](skills/financing-pro-forma/README.md) | Both cases borrow USD120 million and close with USD168 million in cash. Closing net debt is USD302 million after refinancing and USD402 million after capital spending. |
@@ -23,7 +24,7 @@ For the combined stress, the output gives a minimum retention cap of USD62,708.2
 
 ## Run the full set of cases
 
-Each harness runs the tools for a case and checks the results they pass to one another. Install the dependencies to run all six from the repository root.
+Each harness runs the tools for a case and checks the results they pass to one another. Install the dependencies to run all eight from the repository root.
 
 ```sh
 python -m pip install -r requirements-dev.txt
@@ -34,9 +35,11 @@ Use the [harness index](harnesses/README.md) to run a single case or inspect its
 
 ## Explore the skills and integrations
 
+The [repair trial](harnesses/repair-trial/README.md) shows why a refund fix needs a regression test for sales.
+
 The [skill index](skills/README.md) covers financial analysis, model review, diligence, documents and data retrieval. Each package has instructions, an example and a statement of scope. The [machine-readable catalog](catalog/skills.json) records which tools each skill needs.
 
-Five [finance skill downloads](downloads/README.md) include their instructions, examples and tests for authorized use. The repository validator compares each archive member with the corresponding source file.
+Eight [finance skill downloads](downloads/README.md) include their instructions, examples and tests for authorized use. The repository validator compares each archive member with the corresponding source file.
 
 Noah also built Model Context Protocol (MCP) servers for economic data, development-finance activities and model calls. The [server guide](docs/MCP_SERVERS.md) describes the integrations and links to public implementations.
 

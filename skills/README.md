@@ -46,3 +46,21 @@ Each row opens a package README with its inputs, supported tasks and examples. T
 The Bloomberg and Capital IQ demonstrations use synthetic inputs. Live retrieval requires the relevant licensed Excel add-in and has not been verified here. API and MCP checks distinguish synthetic transport tests from calls to live services.
 
 The [JSON catalog](../catalog/skills.json) lists routing aliases and required capabilities. The [downloads guide](../downloads/README.md) links to five reviewed finance packages available for authorized use.
+
+## Financing, evidence and workflow reviews
+
+| Skill | Purpose |
+| --- | --- |
+| [Loan term comparison](term-comparison/README.md) | Identify changed, missing and added terms between two sourced financing records. |
+| [Closing evidence checklist](closing-checklist/README.md) | Find missing, stale or misapplied evidence for one financing event. |
+| [Covenant headroom](covenant-headroom/README.md) | Recalculate a financial ratio and distinguish threshold compliance from a reporting discrepancy. |
+| [Citation support review](citation-review/README.md) | Check whether the cited passage supports each material assertion, including qualifiers and units. |
+| [Meeting decisions and actions](meeting-actions/README.md) | Turn meeting notes into a traceable decision and action log without inventing commitments. |
+| [Review comment resolution](review-resolution/README.md) | Reconcile comments with actual revisions and identify answers that still need verification. |
+| [Peer benchmarking](peer-benchmark/README.md) | Compare quoted financing terms while keeping noncomparable structures visible. |
+| [Financial period roll-forward](period-rollforward/README.md) | Plan a new reporting column and test that the existing financial history survives the change. |
+| [Formula lineage review](formula-lineage/README.md) | Trace a reported workbook value back to its inputs and locate breaks that a value comparison can miss. |
+| [Site exposure screening](site-exposure/README.md) | Interpret a site overlay with explicit coverage, spatial accuracy and uncertainty limits. |
+| [Decision brief](decision-brief/README.md) | Frame a decision around options, financial consequences and the evidence that could change the recommendation. |
+| [Resume a multi-step task](task-resume/README.md) | Recover an interrupted task while protecting user edits and invalidating stale results. |
+| [Regression repair review](repair-review/README.md) | Evaluate a proposed repair against a reproduced failure, preserved behavior and an explicit edit boundary. |

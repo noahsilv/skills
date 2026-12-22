@@ -1,11 +1,13 @@
-# Finance workflow harnesses
+# Finance and workflow harnesses
 
-A harness runs several tools against the same synthetic case and checks the results they pass to one another. Choose a case below to inspect its inputs and expected result, or run all six together.
+A harness runs several tools against the same synthetic case and checks the results they pass to one another. Choose a case below to inspect its inputs and expected result, or run all eight together.
 
 ## Choose a case
 
 | Runner name | Case guide | Evidence to inspect |
 | --- | --- | --- |
+| `closing` | [Check a loan before drawdown](closing-review/README.md) | Compare a signed limit with a draft, recalculate leverage and test waiver dates. |
+| `repair` | [Review a proposed code fix](repair-trial/README.md) | Compare three implementations against the same sales and refunds. |
 | `actuals` | [Review an annual model update](actuals-review/README.md) | The source comparison identifies a cost discrepancy. The model comparison identifies a change in next year's growth assumption. |
 | `liquidity` | [Size a cash reserve for debt payments](debt-liquidity/README.md) | The period ledger shows how much of the first surplus the project must retain to cover later shortfalls. |
 | `credit` | [Resume a credit review after an assumption changes](credit-review/README.md) | The saved inputs and calculation records show which steps were reused and which were rerun. |
@@ -17,7 +19,7 @@ The liquidity case uses a [debt and operating scenario example](../skills/scenar
 
 ## Run the checks
 
-From the repository root, install the dependencies and run all six cases with Python 3.11 or newer.
+From the repository root, install the dependencies and run all eight cases with Python 3.11 or newer.
 
 ```sh
 python -m pip install -r requirements-dev.txt

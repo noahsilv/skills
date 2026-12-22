@@ -1,0 +1,18 @@
+---
+name: period-rollforward
+description: Plan a new reporting column and test that the existing financial history survives the change.
+---
+
+# Financial period roll-forward
+
+1. Inventory the last actual and first forecast on each sheet. Map source dates, fiscal year-end, scale, sign, audit status and formula dependencies. Preserve a baseline copy.
+
+2. Classify balances, period flows and cumulative flows. Derive a quarter from cumulative figures only when scope and definitions match. Keep restatements visible.
+
+3. On a working copy insert the period across linked schedules. Recheck opening balances, rolling windows, fixed references, named ranges and chart endpoints. Keep reported inputs separate from formulas.
+
+4. Compare prior values and formula meanings against the baseline. Recalculate with a suitable engine, tie the new column to source and report untested dependencies.
+
+## Scope
+
+Planning and review instructions only. Workbook integrity requires examination and recalculation of the actual file.

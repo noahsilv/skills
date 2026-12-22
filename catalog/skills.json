@@ -48,6 +48,37 @@
       ]
     },
     {
+      "id": "citation-review",
+      "path": "skills/citation-review/SKILL.md",
+      "description": "Check whether the cited passage supports each material assertion, including qualifiers and units.",
+      "aliases": [
+        "check claims against citations"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "id": "closing-checklist",
+      "path": "skills/closing-checklist/SKILL.md",
+      "description": "Find missing, stale or misapplied evidence for one financing event.",
+      "aliases": [
+        "review conditions precedent"
+      ],
+      "required_capabilities": [
+        "python3.11"
+      ]
+    },
+    {
+      "id": "covenant-headroom",
+      "path": "skills/covenant-headroom/SKILL.md",
+      "description": "Recalculate a financial ratio and distinguish threshold compliance from a reporting discrepancy.",
+      "aliases": [
+        "reconcile a covenant certificate"
+      ],
+      "required_capabilities": [
+        "python3.11"
+      ]
+    },
+    {
       "id": "debt-schedule",
       "path": "skills/debt-schedule/SKILL.md",
       "description": "Build and verify a dated debt roll-forward for a fixed-rate non-revolving facility from explicit terms, drawdowns and repayments. Use for loan amortization, partial-period interest or debt-service calculations when the caller needs traceable balances and cash payments. Produces an exact accrual trail, CSV schedule and readable report; does not recalculate an Excel model.",
@@ -57,6 +88,15 @@
       "required_capabilities": [
         "python3.11"
       ]
+    },
+    {
+      "id": "decision-brief",
+      "path": "skills/decision-brief/SKILL.md",
+      "description": "Frame a decision around options, financial consequences and the evidence that could change the recommendation.",
+      "aliases": [
+        "write a management recommendation"
+      ],
+      "required_capabilities": []
     },
     {
       "id": "diligence-request-tracker",
@@ -145,6 +185,15 @@
       ]
     },
     {
+      "id": "formula-lineage",
+      "path": "skills/formula-lineage/SKILL.md",
+      "description": "Trace a reported workbook value back to its inputs and locate breaks that a value comparison can miss.",
+      "aliases": [
+        "trace workbook links"
+      ],
+      "required_capabilities": []
+    },
+    {
       "id": "independent-model-audit",
       "path": "skills/independent-model-audit/SKILL.md",
       "description": "Audit a declared debt and coverage snapshot by recomputing balances, debt service, DSCR and covenant results from mapped inputs. Use when reviewing model correctness, testing a model before freezing regression outputs, or investigating plausible-looking but inconsistent financial results. Reports every comparison and missing observation; the bundled helper does not extract or recalculate Excel files.",
@@ -165,6 +214,15 @@
       "required_capabilities": [
         "python3.11"
       ]
+    },
+    {
+      "id": "meeting-actions",
+      "path": "skills/meeting-actions/SKILL.md",
+      "description": "Turn meeting notes into a traceable decision and action log without inventing commitments.",
+      "aliases": [
+        "extract meeting commitments"
+      ],
+      "required_capabilities": []
     },
     {
       "id": "model-regression-testing",
@@ -189,11 +247,47 @@
       ]
     },
     {
+      "id": "peer-benchmark",
+      "path": "skills/peer-benchmark/SKILL.md",
+      "description": "Compare quoted financing terms while keeping noncomparable structures visible.",
+      "aliases": [
+        "normalize peer financing quotes"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "id": "period-rollforward",
+      "path": "skills/period-rollforward/SKILL.md",
+      "description": "Plan a new reporting column and test that the existing financial history survives the change.",
+      "aliases": [
+        "extend a model by one period"
+      ],
+      "required_capabilities": []
+    },
+    {
       "id": "prompt-optimizer",
       "path": "skills/prompt-optimizer/SKILL.md",
       "description": "Rewrite prompts and agent briefs into clear, testable instructions while preserving the user's intent. Use when asked to improve a prompt, adapt it to a different model or tool environment, or diagnose inconsistent outputs.",
       "aliases": [
         "improve a prompt"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "id": "repair-review",
+      "path": "skills/repair-review/SKILL.md",
+      "description": "Evaluate a proposed repair against a reproduced failure, preserved behavior and an explicit edit boundary.",
+      "aliases": [
+        "verify a proposed bug fix"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "id": "review-resolution",
+      "path": "skills/review-resolution/SKILL.md",
+      "description": "Reconcile comments with actual revisions and identify answers that still need verification.",
+      "aliases": [
+        "track reviewer responses"
       ],
       "required_capabilities": []
     },
@@ -209,11 +303,40 @@
       ]
     },
     {
+      "id": "site-exposure",
+      "path": "skills/site-exposure/SKILL.md",
+      "description": "Interpret a site overlay with explicit coverage, spatial accuracy and uncertainty limits.",
+      "aliases": [
+        "review a hazard overlay"
+      ],
+      "required_capabilities": []
+    },
+    {
       "id": "skill-router",
       "path": "skills/skill-router/SKILL.md",
       "description": "Suggest bounded skill candidates from an explicitly supplied local JSON catalog. Use when a user asks which installed skill fits a request, names a skill alias, or needs to see capability gaps before choosing a workflow. Validates catalog paths and names, prioritizes named skills, and returns deterministic lexical suggestions. Does not execute tools, dispatch agents, or establish semantic relevance.",
       "aliases": [
         "find a workflow"
+      ],
+      "required_capabilities": [
+        "python3.11"
+      ]
+    },
+    {
+      "id": "task-resume",
+      "path": "skills/task-resume/SKILL.md",
+      "description": "Recover an interrupted task while protecting user edits and invalidating stale results.",
+      "aliases": [
+        "resume interrupted work"
+      ],
+      "required_capabilities": []
+    },
+    {
+      "id": "term-comparison",
+      "path": "skills/term-comparison/SKILL.md",
+      "description": "Identify changed, missing and added terms between two sourced financing records.",
+      "aliases": [
+        "compare a loan draft with agreed terms"
       ],
       "required_capabilities": [
         "python3.11"

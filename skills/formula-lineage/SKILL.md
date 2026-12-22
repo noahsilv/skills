@@ -1,0 +1,18 @@
+---
+name: formula-lineage
+description: Trace a reported workbook value back to its inputs and locate breaks that a value comparison can miss.
+---
+
+# Formula lineage review
+
+1. Fix the workbook version, target cells, periods and units. Work on a copy. Capture formulas and saved values separately.
+
+2. Trace each dependency to an input or documented assumption. Expand names, cross-sheet links and range boundaries. Flag circular paths, missing external files and unresolved dynamic references.
+
+3. Compare repeated values with their intended source. In a disposable copy perturb one input at a time, predict the change and recalculate. Restore and verify the original result.
+
+4. Deliver the dependency path, exceptions, predicted and observed changes and the exact limits of coverage.
+
+## Scope
+
+A predicted result is distinct from an observed recalculation. Dynamic links can require native spreadsheet tools.
