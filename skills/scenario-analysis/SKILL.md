@@ -20,7 +20,7 @@ Make every case reproducible from a common, preserved base. Separate the registr
 From this package's directory:
 
 ```sh
-python scripts/scenario_analysis.py examples/cases.json --out /tmp/scenario-analysis-run
+python scripts/scenario_analysis.py examples/cases.json --out ../scenario-analysis-run
 ```
 
 The output directory must be new. The helper validates input types, fields, IDs, dates, array lengths and effective assumptions, evaluates each case, and records the input hash. Source files and the base object remain unchanged. Exit 0 means the calculation completed; exit 2 identifies invalid input or I/O failure. A write failure can leave an incomplete newly created directory; rerun to a fresh destination after resolving it.
@@ -69,3 +69,35 @@ Run this separate diagnostic from the package directory. Pass four outcome level
 from scripts.interaction import decompose
 print(decompose(100, 90, 90, 81))
 ```
+
+## Check the price before using a benchmark
+
+Specify the required series and market independently of the available quote.
+Confirm the volume unit, currency, scale, period boundaries and whether each
+price is observed or projected. A fuel price per litre cannot stand in for a
+wholesale electricity price per MWh. Matching labels alone cannot establish
+that a series measures the right product.
+
+Check the terms for benchmarking and for redistribution separately, including
+any restrictions on derived outputs. Keep evidence of permission outside the
+example files. Withhold the relevant use when permission is unresolved.
+Never include restricted prices in a public example.
+
+From the package directory, review the [fictional price record](examples/price-basis.json)
+against the original inputs. Run the next two commands only after a match
+and permission to benchmark. Choose a fresh output directory.
+
+```sh
+python scripts/verify_cases.py examples/cases.json examples/price-basis.json
+python scripts/scenario_analysis.py examples/cases.json --out ../crate-run
+python scripts/verify_cases.py examples/cases.json examples/price-basis.json --report ../crate-run/report.json
+```
+
+The base sells 33,000 crates for USD 1,520,000. Its volume-weighted price
+is USD 46.06 per crate. The simple mean of USD 46 loses the effect of selling
+more in the higher-priced periods. The example leaves redistribution open.
+Keep that restriction visible even after a successful reconciliation.
+
+Read the [verification limits](references/model-contract.md#price-and-case-verification)
+before drawing conclusions. The original engine can still run without this
+review. Record whether it was performed.

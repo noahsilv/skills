@@ -1,0 +1,17 @@
+{
+  "analysis_id": "Synthetic_Operations",
+  "target": {
+    "series": "crate_sale", "market": "BlueWharf", "volume_unit": "crate",
+    "status": ["forecast", "forecast", "forecast"]
+  },
+  "source": {
+    "version": "FictionalPlanB", "series": "crate_sale", "market": "BlueWharf",
+    "currency": "USD", "scale": 1, "per": "crate",
+    "observations": [
+      {"start_date": "2027-01-01", "end_date": "2028-01-01", "status": "forecast", "price": "45"},
+      {"start_date": "2028-01-01", "end_date": "2029-01-01", "status": "forecast", "price": "46"},
+      {"start_date": "2029-01-01", "end_date": "2030-01-01", "status": "forecast", "price": "47"}
+    ]
+  },
+  "rights": {"benchmark": "allowed", "redistribute": "unknown"}
+}

@@ -17,3 +17,9 @@ Keep the contractual date and model a shorter first period if the agreement requ
 A design alone cannot establish that a workbook calculates correctly.
 
 [Step-by-step instructions](SKILL.md)
+
+## Can a correct total hide a funding gap?
+
+Follow the [workshop example](SKILL.md#worked-example) from the last idle
+month to the first receipt. A one-month timing error leaves total cash flow
+unchanged and hides a EUR 40 shortfall.

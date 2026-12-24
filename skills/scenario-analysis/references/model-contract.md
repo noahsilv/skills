@@ -73,3 +73,36 @@ The optional sibling `debt-schedule` package calculates a fixed-rate facility. N
 4. For changed loan terms, run a separate debt calculation. Replace the affected case's debt-service array with its mapped payments, then rerun scenario analysis. There is no `interest_rate` scenario lever because debt service is an exogenous input here.
 
 The included scenario example uses invented debt-service amounts and does not claim to be linked to the debt example.
+
+## Price and case verification
+
+The optional verifier reads up to 1 MiB per UTF-8 JSON file. Use the example
+record with exactly its listed fields. Specify the same analysis ID as the
+case input. Use simple identifiers for the source version, series, market and
+units. One source version covers all periods. Match on case-sensitive labels
+and whole currency units per physical unit. Set `scale` to the number of
+currency units per quoted unit of money. Only 1 matches this engine.
+Enter a target status and a dated quote in model order for every period. Status is `actual` or `forecast`.
+The checker compares exact prices, currency, units, dates and labels. It
+makes no conversion. Price overrides remain scenario assumptions.
+
+Declare each permission separately as `allowed`, `denied` or `unknown`.
+These are supplied judgments. The verifier cannot authenticate the source,
+interpret a license or authorize disclosure. A match depends on accurate
+declarations, including the unit of the volume series and price scale.
+
+| Exit | Meaning |
+|---|---|
+| 0 | BASIS_MATCH checks the input against the declared price record. RECONCILED also checks the saved JSON report. |
+| 1 | BLOCKED lists economic mismatches and shows both permissions. Only an explicit benchmark allowance permits reconciliation. Redistribution has no effect on internal arithmetic. |
+| 2 | Invalid input, file error, stale report or calculation discrepancy. Investigate before use. |
+
+With `--report`, a fresh run must reproduce the entire parsed JSON, including
+the original input hash. A second calculation starts from raw base values,
+applies each named override and checks applied inputs, period sales, EBITDA,
+CFADS, cash after service, DSCR and total revenue. It shares the input parser
+and fraction formatting with the engine. It reports revenue divided by total
+volume for each case, with null for zero total volume. Sensitivities receive
+replay coverage only. CSV, Markdown, workbooks and the economic rationale for
+a shock remain outside the check. A changed price record needs a new review.
+Retain the three file hashes with the result.

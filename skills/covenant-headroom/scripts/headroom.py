@@ -39,3 +39,17 @@ def movement(operator, previous, current):
     terms = direction * (limits[1] - limits[0])
     return {"performance": str(performance), "terms": str(terms),
             "change_in_room": str(performance + terms)}
+
+
+def display(numerator, denominator, operator, limit, reported):
+    """Keep the exact position and decision visible beside a two-place ratio."""
+    result = check(numerator, denominator, operator, limit, reported)
+    ratio = Fraction(result["ratio"])
+    bound = amount(limit)
+    position = "below" if ratio < bound else "above" if ratio > bound else "at"
+    decision = "meets" if result["meets"] else "misses"
+    cents, remainder = divmod(abs(ratio.numerator) * 100, ratio.denominator)
+    cents += 2 * remainder >= ratio.denominator
+    sign = "-" if ratio < 0 and cents else ""
+    label = f"{sign}{cents // 100}.{cents % 100:02d}x"
+    return f"{label} | {position} limit | {decision} {operator} {limit}x"

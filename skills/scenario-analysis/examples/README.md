@@ -7,7 +7,7 @@ The fictional business in `cases.json` reports three years of sales volumes, pri
 Run from the package directory using a new output path.
 
 ```sh
-python scripts/scenario_analysis.py examples/cases.json --out /tmp/scenario-analysis-example
+python scripts/scenario_analysis.py examples/cases.json --out ../scenario-analysis-example
 python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
@@ -30,7 +30,7 @@ python examples/run_connected_demo.py \
   --debt-script ../debt-schedule/scripts/debt_schedule.py \
   --debt-terms ../debt-schedule/examples/terms.json \
   --case-template examples/connected-operating-case.json \
-  --out /tmp/connected-debt-scenario-example
+  --out ../connected-debt-scenario-example
 ```
 
 The wrapper executes that explicit debt script, verifies currency, units, amount precision and identical date bounds, and maps each debt payment period to exactly one scenario period. It replaces only zero debt-service placeholders, refuses cases with debt-service overrides and runs the core scenario engine on the derived input. It records source/script/report hashes and every mapping in `handoff.json`, with a readable comparison in `handoff.md`. `connected-output/` contains the executed result.

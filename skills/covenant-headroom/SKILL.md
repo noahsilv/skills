@@ -42,3 +42,19 @@ For two comparable observations, pass the same operator and two triples of numer
 from scripts.headroom import movement
 print(movement("<=", ("32", "10", "3.5"), ("30", "10", "3.1")))
 ```
+
+## Show a decision close to the limit
+
+When two decimal places hide the difference, show the exact position and
+the outcome together. Retain the fractions from `check` for the audit trail.
+The `display` helper rounds the label only, with ties away from zero.
+
+```python
+from scripts.headroom import display
+for cash in ("876", "877", "877.1"):
+    print(display(cash, "500", ">=", "1.754", "1.75"))
+```
+
+All three labels read 1.75x. The first misses, the second meets the limit
+exactly and the third has room. With a strict floor the middle one misses.
+If the contract rounds before comparison, stop and apply that rule separately.

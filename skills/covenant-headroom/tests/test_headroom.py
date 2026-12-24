@@ -43,3 +43,19 @@ class Movement(unittest.TestCase):
     def test_zero(self):
         with self.assertRaises(ValueError):
             movement("<", ("1", "0", "1"), ("1", "1", "1"))
+
+
+class DisplayTests(unittest.TestCase):
+    def test_same_label_three_positions(self):
+        from headroom import display
+        rows = [display(cash, "500", ">=", "1.754", "1.75") for cash in ("876", "877", "877.1")]
+        self.assertEqual(rows, ["1.75x | below limit | misses >= 1.754x",
+                                "1.75x | at limit | meets >= 1.754x",
+                                "1.75x | above limit | meets >= 1.754x"])
+
+    def test_strict_ceiling_and_negative_tie(self):
+        from headroom import display
+        self.assertEqual(display("-1", "8", "<", "-0.125", "-0.13"),
+                         "-0.13x | at limit | misses < -0.125x")
+        self.assertEqual(display("-1", "1000", "<=", "0", "0"),
+                         "0.00x | below limit | meets <= 0x")

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "release": "3.3.0-dev",
-  "review_date": "2026-12-22",
+  "review_date": "2026-12-24",
   "excluded_from_hashes": [
     "release-manifest.json"
   ],
@@ -178,8 +178,8 @@
     },
     {
       "path": "downloads/covenant-headroom.skill",
-      "sha256": "e8cc86d2d5720b92fabbc87e05b98bbfcb0667f02d96923f56485ddbb9ec45bd",
-      "bytes": 3919
+      "sha256": "9f27b97427d34d4f706a84e4ffff95a34aebb5d1414f2013fc8aacffa5e6a8aa",
+      "bytes": 4671
     },
     {
       "path": "downloads/debt-schedule.skill",
@@ -298,8 +298,8 @@
     },
     {
       "path": "downloads/model-architecture.skill",
-      "sha256": "5eea8d4d67d6e0867c8a5679e5b755d72115941f9e87ee436bd0dda7257521e4",
-      "bytes": 1507
+      "sha256": "683b9f69cb01d8eb36d7e81a597832e17f65ee0f589ea42c3a0b1d976bfbfe5b",
+      "bytes": 2778
     },
     {
       "path": "downloads/model-regression-testing.skill",
@@ -363,8 +363,8 @@
     },
     {
       "path": "downloads/scenario-analysis.skill",
-      "sha256": "f3ea1f4112d70d04e952cb868344d0578a76cd5f5820e5b953c77853cdce39f6",
-      "bytes": 48180
+      "sha256": "b32fa1eaaeedbb53d9158a86e37a4e4bdc2f198bc6ec89d82029effab8b2df20",
+      "bytes": 54358
     },
     {
       "path": "downloads/site-exposure.skill",
@@ -1053,18 +1053,18 @@
     },
     {
       "path": "skills/covenant-headroom/SKILL.md",
-      "sha256": "585291873452976bfad3423c88a7df51d3269d6410c9e1bbae4cff913091c1fc",
-      "bytes": 2088
+      "sha256": "d0d7ea97137d40e3447434ddc6fa0a1232b38602340068fb6678f76f05c2b732",
+      "bytes": 2721
     },
     {
       "path": "skills/covenant-headroom/scripts/headroom.py",
-      "sha256": "a3358e19bb6609e8d304fcac67b614d5161a1f37d77179477cf39228242233fb",
-      "bytes": 1835
+      "sha256": "4c23e3f4baab4b158ab3cb0f6624fa444300f7252cf3fa9502a84a6ca6a2da47",
+      "bytes": 2552
     },
     {
       "path": "skills/covenant-headroom/tests/test_headroom.py",
-      "sha256": "ede0e592f86fa0f0d6dbab5eba1d7ee1d6e6c0f29de2294e685edb2d2e68d5e1",
-      "bytes": 1544
+      "sha256": "b4809d597e57f206527aa2d070c5d0db3c028e098d724a64aaccb8bdbbfbe3a5",
+      "bytes": 2334
     },
     {
       "path": "skills/debt-schedule/LICENSE",
@@ -2133,13 +2133,13 @@
     },
     {
       "path": "skills/model-architecture/README.md",
-      "sha256": "7c4fca4012d249e354222fa4eb7e2200a721fbb44e018b1b001e4f063e99f11b",
-      "bytes": 626
+      "sha256": "8fd26c42f0e2a4ae323164230e0485e580e6c5aa19495bbe8353f769f5d0e236",
+      "bytes": 861
     },
     {
       "path": "skills/model-architecture/SKILL.md",
-      "sha256": "2ccf27d17b802c55ffc6c7f4539dab49aff259d603ef62f2e1702582c6afd975",
-      "bytes": 808
+      "sha256": "2698c47a44759e5a3bedda7594d1ec25f0d23e0fb6ac4713e6a46643b2b3c29e",
+      "bytes": 3261
     },
     {
       "path": "skills/model-regression-testing/LICENSE",
@@ -2413,13 +2413,13 @@
     },
     {
       "path": "skills/scenario-analysis/SKILL.md",
-      "sha256": "c3840955b50f66b90c9e337efc7e9fb3a5871f5fb99906e05aa24dabee9efc34",
-      "bytes": 6325
+      "sha256": "1e16158273923e6c6edbfc6aabb5e0d6f6e3555d85fd3b8b7cacf456dd20d1ad",
+      "bytes": 8005
     },
     {
       "path": "skills/scenario-analysis/examples/README.md",
-      "sha256": "cf569c98b50b539e9837aeb60ce9b84128e276a2813687239922c8f763486506",
-      "bytes": 3146
+      "sha256": "7f3d6fa088f50b18c5cb93e0f0e08a4e6e39ab6456d0e00a16b4cc374d3d2f58",
+      "bytes": 3142
     },
     {
       "path": "skills/scenario-analysis/examples/cases.json",
@@ -2527,14 +2527,19 @@
       "bytes": 1164
     },
     {
+      "path": "skills/scenario-analysis/examples/price-basis.json",
+      "sha256": "ef636473fa0fa2ba6aa15cd7ed65af29a555bcb2f155debc4ea3838a954c9c05",
+      "bytes": 728
+    },
+    {
       "path": "skills/scenario-analysis/examples/run_connected_demo.py",
       "sha256": "dde909f941a578a1f8ecce6b6b3de0861582b5b9dfcdcf711176c15a002fe073",
       "bytes": 8234
     },
     {
       "path": "skills/scenario-analysis/references/model-contract.md",
-      "sha256": "f0f5f012aa6f41ada01a6c50ec4940c2e76cff43797f4497e56682ff6c515440",
-      "bytes": 6873
+      "sha256": "8ff3a4260e557b7e68036e12750ce48526b0b989f4e124ded4c959eff8c596bd",
+      "bytes": 8989
     },
     {
       "path": "skills/scenario-analysis/scripts/interaction.py",
@@ -2545,6 +2550,11 @@
       "path": "skills/scenario-analysis/scripts/scenario_analysis.py",
       "sha256": "5ea0212fbd16fb7896f933aba00ae2e83daff2e6b3ef1f5bd7ab26ab25d63cf4",
       "bytes": 21039
+    },
+    {
+      "path": "skills/scenario-analysis/scripts/verify_cases.py",
+      "sha256": "0074346b3c2dc4af4c383102e1af8f99b7591f6b76fdf3c97dad1a96ffb067a6",
+      "bytes": 6666
     },
     {
       "path": "skills/scenario-analysis/tests/test_connected_handoff.py",
@@ -2560,6 +2570,11 @@
       "path": "skills/scenario-analysis/tests/test_scenario_analysis.py",
       "sha256": "86d06916c33e27ae726b800b50fc9eb80c00e25c144c8785729c6910cf413741",
       "bytes": 14335
+    },
+    {
+      "path": "skills/scenario-analysis/tests/test_verify_cases.py",
+      "sha256": "fd63d8767d346e0e285b9f40d357b1c5e78e760273eef2595c5b8182c24a972e",
+      "bytes": 5294
     },
     {
       "path": "skills/site-exposure/LICENSE",
@@ -2807,5 +2822,5 @@
       "bytes": 726
     }
   ],
-  "publication_status": "Reviewed source snapshot. See Git history for publication."
+  "publication_status": "Local candidate pending owner review."
 }
