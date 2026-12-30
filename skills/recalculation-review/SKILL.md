@@ -1,6 +1,6 @@
 ---
 name: recalculation-review
-description: Establish whether a saved workbook contains current calculated results.
+description: "Verify freshness of saved spreadsheet or workbook calculation results rather than relying on cached values. Test a controlled input change with a compatible engine; save, close, reopen and compare stored results and formulas."
 ---
 
 # Workbook recalculation review

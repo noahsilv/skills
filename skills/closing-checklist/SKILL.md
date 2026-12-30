@@ -1,6 +1,6 @@
 ---
 name: closing-checklist
-description: Find missing, stale or misapplied evidence for one financing event.
+description: "Find missing, stale or misapplied evidence for a financing closing, effectiveness or draw. Track required lender deliverables, event-specific acceptance, expired waivers, owner, dates and independently verified authority."
 ---
 
 # Closing evidence checklist

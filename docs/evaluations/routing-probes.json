@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "base_commit": "6f5fb521ff9144ecc3c68e3487734cf7e2fd05bc",
+  "method": "Author-assigned synthetic natural retrieval probes, not blind semantic or task evaluations; retention classifications are proposals.",
+  "kind": {
+    "E": "retain executable package and tests",
+    "W": "retain written guide on relevant intent",
+    "R": "retain written companion; lazy route",
+    "C": "retain explicit or opt-in/meta guide"
+  },
+  "probes": [
+    {
+      "expected_id": "actuals-update-planner",
+      "kind": "E",
+      "query": "Annual reported expenses differ from the forecast. Prepare a source-linked list of replacements, keep forward assumptions unchanged.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "arrears-aging",
+      "kind": "E",
+      "query": "An installment fell due last week, only half was paid. Compute remaining overdue principal and days elapsed.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "artifact-quality-gate",
+      "kind": "E",
+      "query": "The report changed after review. Determine whether every required acceptance check still binds its bytes.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "assumption-interview",
+      "kind": "C",
+      "query": "Interrogate our proposed choice one question at a time; don't make the decision for us.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "bloomberg-workbooks",
+      "kind": "E",
+      "query": "Prepare a terminal-linked Excel file with BDP and BDH expressions and blanks for unavailable tickers.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "calculation-block-repair",
+      "kind": "R",
+      "query": "A copied formula in one row broke the rest of a calculation band. Fix only the inconsistent cells.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "capiq-workbooks",
+      "kind": "E",
+      "query": "Build a spreadsheet plan with SPG historical financials and securities, preserving provider formulas.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "cash-waterfall",
+      "kind": "E",
+      "query": "Allocate receipts to operating expenses, senior service, then reserves, before calculating distributions.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "chart-integrity",
+      "kind": "R",
+      "query": "The graph shows losses as gains. Check against series values, labels, sign and chart source.",
+      "baseline_rank": 4,
+      "candidate_rank": 5
+    },
+    {
+      "expected_id": "citation-review",
+      "kind": "R",
+      "query": "Does the quoted passage actually support the assertion and its qualifier, currency, and period?",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "closing-checklist",
+      "kind": "E",
+      "query": "Before drawing tomorrow, identify missing lender deliverables and evidence that expired yesterday.",
+      "baseline_rank": 2,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "construction-funding",
+      "kind": "E",
+      "query": "Funding costs are rising during build-out; allocate sponsor funds first and determine what the commitment cannot cover.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "covenant-headroom",
+      "kind": "E",
+      "query": "The certificate says leverage is compliant but uses a different EBITDA. Recalculate and compare the threshold.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "debt-schedule",
+      "kind": "E",
+      "query": "Produce dated opening balances, interest, draws and principal for a fixed-rate non-revolving facility.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "decision-brief",
+      "kind": "W",
+      "query": "Choose between financing options, identify financial consequences and what would reverse the recommendation.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "deck-refresh",
+      "kind": "R",
+      "query": "The model's key figures moved after a revision. Identify and update deck slides that cite them.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "diligence-design",
+      "kind": "W",
+      "query": "Create targeted requests and checks to resolve significant unanswered investment questions.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "diligence-request-tracker",
+      "kind": "E",
+      "query": "Send a client CSV with stable numbered requests, then reconcile returned responses into the existing record.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "disclosure-summary",
+      "kind": "W",
+      "query": "Write a project outline suitable to publish using only facts cleared for the intended audience.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "document-review-coverage",
+      "kind": "E",
+      "query": "Prove each section of the supplied text was reviewed and reconcile judgments to the current file.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "document-rollforward",
+      "kind": "W",
+      "query": "Move the approved decision paper forward one stage without losing prior approvals or unresolved items.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "docx-footnotes",
+      "kind": "E",
+      "query": "Insert numbered notes under the same pages as their Word references; keep existing notes.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "economic-appraisal",
+      "kind": "W",
+      "query": "Estimate incremental public benefits including non-market impacts and identify the difference from project receipts.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "evidence-brief",
+      "kind": "W",
+      "query": "Condense a sourced meeting transcript into a short readout, preserving conditions and unresolved items.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "evidence-ledger",
+      "kind": "E",
+      "query": "Maintain canonical cited claims with conflicts and source revisions rather than overwriting accepted amounts.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "executive-storyboard",
+      "kind": "W",
+      "query": "Plan the argument and slide sequence for a short executive presentation.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "field-visit-report",
+      "kind": "W",
+      "query": "Summarize on-site observations, risk findings, and next steps for an internal audience.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "financial-data-retrieval",
+      "kind": "E",
+      "query": "Get a country's annual indicator from the World Bank using paginated observations and source dates.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "financial-statement-analysis",
+      "kind": "E",
+      "query": "Normalize annual balance sheet, P&L and cash flow into entity, unit and period records and verify accounting identities.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "financing-pro-forma",
+      "kind": "E",
+      "query": "Compare two closing-date uses-of-proceeds options and calculate their final cash, gross debt and equity.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "formula-lineage",
+      "kind": "R",
+      "query": "Follow a displayed cell through intermediate references to its underlying inputs and identify a broken link.",
+      "baseline_rank": 2,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "implementation-monitoring",
+      "kind": "W",
+      "query": "Compare delivered physical milestones and certified expenditure against the dated execution plan.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "independent-model-audit",
+      "kind": "E",
+      "query": "Recompute debt service and coverage from declared mapped input data independently of workbook output.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "joint-mission-record",
+      "kind": "W",
+      "query": "Draft the counterpart-facing record of a site visit including points both parties agreed.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "mcp-api-integration",
+      "kind": "E",
+      "query": "Expose read-only paginated API observations through a bounded callable tool with validation.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "meeting-actions",
+      "kind": "R",
+      "query": "Extract agreed owners, commitments and deadlines from these call notes; distinguish discussion.",
+      "baseline_rank": 2,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "model-architecture",
+      "kind": "W",
+      "query": "Design a transparent timing-driven projection spreadsheet structure with independent checks.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "model-regression-testing",
+      "kind": "E",
+      "query": "Freeze baseline watched outputs, compare new results to tolerances and declared intended changes.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "municipal-budget",
+      "kind": "W",
+      "query": "Calculate recurring fiscal capacity for a city after excluding restricted receipts and one-time transfers.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "office-package-audit",
+      "kind": "E",
+      "query": "Inspect relationships and XML parts in a corrupted OOXML package before sharing.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "peer-benchmark",
+      "kind": "W",
+      "query": "Normalize rates, maturities and security across peer lenders while marking noncomparable structures.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "period-rollforward",
+      "kind": "R",
+      "query": "Append a new fiscal-year column to the historical statement schedule but protect prior values.",
+      "baseline_rank": 3,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "policy-research",
+      "kind": "W",
+      "query": "Identify the dated procedural rule and exception authority from supplied documents.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "project-screening",
+      "kind": "W",
+      "query": "Determine the unresolved feasibility questions on this early-stage proposal.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "prompt-optimizer",
+      "kind": "C",
+      "query": "Make an agent brief clearer and testable without changing the requested end state.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "public-enterprise-credit",
+      "kind": "W",
+      "query": "Assess the company's stand-alone repayment resources separately from possible owner support.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "recalculation-review",
+      "kind": "R",
+      "query": "Check whether saved spreadsheet values are fresh calculations or old caches.",
+      "baseline_rank": 2,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "repair-review",
+      "kind": "C",
+      "query": "The bug fix passed one test but altered unaffected behavior. Evaluate against the reproduced issue and edit boundary.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "review-resolution",
+      "kind": "R",
+      "query": "Check each reviewer comment against the actual changes and flag those not substantiated.",
+      "baseline_rank": null,
+      "candidate_rank": null
+    },
+    {
+      "expected_id": "scenario-analysis",
+      "kind": "E",
+      "query": "Freeze base inputs, apply separately named downside overrides and verify isolated effects.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "site-exposure",
+      "kind": "W",
+      "query": "Interpret the spatial polygon intersection given coverage gaps and mapping precision.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "skill-router",
+      "kind": "E",
+      "query": "Identify the installed workflow matching this request and report missing capabilities.",
+      "baseline_rank": 2,
+      "candidate_rank": 2
+    },
+    {
+      "expected_id": "source-intake",
+      "kind": "R",
+      "query": "Inventory incoming files and preserve original IDs and source references during conversion.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "submission-readiness",
+      "kind": "W",
+      "query": "Compare the decision packet with the required deliverables and show what's absent.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "task-resume",
+      "kind": "C",
+      "query": "Recover the current state after an interruption, protect edits, and invalidate old work.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "term-comparison",
+      "kind": "E",
+      "query": "Reconcile sourced terms between the agreed financing record and redline, flag changes or omissions.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "word-revision-review",
+      "kind": "R",
+      "query": "Verify the intended textual edits in an updated Word file while preserving unrelated tracked changes.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "workbook-tieout",
+      "kind": "E",
+      "query": "Compare mapped spreadsheet values using their entities, dates, units and conversions; reconcile mismatches.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "workflow-evaluation",
+      "kind": "C",
+      "query": "Design a repeatable paired comparison of reusable instructions against the baseline on held-out inputs.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "working-capital-bridge",
+      "kind": "E",
+      "query": "Reconcile changes in receivables, stock and payable balances to cash generation.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    }
+  ],
+  "followup_probes": [
+    {
+      "expected_id": "chart-integrity",
+      "query": "The plot points at unexpected fiscal-year columns. Inspect the actual ranges and validate units.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "chart-integrity",
+      "query": "Our stacked percentages use a different denominator than the table. Assess the visual against calculations.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "closing-checklist",
+      "query": "For the second utilisation, find outstanding permits, certificates or approvals that apply to this facility.",
+      "baseline_rank": 2,
+      "candidate_rank": 2
+    },
+    {
+      "expected_id": "closing-checklist",
+      "query": "A waiver letter covers only the first funding event. Identify unresolved requirements for the next event.",
+      "baseline_rank": 4,
+      "candidate_rank": 4
+    },
+    {
+      "expected_id": "formula-lineage",
+      "query": "Locate the external file or named reference that feeds E27 rather than comparing just the displayed number.",
+      "baseline_rank": 4,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "formula-lineage",
+      "query": "Determine which sheet-level defined name a formula uses and verify its sensitivity to the rate.",
+      "baseline_rank": 3,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "meeting-actions",
+      "query": "List who explicitly promised what during the recorded discussion, and distinguish unresolved questions.",
+      "baseline_rank": null,
+      "candidate_rank": 4
+    },
+    {
+      "expected_id": "meeting-actions",
+      "query": "Create an owner-date register from the conversation, keeping ambiguous speakers unassigned.",
+      "baseline_rank": null,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "period-rollforward",
+      "query": "Add FY26 actuals as a new statement column; preserve the old historical columns and linked ranges.",
+      "baseline_rank": null,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "period-rollforward",
+      "query": "Plan the next quarter's reporting column using adjusted prior-year comparatives without destroying the vintage.",
+      "baseline_rank": 1,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "recalculation-review",
+      "query": "Confirm formula outputs persist once the spreadsheet is reopened, after changing one input experimentally.",
+      "baseline_rank": null,
+      "candidate_rank": 2
+    },
+    {
+      "expected_id": "recalculation-review",
+      "query": "Determine whether the stored result is stale rather than a genuine engine calculation.",
+      "baseline_rank": null,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "review-resolution",
+      "query": "A later draft reinstated a previously corrected figure. Reopen the comment and show reviewer acceptance state.",
+      "baseline_rank": null,
+      "candidate_rank": 1
+    },
+    {
+      "expected_id": "review-resolution",
+      "query": "For each review response compare the changed wording of both versions and identify unresolved requests.",
+      "baseline_rank": null,
+      "candidate_rank": null
+    }
+  ]
+}

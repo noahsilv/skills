@@ -1,6 +1,6 @@
 ---
 name: formula-lineage
-description: Trace a reported workbook value back to its inputs and locate breaks that a value comparison can miss.
+description: "Trace a displayed spreadsheet cell through formulas, cross-sheet links, named ranges and intermediate references to its underlying inputs. Identify circular paths, broken links and scope mismatches; perturb a copy and verify calculated results."
 ---
 
 # Formula lineage review

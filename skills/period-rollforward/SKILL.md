@@ -1,6 +1,6 @@
 ---
 name: period-rollforward
-description: Plan a new reporting column and test that the existing financial history survives the change.
+description: "Plan adding a fiscal-year or interim reporting column across linked historical statements and schedules. Preserve previous values, map source dates, separate balances and flows, verify opening balances and test formula, range and chart endpoints."
 ---
 
 # Financial period roll-forward
