@@ -108,7 +108,7 @@
     {
       "id": "closing-checklist",
       "path": "skills/closing-checklist/SKILL.md",
-      "description": "Find missing, stale or misapplied evidence for one financing event.",
+      "description": "Find missing, stale or misapplied evidence for a financing closing, effectiveness or draw. Track required lender deliverables, event-specific acceptance, expired waivers, owner, dates and independently verified authority.",
       "aliases": [
         "review conditions precedent"
       ],
@@ -310,7 +310,7 @@
     {
       "id": "formula-lineage",
       "path": "skills/formula-lineage/SKILL.md",
-      "description": "Trace a reported workbook value back to its inputs and locate breaks that a value comparison can miss.",
+      "description": "Trace a displayed spreadsheet cell through formulas, cross-sheet links, named ranges and intermediate references to its underlying inputs. Identify circular paths, broken links and scope mismatches; perturb a copy and verify calculated results.",
       "aliases": [
         "trace workbook links"
       ],
@@ -359,7 +359,7 @@
     {
       "id": "meeting-actions",
       "path": "skills/meeting-actions/SKILL.md",
-      "description": "Turn meeting notes into a traceable decision and action log without inventing commitments.",
+      "description": "Extract a traceable decision and action register from meeting or call notes: record commitments, speaker, owner, timestamps and explicit due dates; distinguish proposals and questions, preserve conditions and avoid inventing consent.",
       "aliases": [
         "extract meeting commitments"
       ],
@@ -417,7 +417,7 @@
     {
       "id": "period-rollforward",
       "path": "skills/period-rollforward/SKILL.md",
-      "description": "Plan a new reporting column and test that the existing financial history survives the change.",
+      "description": "Plan adding a fiscal-year or interim reporting column across linked historical statements and schedules. Preserve previous values, map source dates, separate balances and flows, verify opening balances and test formula, range and chart endpoints.",
       "aliases": [
         "extend a model by one period"
       ],
@@ -462,7 +462,7 @@
     {
       "id": "recalculation-review",
       "path": "skills/recalculation-review/SKILL.md",
-      "description": "Establish whether a saved workbook contains current calculated results.",
+      "description": "Verify freshness of saved spreadsheet or workbook calculation results rather than relying on cached values. Test a controlled input change with a compatible engine; save, close, reopen and compare stored results and formulas.",
       "aliases": [
         "verify saved formula results"
       ],
@@ -480,7 +480,7 @@
     {
       "id": "review-resolution",
       "path": "skills/review-resolution/SKILL.md",
-      "description": "Reconcile comments with actual revisions and identify answers that still need verification.",
+      "description": "Reconcile reviewer comments and replies with actual revised passages, figures and tables. Keep stable request IDs and version history; distinguish changed, explained, partially addressed and open items, and verify reviewer acceptance separately.",
       "aliases": [
         "track reviewer responses"
       ],

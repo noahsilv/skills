@@ -4,6 +4,8 @@
 
 All 60 packages passed archive verification on Linux with Python 3.12. The same 586 tests passed across 26 executable packages from source and from isolated extractions. The other 34 archives passed file checks. All 60 primary aliases returned the intended package first on exact queries. This does not measure free-form routing accuracy.
 
+At commit 6f5fb52 (December 24, 2026), [CI run 51532975484](https://github.com/noahsilv/skills/actions/runs/51532975484) verified all 60 packages, 594 source and 594 isolated archive tests across 26 executable packages, 34 verified written guides, nine harness cases on Windows and Ubuntu, and 44 saved formula results in LibreOffice 26.2.7.3 on Ubuntu (Python 3.11). The Windows job ran portable cases, not the full 594-package suite. See [public routing ablation checks](evaluations/README.md) for the separate, authorship-based deterministic retrieval comparison.
+
 Each of the prior 34 workflows gained a worked review exercise. The [additional cases](extension-cases.md) cover 26 new workflows. These examples are self-reviewed and synthetic. The [collections case](../harnesses/collections-stress/README.md) connects three calculators and checks the cash identity across 145 balances.
 
 ## Closing and repair checks
@@ -61,12 +63,13 @@ From the repository root, create a virtual environment with `python -m venv .ven
 ```sh
 python -m pip install -r requirements-dev.txt
 python scripts/build_catalog.py --check
+python scripts/test_routing_probes.py
 python scripts/validate.py --manifest
 python scripts/test.py
 python scripts/test_harnesses.py
 ```
 
-Each package has its own instructions, synthetic examples and limits. The package runner rejects absent or zero-test executable suites. Ubuntu runs the full package suite. Several package tests use symbolic links or hard links and need suitable filesystem permissions. Both CI jobs run the six finance cases. Ubuntu adds the spreadsheet engine check with `--with-calc`; Windows runs the portable checks.
+Each package has its own instructions, synthetic examples and limits. The package runner rejects absent or zero-test executable suites. Ubuntu runs the full package suite. Several package tests use symbolic links or hard links and need suitable filesystem permissions. Both CI jobs run nine finance cases. Ubuntu adds the spreadsheet engine check with `--with-calc`; Windows runs the portable checks.
 
 ## Check private names before release
 

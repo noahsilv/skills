@@ -1,6 +1,6 @@
 ---
 name: meeting-actions
-description: Turn meeting notes into a traceable decision and action log without inventing commitments.
+description: "Extract a traceable decision and action register from meeting or call notes: record commitments, speaker, owner, timestamps and explicit due dates; distinguish proposals and questions, preserve conditions and avoid inventing consent."
 ---
 
 # Meeting decisions and actions

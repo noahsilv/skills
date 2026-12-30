@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "release": "3.3.0-dev",
-  "review_date": "2026-12-24",
+  "review_date": "2026-12-30",
   "excluded_from_hashes": [
     "release-manifest.json"
   ],
@@ -13,8 +13,8 @@
     },
     {
       "path": ".github/workflows/checks.yml",
-      "sha256": "f8d269c3ba7cf4aa10beeded9871d4d76b2245a79c3cc8dbabce497b995c1493",
-      "bytes": 1204
+      "sha256": "5242f3c452d1c732aa235587da573db450fff687d95f646faf83c5d97c1cfeeb",
+      "bytes": 1306
     },
     {
       "path": ".gitignore",
@@ -38,8 +38,8 @@
     },
     {
       "path": "catalog/skills.json",
-      "sha256": "3d12eb61eb6d487e34a5cd1040af1f0ff00c4d58c22f8d863fe0e33b08527d9f",
-      "bytes": 25138
+      "sha256": "bbe9d889657f1f7b444e93b2aaf95444234eea078e0ca3f7711f959a509fe1a8",
+      "bytes": 26038
     },
     {
       "path": "docs/MCP_SERVERS.md",
@@ -58,8 +58,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "sha256": "843c49cad7e9a36c52dfc7fb8b84e878c7e8e281d5afddcec707aef10c7f5667",
-      "bytes": 9339
+      "sha256": "046b8d4dd5deacaf76ab4bdba56e8d742e37a811edd94b425d1fcd61fd701fdb",
+      "bytes": 9942
     },
     {
       "path": "docs/case-studies/data-and-model-review.md",
@@ -100,6 +100,16 @@
       "path": "docs/case-studies/outputs/financing-response.md",
       "sha256": "5a973f07a3b3e442b490b5f2f479d61f273bc0a463d2c9ca925fe367c032211b",
       "bytes": 571
+    },
+    {
+      "path": "docs/evaluations/README.md",
+      "sha256": "689e950452b4e28e558c6feacf88aa1c72507816d55dae59f4653ff63c114cfd",
+      "bytes": 2199
+    },
+    {
+      "path": "docs/evaluations/routing-probes.json",
+      "sha256": "cb3f603e5ba83cc67ad612687af596d3c2f73fe51189fbb1d196057b037fba0a",
+      "bytes": 18285
     },
     {
       "path": "docs/extension-cases.md",
@@ -168,8 +178,8 @@
     },
     {
       "path": "downloads/closing-checklist.skill",
-      "sha256": "d48df72f827f40033cccf8cda6030de581ee2790632a9e99734e0201acbac8a5",
-      "bytes": 3544
+      "sha256": "4b4631fd02e140161333dfce340e6397bc0aa8d684440bb4b2f60b4ae508eccf",
+      "bytes": 3590
     },
     {
       "path": "downloads/construction-funding.skill",
@@ -268,8 +278,8 @@
     },
     {
       "path": "downloads/formula-lineage.skill",
-      "sha256": "fbc9ef556a3226223e457a0165ce7e93b9564f6eea755e5482d5d49223d60042",
-      "bytes": 1771
+      "sha256": "1cb431725042ffc1ad938113cb7d160b9dd7a0167d643e25c4a1180c83fe7024",
+      "bytes": 1818
     },
     {
       "path": "downloads/implementation-monitoring.skill",
@@ -293,8 +303,8 @@
     },
     {
       "path": "downloads/meeting-actions.skill",
-      "sha256": "654775a07a5110eeaf018a46c50983d66e47dd2ea35c89012313233b5f7e2e25",
-      "bytes": 1691
+      "sha256": "571d83c78bb3566aed8baba0d255a2671ae069050db5636bbe19f2ac43f8f14f",
+      "bytes": 1735
     },
     {
       "path": "downloads/model-architecture.skill",
@@ -323,8 +333,8 @@
     },
     {
       "path": "downloads/period-rollforward.skill",
-      "sha256": "59b19bed700219fb0a0d10521feb77f3b3e9663583924813598fcaaa3d7fcac5",
-      "bytes": 1830
+      "sha256": "c0c056034a3b6079f7bff2e112c01ec87d36be91ee2c474ac2ef1698dab14011",
+      "bytes": 1875
     },
     {
       "path": "downloads/policy-research.skill",
@@ -348,8 +358,8 @@
     },
     {
       "path": "downloads/recalculation-review.skill",
-      "sha256": "affeaa9721c9d82da7a075ab09d3e1a8aa1814dce8bd7379d6b2d886a5d8d00a",
-      "bytes": 1519
+      "sha256": "0d7834fd0292b7a8862d905aba3bee534fd15b5948798bc1f89a37d225545722",
+      "bytes": 1576
     },
     {
       "path": "downloads/repair-review.skill",
@@ -358,8 +368,8 @@
     },
     {
       "path": "downloads/review-resolution.skill",
-      "sha256": "38c10cd475133d848179a453aacc009c36906e9ec981f731107d34cdf9cefda1",
-      "bytes": 1720
+      "sha256": "252adf9830fff70470ff9059dbda7aa0865e3309b68b232ff7797ad65a8af60b",
+      "bytes": 1751
     },
     {
       "path": "downloads/scenario-analysis.skill",
@@ -635,6 +645,11 @@
       "path": "scripts/test_publication.py",
       "sha256": "7ea9cce0be911326ebc9f669e1c68e9804228b110dfd083d882243ad4968e698",
       "bytes": 5282
+    },
+    {
+      "path": "scripts/test_routing_probes.py",
+      "sha256": "5566f21c51cda6286bf3c39b4dc54a0c0b79dda95dd67b3973642deb1f692578",
+      "bytes": 2460
     },
     {
       "path": "scripts/validate.py",
@@ -1003,8 +1018,8 @@
     },
     {
       "path": "skills/closing-checklist/SKILL.md",
-      "sha256": "e018568b70852eb05c108d01568bb12fa8a0eec056714875879d42487e8c1c44",
-      "bytes": 2025
+      "sha256": "a1b63c2ea62cf24217b87a66d45f464f31715cc4820836bb023878a635418736",
+      "bytes": 2181
     },
     {
       "path": "skills/closing-checklist/scripts/checklist.py",
@@ -1923,8 +1938,8 @@
     },
     {
       "path": "skills/formula-lineage/SKILL.md",
-      "sha256": "093273d8875c362c1b13a5759ed4803d218d4f4cbfee2407a9a1025b1791852a",
-      "bytes": 1362
+      "sha256": "2e9a3c2c1f53af78dde08d1839b34c14b7504db9ed445971ff4988bc678f70a6",
+      "bytes": 1506
     },
     {
       "path": "skills/implementation-monitoring/LICENSE",
@@ -2123,8 +2138,8 @@
     },
     {
       "path": "skills/meeting-actions/SKILL.md",
-      "sha256": "8ca2623da0f8daf8eec401f795a4ba65571a496dbb69a37025a459a363dd3f00",
-      "bytes": 1307
+      "sha256": "674b3a324a5ef75e760fb72c945d0d2902759af0a51b67b19c8e0e141b786d1d",
+      "bytes": 1452
     },
     {
       "path": "skills/model-architecture/LICENSE",
@@ -2283,8 +2298,8 @@
     },
     {
       "path": "skills/period-rollforward/SKILL.md",
-      "sha256": "5075150b30ba79d4f4eb0465e7b7a84456a7c717131ed0e8886ea1133a278565",
-      "bytes": 1448
+      "sha256": "3f7fe448230e414fc7f25620f056e9923be3f52de9819a4213b0ee1e1efb1198",
+      "bytes": 1603
     },
     {
       "path": "skills/policy-research/LICENSE",
@@ -2368,8 +2383,8 @@
     },
     {
       "path": "skills/recalculation-review/SKILL.md",
-      "sha256": "9ef663d6e2d7fa925c7d8cffae5ade94258d3bff823dd620a1c50b38a2ecacbd",
-      "bytes": 828
+      "sha256": "5414daf3fd7dc73509ac8a35a0bf3b8ab8527a7a017190b98ed830ec4dc6264f",
+      "bytes": 984
     },
     {
       "path": "skills/repair-review/LICENSE",
@@ -2398,8 +2413,8 @@
     },
     {
       "path": "skills/review-resolution/SKILL.md",
-      "sha256": "244eb0836eb8a2c06ba6c97c979e49b119a627fdf46a16d89aaba98ff2e6be12",
-      "bytes": 1305
+      "sha256": "6729419f1afd915198a460cef27fad7d54d631a4a1f419259b1e436440d155e2",
+      "bytes": 1461
     },
     {
       "path": "skills/scenario-analysis/LICENSE",
@@ -2822,5 +2837,5 @@
       "bytes": 726
     }
   ],
-  "publication_status": "Local candidate pending owner review."
+  "publication_status": "Draft routing ablation candidate pending owner review; no production release or installation implied."
 }

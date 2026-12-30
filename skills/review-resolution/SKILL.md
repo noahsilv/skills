@@ -1,6 +1,6 @@
 ---
 name: review-resolution
-description: Reconcile comments with actual revisions and identify answers that still need verification.
+description: "Reconcile reviewer comments and replies with actual revised passages, figures and tables. Keep stable request IDs and version history; distinguish changed, explained, partially addressed and open items, and verify reviewer acceptance separately."
 ---
 
 # Review comment resolution
